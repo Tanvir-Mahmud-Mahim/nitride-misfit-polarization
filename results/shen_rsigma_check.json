@@ -1,0 +1,56 @@
+{
+ "description": "How much the error bar of the line charge depends on the assumed error of\nthe measured relaxation (Shen series, 77 K, phi_B = 0.5 eV).",
+ "labplan_version": "0.6.0",
+ "PBEsol": {
+  "stored_fit_B": {
+   "dsig_1e12cm2": 0.6004989651172293,
+   "Lambda_e_per_nm": 0.5323733875570534
+  },
+  "rows": {
+   "0.00": {
+    "Lambda_e_per_nm": -0.8448566143029012,
+    "Lambda_sigma": 0.5116510500995259,
+    "fraction_of_bulk": 0.319406638533058,
+    "fraction_sigma": 0.19343488499543746
+   },
+   "0.05": {
+    "Lambda_e_per_nm": -0.8448566143029012,
+    "Lambda_sigma": 0.5323733875570534,
+    "fraction_of_bulk": 0.319406638533058,
+    "fraction_sigma": 0.2012691754990019
+   },
+   "0.10": {
+    "Lambda_e_per_nm": -0.844856615131286,
+    "Lambda_sigma": 0.5901906920558431,
+    "fraction_of_bulk": 0.31940663884623727,
+    "fraction_sigma": 0.2231275956694704
+   }
+  }
+ },
+ "HSE": {
+  "stored_fit_B": {
+   "dsig_1e12cm2": 0.6004989499658614,
+   "Lambda_e_per_nm": 0.5323732285916173
+  },
+  "rows": {
+   "0.00": {
+    "Lambda_e_per_nm": -0.5729500135068806,
+    "Lambda_sigma": 0.5116508905306841,
+    "fraction_of_bulk": 0.21913967771712128,
+    "fraction_sigma": 0.19569422920272525
+   },
+   "0.05": {
+    "Lambda_e_per_nm": -0.5729500135068806,
+    "Lambda_sigma": 0.5323732285916173,
+    "fraction_of_bulk": 0.21913967771712128,
+    "fraction_sigma": 0.20362002792440148
+   },
+   "0.10": {
+    "Lambda_e_per_nm": -0.5729500135068806,
+    "Lambda_sigma": 0.5901907460658149,
+    "fraction_of_bulk": 0.21913967771712128,
+    "fraction_sigma": 0.22573384561910487
+   }
+  }
+ }
+}
