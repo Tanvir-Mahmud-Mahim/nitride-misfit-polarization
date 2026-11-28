@@ -182,9 +182,9 @@ class Structure:
         m = self.incomplete & (self.Nd > 0)
         if m.any():
             x = (-(self.Ec0[m] - phi[m]) + self.Ed[m]) / kT       # (E_F - E_donor)/kT
-            ex = np.exp(np.clip(x, -700, 700))
-            ndp[m] = self.Nd[m] / (1 + 2 * ex)
-            dndp[m] = -self.Nd[m] * 2 * ex / (1 + 2 * ex) ** 2 / kT
+            occ = np.exp(-np.logaddexp(0.0, x + np.log(2.0)))     # ionized fraction 1/(1 + 2 e^x)
+            ndp[m] = self.Nd[m] * occ
+            dndp[m] = -self.Nd[m] * occ * (1 - occ) / kT
         return n, dn, ndp, dndp
 
     def _subbands(self, U, m_eff):
