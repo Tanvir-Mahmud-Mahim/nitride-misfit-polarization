@@ -37,3 +37,19 @@ def test_rate_scales_with_line_charge_squared():
     t1 = NC.tau_network(ns, lam, LA, m, eps, N=600)
     t2 = NC.tau_network(ns, 2 * lam, LA, m, eps, N=600)
     assert abs(t1 / t2 - 4.0) < 1e-6
+
+
+def test_mixed_network_limits():
+    """A mixed network must reduce to the straight network with no random
+    lines and to the random-line kernel with only random lines, and its
+    transport time must fall monotonically as random lines are added."""
+    m, eps, lam, LA, ns = _setup()
+    t0 = NC.tau_mixed(ns, lam, LA, m, eps, 0.0, n_rand=60, N=600)
+    assert abs(t0 / NC.tau_network(ns, lam, LA, m, eps, N=600) - 1) < 1e-9
+    t1 = NC.tau_mixed(ns, lam, LA, m, eps, 1.0, n_rand=60, N=1200)
+    assert abs(t1 * lines.rate_lines(ns, lam, LA, m, eps) - 1) < 0.01
+    ts = [NC.tau_mixed(ns, lam, LA, m, eps, f, n_rand=60, N=600) for f in (0.0, 0.05, 0.2, 1.0)]
+    assert all(a > b for a, b in zip(ts, ts[1:]))
+    # the exact solution lies below the sum of scattering rates (Matthiessen's rule)
+    tm = 1.0 / (0.9 / t0 + 0.1 / NC.tau_mixed(ns, lam, LA, m, eps, 1.0, n_rand=60, N=600))
+    assert NC.tau_mixed(ns, lam, LA, m, eps, 0.1, n_rand=60, N=600) < tm
