@@ -1,0 +1,59 @@
+{
+ "description": "Cross-check of the Shen analysis with a separately written solver.",
+ "kpenvelope_version": "0.38.0",
+ "code_overlap": {
+  "src/nmp/sp1d.py": {
+   "lines": 152,
+   "shared": 7
+  },
+  "src/nmp/polarization.py": {
+   "lines": 69,
+   "shared": 1
+  }
+ },
+ "PBEsol": {
+  "dsig_cm2": -2765337980926.1646,
+  "rms_log_misfit": 0.07858990819080741,
+  "line_charge_limits_e_per_nm": {
+   "bare": -2.645081574331336,
+   "electron-counting": 0.08508558450058601,
+   "neutral": 0.0
+  },
+  "predictions_t100_cm2": {
+   "bare": 2228241332380.3315,
+   "electron-counting": 8577694717674.501,
+   "neutral": 8380057255930.065
+  },
+  "Lambda_fit_e_per_nm": -0.8286367404667924
+ },
+ "HSE": {
+  "dsig_cm2": 2307465088123.556,
+  "rms_log_misfit": 0.07858990742829117,
+  "line_charge_limits_e_per_nm": {
+   "bare": -2.614542557858824,
+   "electron-counting": 0.1156246009730979,
+   "neutral": 0.0
+  },
+  "predictions_t100_cm2": {
+   "bare": 1677254506577.6855,
+   "electron-counting": 8016769909038.196,
+   "neutral": 7747753680794.682
+  },
+  "Lambda_fit_e_per_nm": -0.5567304105547634
+ },
+ "this_repository": {
+  "PBEsol": {
+   "Lambda_fit_e_per_nm": -0.8285862684205223,
+   "dsig_cm2": -2765339220644.268,
+   "rms_log_misfit": 0.07858990863335757,
+   "predictions_t100_cm2": {
+    "bulk-terminated (H, improper)": 2228240249866.323,
+    "electron counting": 8577693621522.084,
+    "neutral lines": 8380056159215.483
+   }
+  },
+  "HSE": {
+   "Lambda_fit_e_per_nm": -0.5567213816975427
+  }
+ }
+}
