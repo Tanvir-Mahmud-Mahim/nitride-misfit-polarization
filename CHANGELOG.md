@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.2 (2026-11)
+
+- New `scripts/run_shen_rsigma.py`: the joint fit (fit B of
+  `run_shen_uncertainty.py`, phi_B = 0.5 eV) with relaxation errors of 0,
+  0.05 and 0.10. It reproduces the stored results for 0.05. The error bar of
+  Lambda is 0.51, 0.53 and 0.59 e/nm; the fraction of the bare-end charge
+  0.32 +- 0.19, 0.20 and 0.22 (PBEsol) and 0.22 +- 0.20, 0.20 and 0.23 (HSE).
+- `scripts/make_numbers.py`: the new numbers.
+
 ## 1.5.1 (2026-11)
 
 - `scripts/run_line_network_check.py --mix`: mixed misfit networks, a
