@@ -118,3 +118,21 @@ def test_sum_rule_isolates_trapped_charge():
         assert abs(r["trapped (Shen)"]["even_C_m2"] - r["minus_q_over_b_trapped_C_m2"]) < 1e-9
         # the odd part does not depend on whether the charge is trapped or neutral
         assert abs(r["trapped (Shen)"]["odd_C_m2"] - r["neutral"]["odd_C_m2"]) < 1e-9
+
+
+def test_separate_solver_gives_same_density():
+    """kpenvelope's separately written electron solver and interface-charge
+    code must give the same 2DEG density as this repository's model for a
+    relaxed Shen sample (scripts/run_kp_shen_crosscheck.py)."""
+    import pytest
+    kp = pytest.importorskip("kpenvelope")
+    import run_kp_shen_crosscheck as KC
+    import run_shen as S
+    from nmp import materials as M
+    gan, bar, eps_c = S.setup(77.0, M.dft())
+    lam = -0.8
+    mine = S.model(100.0, 77.0, 0.5, gan, bar, eps_c, R=0.78, Lam=lam * 1.602176634e-10,
+                   dsig=-0.004)[0]
+    g2, b2 = kp.algan(0.0, 77.0), kp.algan(0.22, 77.0)
+    theirs = KC.sheet(100.0, g2, b2, R=0.78, lam=lam, dsig=-0.004 / 1.602176634e-19 * 1e-18)[0]
+    assert abs(theirs / mine - 1) < 1e-3
