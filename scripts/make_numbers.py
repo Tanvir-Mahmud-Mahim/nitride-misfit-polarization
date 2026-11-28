@@ -141,6 +141,8 @@ def main():
     frac = (lfit - lbt) / (lec - lbt)
     lam_w = lim["bulk-terminated"] + frac * (lim["electron counting"] - lim["bulk-terminated"])
     out["WangFit"] = f(PZ.to_cm2(PZ.sigma_decomposed(aln, gan, 0.5, lam_w) - s0) / 1e13, 2)
+    assert float(out["WangBulk"]) < 0 and float(out["WangFit"]) < 0
+    out["WangBulkAbs"], out["WangFitAbs"] = out["WangBulk"].lstrip("-"), out["WangFit"].lstrip("-")
     # GaN/AlN hole gas
     if os.path.exists(os.path.join(R, "prb_link.json")):
         L = J("prb_link.json")
@@ -390,6 +392,8 @@ def extra(out):
         lam, sg = abs(P0["0.10"]["Lambda_e_per_nm"]), P0["0.10"]["Lambda_sigma"]
         out["RsigTenBulkSig"] = f((bare - lam) / sg, 1)
         out["RsigTenNeutralSig"] = f(lam / sg, 1)
+        out["RsigTenPct"] = "%d" % round(100 * sg / lam, -1)
+        out["RsigFivePct"] = "%d" % round(100 * P0["0.05"]["Lambda_sigma"] / lam, -1)
     if os.path.exists(os.path.join(R, "hiroki_95nm_check.json")):
         out["HNinetyFive"] = f(J("hiroki_95nm_check.json")["max_abs_change"], 2)
     # second order in the cell area: exact dilution (1 + e)^-2 against its linear form
