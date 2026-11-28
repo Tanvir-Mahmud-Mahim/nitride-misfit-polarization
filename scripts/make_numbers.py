@@ -190,6 +190,9 @@ def extra(out):
         if "analysis_300K_channel_removed" in C:
             a = C["analysis_300K_channel_removed"]
             out["LamChanRemoved"] = f(a["Lambda_fit_e_per_nm"], 2)
+            out["MuChanRemoved"] = "%d" % round(a["mobility"]["mu2DEG_relaxed"])
+            out["LamMobChanRemoved"] = f(a["mobility"]["Lambda_strict_upper_bound_e_per_nm"], 1)
+            out["LamMobEstChanRemoved"] = f(min(a["mobility"]["Lambda_estimate_range"]), 1)
     if os.path.exists(os.path.join(R, "hiroki_analysis.json")):
         Hh = J("hiroki_analysis.json")
         hd = json.load(open(os.path.join(ROOT, "data", "hiroki2002_digitized.json")))
@@ -369,6 +372,20 @@ def extra(out):
         out["SpacerRFitLo"], out["SpacerRFitHi"] = f(min(rf), 2), f(max(rf), 2)
         out["SpacerRNeutLo"], out["SpacerRNeutHi"] = f(min(rn), 2), f(max(rn), 2)
         out["SpacerMobBareLo"], out["SpacerMobBareHi"] = f(min(mb), 1), f(max(mb), 1)
+    # hole gases at relaxing GaN/AlN (scripts/run_hole_gas.py)
+    if os.path.exists(os.path.join(R, "hole_gas.json")):
+        hg = J("hole_gas.json")
+        P, Hh = hg["cases"]["PBEsol"], hg["cases"]["HSE"]
+        out["HgRCao"] = f(hg["r_cao"], 2)
+        out["HgCohPBE"], out["HgCohHSE"] = f(-P["coherent_1e13"], 1), f(-Hh["coherent_1e13"], 1)
+        for key, tag in (("bare ends", "Bare"), ("Shen fraction", "Bound"), ("neutral", "Neutral"),
+                         ("trapped (Shen)", "Trap")):
+            out["HgCao%sPBE" % tag] = f(P[key]["at_r_cao_1e13"], 1)
+            out["HgCao%sHSE" % tag] = f(Hh[key]["at_r_cao_1e13"], 1)
+            out["HgFull%sPBE" % tag] = f(P[key]["at_r1_1e13"], 1)
+            out["HgFull%sHSE" % tag] = f(Hh[key]["at_r1_1e13"], 1)
+        out["HgZeroBareHSE"] = f(Hh["bare ends"]["r_zero"], 2)
+        out["HgFzeroPBE"], out["HgFzeroHSE"] = f(P["f_zero_relaxed"], 2), f(Hh["f_zero_relaxed"], 2)
 
 
 if __name__ == "__main__":

@@ -308,7 +308,7 @@ def fig1():
          f"about a third (${N['FracLP']}\\pm{N['FracLPsig']}$)\n"
          "of the bare-end charge",
          f"neutral lines {N['NeutralSig']} standard\n"
-         "deviations away; Hiroki loss\nexceeds neutral lines alone", reg=boxes)
+         "deviations away; Hiroki loss\ntoo large for neutral lines", reg=boxes)
     _box(axb, xs[2], y2, bw, h2, C["bulk"], "bare ends disfavored",
          "mobility estimates in\nstretched and compressed\nlayers fall below it",
          f"Shen density puts them\n{N['BulkSigLo']} to {N['BulkSig']} standard\n"
@@ -318,13 +318,13 @@ def fig1():
         axb.add_patch(FancyArrowPatch((xs[a_] + fa_ * bw, y1 - 0.1), (xs[b_] + fb_ * bw, y2 + h2 + 0.1),
                                       arrowstyle="-|>", mutation_scale=6, lw=0.6, color="0.45", zorder=1))
     bw3 = (Wb - m0 - mr - gap) / 2
-    _box(axb, m0, y3, bw3, h3, cons, "holes need charged dislocations",
-         "Al$_{0.3}$Ga$_{0.7}$N fully relaxed on GaN\n"
-         "keeps a positive charge with the\n"
-         f"measured $\\Lambda$, ${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$",
-         f"a negative charge needs more than {N['FzeroHSE']}\n"
-         "of the bare-end charge (HSE constants),\n"
-         f"against the measured ${N['FracLPHSE']}\\pm{N['FracLPHSEsig']}$", reg=boxes)
+    _box(axb, m0, y3, bw3, h3, cons, "hole gases",
+         "relaxed Al$_{0.3}$Ga$_{0.7}$N/GaN stays positive with\n"
+         f"the measured $\\Lambda$ (${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$),\n"
+         "so holes there need charged dislocations",
+         "at GaN/AlN the holes sit where the GaN\n"
+         "relaxes; with HSE constants bare ends leave\n"
+         f"no negative charge beyond $r={N['HgZeroBareHSE']}$", reg=boxes)
     _box(axb, m0 + bw3 + gap, y3, bw3, h3, cons, "new test, bound or trapped?",
          "stretch one layer and compress one of\n"
          "the same alloy; $y_+ + y_- = -2q/b$ is 0 for\n"
@@ -354,6 +354,16 @@ def figS1():
                            ("bulk-terminated", C["bulk"], "bare ends (H recipe)")):
         s = [PZ.to_cm2(PZ.sigma_decomposed(aln, gan, x, lim[name])) / 1e13 for x in r]
         ax2.plot(r, s, color=col, label=lab, ls="--" if name == "electron counting" else "-")
+    # dislocations charged as in the Shen samples: the same fraction of the way from bare ends
+    # to electron counting as the fitted AlGaN line charge (as for WangFit in make_numbers.py)
+    sh = json.load(open(os.path.join(FS.ROOT, "results", "shen_analysis.json")))["baseline"]["77K_mu2_0"]
+    pr = sh["predictions_t100"]
+    lbt = pr["bulk-terminated (H, improper)"]["Lambda_e_per_nm"]
+    lec = pr["electron counting"]["Lambda_e_per_nm"]
+    frac = (sh["Lambda_fit_e_per_nm"] - lbt) / (lec - lbt)
+    lam_w = lim["bulk-terminated"] + frac * (lim["electron counting"] - lim["bulk-terminated"])
+    s = [PZ.to_cm2(PZ.sigma_decomposed(aln, gan, x, lam_w)) / 1e13 for x in r]
+    ax2.plot(r, s, color="0.15", lw=1.2, label="charged as in the Shen samples", zorder=3)
     ax2.set_xlabel(r"relaxed fraction $r$ of the AlN film")
     ax2.set_ylabel(r"interface charge ($10^{13}\,e\,\mathrm{cm}^{-2}$)")
     ax2.set_xlim(0, 1)
