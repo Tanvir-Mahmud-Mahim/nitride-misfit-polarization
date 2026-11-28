@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24421209 (version 1.4.0; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo, all versions: https://doi.org/10.5281/zenodo.24297966 (version 1.4.0: https://doi.org/10.5281/zenodo.24421209)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -83,6 +83,7 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network: exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
+| `scripts/run_hole_gas.py` | Hole gases at relaxing GaN/AlN: the interface charge that holds the holes at a given relaxation, for each line charge |
 | `scripts/run_prediction.py` | The relaxed AlGaN/GaN interface, and the change of interface charge with relaxation for bound and for trapped line charge (GaN on AlN, AlN on GaN, AlGaN on GaN) |
 | `scripts/wordcount.py` | Length of the Letter by the APS rules |
 | `scripts/run_prb_link.py` | What the line charge would mean for the GaN/AlN hole gas of the PRB paper, for randomly oriented lines (kept for reference; no longer used in the paper) |
@@ -127,6 +128,7 @@ python3 scripts/run_shen_spacer_local.py   # about 20 minutes
 python3 scripts/run_line_network_check.py && python3 scripts/run_line_network_check.py --shen
 python3 scripts/run_second_order_check.py
 python3 scripts/run_prediction.py
+python3 scripts/run_hole_gas.py
 python3 scripts/run_prb_link.py
 python3 scripts/run_kp_check.py    # about 10 minutes (needs kpenvelope)
 python3 scripts/make_numbers.py

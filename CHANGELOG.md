@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0 (2026-11)
+
+- New `scripts/run_hole_gas.py`: hole gases at relaxing GaN/AlN interfaces.
+  From the GaN-on-AlN case of `scripts/run_prediction.py`, it gives the
+  interface charge that holds the holes at full relaxation and at r = 0.75
+  (0.6 percent of the 2.41 percent mismatch left, the value reported for the
+  200 nm GaN of Cao et al., Appl. Phys. Lett. 128, 033504 (2026)), and the
+  relaxation at which bare ends turn that charge positive (0.62 with the HSE
+  constants). Sheet charges only, not hole densities.
+- `scripts/make_numbers.py`: the hole-gas numbers.
+- New test `tests/test_hole_gas.py`.
+- `scripts/figures.py`: Fig. 1(b) "hole gases" box (relaxed AlGaN/GaN and
+  GaN/AlN); Fig. S1 adds the line for dislocations charged as in the Shen
+  samples.
+- `scripts/make_numbers.py`: the 300 K mobility check with the parallel
+  channel removed (2DEG mobility 233 cm^2/Vs, limit 2.8 e/nm), now reported.
+
 ## 1.4.0 (2026-11)
 
 - New `scripts/run_line_network_check.py`: the line-scattering kernel treats
