@@ -97,6 +97,9 @@ def main():
                     fits.append(abs(v["Lambda_fit_e_per_nm"]))
                 stricts.append(v["Lambda_strict_upper_bound_e_per_nm"])
                 ests += v["Lambda_estimate_range"]
+    if os.path.exists(os.path.join(R, "shen_donor_check.json")):      # donor freeze-out test
+        fits += [abs(v["Lambda_fit_e_per_nm"]) for c in J("shen_donor_check.json")["cases"].values()
+                 for k, v in c.items() if k.startswith("Ed_")]
     out["LamFitLo"] = f(min(fits), 1)
     out["LamFitHi"] = f(max(fits), 1)
     out["LamFitNoCalLo"] = f(min(nocal), 1)
@@ -330,7 +333,7 @@ def extra(out):
         out["NetDirCheck"] = "%d" % round(100 * max(abs(c["tau_24_directions_over_kernel"] - 1) for c in Nw["cases"]))
         sh = Nw["shen"]
         out["LamMobNet"] = f(sh["77K_mu2_0"]["strict_network"], 1)
-        sn = [v["strict_network"] for v in sh.values()]
+        sn = [v["strict_network"] for k, v in sh.items() if k.startswith("77K")]
         out["LamMobNetLo"], out["LamMobNetHi"] = f(min(sn), 1), f(max(sn), 1)
         e77 = [x for k, v in sh.items() if k.startswith("77K") for x in v["estimate_network_with_background"]]
         out["LamMobNetEstLo"], out["LamMobNetEstHi"] = f(min(e77), 1), f(max(e77), 1)
@@ -342,6 +345,40 @@ def extra(out):
         out["ElwMobNetHi"] = f(max(v["strict_network"] for v in el.values()), 1)
         out["ElwMobNetEstLo"] = f(min(v["estimate_network_with_background"] for v in el.values()), 1)
         out["ElwMobNetEstHi"] = f(max(v["estimate_network_with_background"] for v in el.values()), 1)
+        if "mixed" in Nw:
+            import math
+            mx = Nw["mixed"]
+            out["NetRandDirCheck"] = f(100 * max(abs(c["tau_120_directions_over_kernel"] - 1)
+                                                 for c in mx["check_random_limit"]), 1)
+            i10 = mx["shen"]["77K_mu2_0"]["f_rand"].index(0.1)
+            t = [v["strict"][i10] for v in mx["shen"].values()]
+            out["NetTenShenLo"], out["NetTenShenHi"] = f(min(t), 1), f(max(t), 1)
+            t = [v["strict"][i10] for v in mx["elwaradi"].values()]
+            out["NetTenElwLo"], out["NetTenElwHi"] = f(min(t), 1), f(max(t), 1)
+            sf = mx["shen"]["77K_mu2_0"]["straight_fraction_for_bare_strict"]
+            out["NetStraightShen"] = "%d" % math.floor(100 * sf)
+            sf = [v["straight_fraction_for_bare_strict"] for v in mx["elwaradi"].values()]
+            out["NetStraightElw"] = "%d" % math.floor(100 * min(x for x in sf if x is not None))
+            assert mx["shen"]["77K_mu2_83"]["straight_fraction_for_bare_strict"] is None
+            assert sum(x is None for x in sf) == 1
+    if os.path.exists(os.path.join(R, "shen_donor_check.json")):
+        Dn = J("shen_donor_check.json")["cases"]
+        rows = [v for c in Dn.values() for k, v in c.items() if k.startswith("Ed_")]
+        lam = [abs(r["Lambda_fit_e_per_nm"]) for r in rows]
+        out["DonorLamLo"], out["DonorLamHi"] = f(min(lam), 2), f(max(lam), 2)
+        nb = [r["n_barrier_model_t100"] / 1e12 for r in rows]
+        out["DonorNbarLo"], out["DonorNbarHi"] = f(min(nb), 1), f(max(nb), 1)
+        out["NbarFull"] = f(J("shen_analysis.json")["baseline"]["77K_mu2_0"]["coherent_t100"]["n_barrier_model"] / 1e12, 1)
+    if os.path.exists(os.path.join(R, "shen_t75_check.json")):
+        T7 = J("shen_t75_check.json")["cases"]
+        v = [c["lambda_min"]["R0.78_as_read"] for c in T7]
+        out["TsfMinLo"], out["TsfMinHi"] = f(min(v), 1), f(max(v), 1)
+        v = [c["lambda_min"]["R0.78_plus_rms"] for c in T7]
+        out["TsfScatLo"], out["TsfScatHi"] = f(min(v), 1), f(max(v), 1)
+        out["TsfScatZero"] = "%d" % sum(x == 0.0 for x in v)
+        out["TsfCases"] = "%d" % len(v)
+    if os.path.exists(os.path.join(R, "hiroki_95nm_check.json")):
+        out["HNinetyFive"] = f(J("hiroki_95nm_check.json")["max_abs_change"], 2)
     # second order in the cell area: exact dilution (1 + e)^-2 against its linear form
     def geo(eps_c, r):
         e1, e2 = eps_c, (1 - r) * eps_c
@@ -499,7 +536,7 @@ def tables():
                  r" measured at $40$~nm.}")
         L.append(r"\begin{ruledtabular}\begin{tabular}{llcccccccc}")
         L.append(r"$x$, $t$ & $\phi_B$ (eV) & $\delta\sigma$ & rms (\%) & strained & measured & bare ends &"
-                 r" Shen fraction & neutral & electron counting \\ \hline")
+                 r" Shen charge & neutral & electron counting \\ \hline")
         for tr in ("as_measured", "scaled_to_77K"):
             for xs, t in (("0.25", "90"), ("0.35", "85"), ("0.45", "30")):
                 for p, v in Hh[tr][xs]["phi"].items():

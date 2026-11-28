@@ -308,7 +308,7 @@ def fig1():
          f"about a third (${N['FracLP']}\\pm{N['FracLPsig']}$)\n"
          "of the bare-end charge",
          f"neutral lines {N['NeutralSig']} standard\n"
-         "deviations away; Hiroki loss\ntoo large for neutral lines", reg=boxes)
+         "deviations away; Hiroki loss\ntoo large for them alone", reg=boxes)
     _box(axb, xs[2], y2, bw, h2, C["bulk"], "bare ends disfavored",
          "mobility estimates in\nstretched and compressed\nlayers fall below it",
          f"Shen density puts them\n{N['BulkSigLo']} to {N['BulkSig']} standard\n"
@@ -320,8 +320,8 @@ def fig1():
     bw3 = (Wb - m0 - mr - gap) / 2
     _box(axb, m0, y3, bw3, h3, cons, "hole gases",
          "relaxed Al$_{0.3}$Ga$_{0.7}$N/GaN stays positive with\n"
-         f"the measured $\\Lambda$ (${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$),\n"
-         "so holes there need charged dislocations",
+         f"the measured $\\Lambda$ (${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$);\n"
+         "holes there need more strongly charged lines",
          "at GaN/AlN the holes sit where the GaN\n"
          "relaxes; with HSE constants bare ends leave\n"
          f"no negative charge beyond $r={N['HgZeroBareHSE']}$", reg=boxes)
@@ -435,7 +435,7 @@ def fig3():
                 xytext=(70, 0.15), fontsize=6, color=C["bulk"], arrowprops=dict(arrowstyle="-", lw=0.4, color=C["bulk"]))
     ax.annotate("neutral or\nelectron counting",
                 (100, b["predictions_t100"]["neutral lines"]["n2DEG_model"] / 1e13),
-                xytext=(40, 0.55), fontsize=6, color=C["neutral"],
+                xytext=(79, 0.92), fontsize=6, color=C["neutral"],
                 arrowprops=dict(arrowstyle="-", lw=0.4, color=C["neutral"]))
     ax.axvspan(65, 75, color="0.92", lw=0)
     ax.set_xlabel("doped AlGaN thickness (nm)")
@@ -458,7 +458,7 @@ def fig3():
                   if k.startswith(key + "/")] + [bb["mobility"]["Lambda_strict_upper_bound_e_per_nm"]]
         rows.append((lab, abs(bb["Lambda_fit_e_per_nm"]), lo, hi, max(strict)))
     a3 = c300["analysis_300K_channel_removed"]
-    rows.insert(2, ("300 K, parallel channel removed", abs(a3["Lambda_fit_e_per_nm"]),
+    rows.insert(2, ("300 K, parallel layer removed", abs(a3["Lambda_fit_e_per_nm"]),
                     min(abs(x) for x in a3["Lambda_fit_range_over_phi_grid"]),
                     max(abs(x) for x in a3["Lambda_fit_range_over_phi_grid"]),
                     a3["mobility"]["Lambda_strict_upper_bound_e_per_nm"]))
@@ -494,7 +494,7 @@ def fig3():
     best = [k for k in hk["as_measured"]["0.35"]["phi"]["0.5"]["relaxed"]["85"]["R_needed"]
             if k.startswith("Shen fraction best")][0]
     kinds = (("bulk-terminated", C["bulk"], "bare ends", -0.2),
-             (best, C["fit"], "Shen fraction", 0.0),
+             (best, C["fit"], "Shen charge", 0.0),
              ("neutral", C["neutral"], "neutral", 0.2))
     ax.axhspan(0, 1, color="white")
     ax.fill_between([0.6, 1.4], 0, 0.20, color="0.88", lw=0)

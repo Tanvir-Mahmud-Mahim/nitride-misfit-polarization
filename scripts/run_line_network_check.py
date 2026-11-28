@@ -97,7 +97,7 @@ def main():
     json.dump(out, open(os.path.join(ROOT, "results", "line_network_check.json"), "w"), indent=1)
 
 
-if __name__ == "__main__" and "--shen" not in sys.argv:
+if __name__ == "__main__" and "--shen" not in sys.argv and "--mix" not in sys.argv:
     main()
 
 
@@ -177,4 +177,104 @@ if __name__ == "__main__" and "--shen" in sys.argv:
     out = json.load(open(os.path.join(ROOT, "results", "line_network_check.json")))
     out["shen"] = shen_bounds()
     out["elwaradi"] = elwaradi_bounds()
+    json.dump(out, open(os.path.join(ROOT, "results", "line_network_check.json"), "w"), indent=1)
+
+
+# ----------------------------------------------------------------------------
+# Mixed networks: a fraction f_rand of the line length randomly oriented, the
+# rest straight along the three directions. Randomly oriented lines are
+# represented by n_rand equally weighted directions; with n_rand = 120 the
+# solution agrees with the kernel within 0.1 percent (checked in mixed_bounds).
+
+def tau_mixed(n_s, lam, L_A, m_rel, eps_r, f_rand, n_rand=120, N=2400, tau_b=None):
+    """Transport time for a network whose line length is a fraction f_rand
+    randomly oriented and 1 - f_rand along three directions 60 degrees apart,
+    optionally with an isotropic background of transport time tau_b."""
+    m = m_rel * M0
+    k = np.sqrt(2 * np.pi * n_s)
+    phi = (np.arange(N) + 0.5) * 2 * np.pi / N
+    A = np.eye(N) / tau_b if tau_b else np.zeros((N, N))
+    fam = [(th, (1.0 - f_rand) * L_A / 3) for th in (0.0, 60.0, 120.0)]
+    fam += [(th, f_rand * L_A / n_rand) for th in np.arange(n_rand) * 180.0 / n_rand]
+    for thd, nL in fam:
+        if nL <= 0:
+            continue
+        th = np.radians(thd)
+        kn = k * np.abs(np.cos(phi - th))
+        U = screened_U(2 * kn, lam, n_s, m_rel, eps_r)
+        Gam = nL * m * U ** 2 / (HBAR ** 3 * kn)
+        mirror = np.mod(2 * th + np.pi - phi, 2 * np.pi)
+        j = np.rint(mirror / (2 * np.pi / N) - 0.5).astype(int) % N
+        assert np.allclose(phi[j], mirror, atol=1e-9)
+        A[np.arange(N), np.arange(N)] += Gam
+        A[np.arange(N), j] -= Gam
+    if tau_b:
+        chi = np.linalg.solve(A, np.cos(phi))
+    else:
+        chi = np.linalg.lstsq(A, np.cos(phi), rcond=None)[0]
+        chi -= chi.mean()
+    return 2 * np.mean(chi * np.cos(phi))
+
+
+def mixed_bounds():
+    """Strict mobility limit and upper estimate versus the randomly oriented
+    fraction f_rand, and the straight fraction 1 - f_rand at which the strict
+    limit reaches the bare-end charge."""
+    from scipy.optimize import brentq
+    out = {"check_random_limit": [], "shen": {}, "elwaradi": {}}
+    gan77 = M.algan(0.0, 77.0, M.dft())
+    m, eps = gan77["me"], gan77["eps"]
+    for n13 in (0.645, 1.0):
+        n_s = n13 * 1e17
+        tk = 1.0 / lines.rate_lines(n_s, QE * 1e9, 1e7, m, eps)
+        out["check_random_limit"].append({"n_s_1e13cm2": n13,
+                                          "tau_120_directions_over_kernel":
+                                              tau_mixed(n_s, QE * 1e9, 1e7, m, eps, 1.0) / tk})
+    fr = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+    def scan(n_s, L_A, tau_meas, tau_bs, m, eps, bare):
+        # strict: tau scales as 1/lambda^2, so lambda_max = sqrt(tau(1 e/nm)/tau_meas)
+        t1 = lambda f: tau_mixed(n_s, QE * 1e9, L_A, m, eps, f)
+        strict = [float(np.sqrt(t1(f) / tau_meas)) for f in fr]
+        g = lambda f: np.sqrt(t1(f) / tau_meas) - bare
+        f_star = float(brentq(g, 0.0, 1.0, xtol=1e-3)) if g(0.0) > 0 > g(1.0) else None
+        est = []
+        for tau_b in tau_bs:
+            row = []
+            for f in (0.0, 1.0):
+                h = lambda L: tau_mixed(n_s, L * QE * 1e9, L_A, m, eps, f, tau_b=tau_b) - tau_meas
+                row.append(float(brentq(h, 0.01, 30.0, xtol=1e-3)))
+            est.append(row)
+        return {"f_rand": fr, "strict": strict, "bare": bare,
+                "straight_fraction_for_bare_strict": (None if f_star is None else 1.0 - f_star),
+                "estimate_straight_and_random": est}
+
+    sh = json.load(open(os.path.join(ROOT, "results", "shen_analysis.json")))["baseline"]
+    for key in ("77K_mu2_0", "77K_mu2_83"):
+        b = sh[key]
+        mo = b["mobility"]
+        n_s = mo["n2DEG_relaxed"] * 1e4
+        L_A = b["L_A_per_cm"] * 100.0
+        mstar = m * M0
+        tau_meas = mo["mu2DEG_relaxed"] * 1e-4 * mstar / QE
+        tau_bs = [mu * 1e-4 * mstar / QE for mu in mo["mu2DEG_pseudomorphic"]]
+        tau_bs = [min(tau_bs), max(tau_bs)]
+        bare = abs(b["predictions_t100"]["bulk-terminated (H, improper)"]["Lambda_e_per_nm"])
+        out["shen"][key] = scan(n_s, L_A, tau_meas, tau_bs, m, eps, bare)
+        print("shen", key, json.dumps(out["shen"][key]), flush=True)
+    gan300 = M.algan(0.0, 300.0, M.dft())
+    m3, eps3 = gan300["me"], gan300["eps"]
+    mb = json.load(open(os.path.join(ROOT, "results", "elwaradi_analysis.json")))["mobility_t20"]
+    n_s, mstar = 2.2e12 * 1e4, m3 * M0
+    for key, v in mb.items():
+        L_A = v["L_A_per_cm"] * 100.0
+        out["elwaradi"][key] = scan(n_s, L_A, 310e-4 * mstar / QE, [460e-4 * mstar / QE], m3, eps3,
+                                    abs(v["Lambda_bare_e_per_nm"]))
+        print("elwaradi", key, json.dumps(out["elwaradi"][key]), flush=True)
+    return out
+
+
+if __name__ == "__main__" and "--mix" in sys.argv:
+    out = json.load(open(os.path.join(ROOT, "results", "line_network_check.json")))
+    out["mixed"] = mixed_bounds()
     json.dump(out, open(os.path.join(ROOT, "results", "line_network_check.json"), "w"), indent=1)

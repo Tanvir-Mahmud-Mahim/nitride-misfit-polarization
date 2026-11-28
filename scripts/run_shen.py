@@ -75,6 +75,7 @@ ROOT = os.path.join(HERE, "..")
 X = 0.22
 SPACER = 3.0
 ND = 1.26e18
+ED = None          # donor depth below the barrier conduction band (eV); None: fully ionized
 MU_BARRIER_300 = 83.0
 GAN_T = 80.0
 QW_BELOW, QW_ABOVE = 40.0, 4.0      # quantum window around the interface (nm)
@@ -110,7 +111,7 @@ def structure(t, T, phi_B, gan, bar, eps_c, R=0.0, Lam=0.0, dz=0.1, dsig=0.0):
     Ev_gan = -gan["Eg"]
     L = [sp1d.Layer("GaN", GAN_T, gan["eps"], 0.0, Ev_gan, gan["me"], 1.0, gan["P_H"]),
          sp1d.Layer("spacer", SPACER, bar["eps"], bar["dEc"], bar["dEc"] - bar["Eg"], bar["me"], 1.0, P_bar),
-         sp1d.Layer("nAlGaN", t, bar["eps"], bar["dEc"], bar["dEc"] - bar["Eg"], bar["me"], 1.0, P_bar, Nd=ND)]
+         sp1d.Layer("nAlGaN", t, bar["eps"], bar["dEc"], bar["dEc"] - bar["Eg"], bar["me"], 1.0, P_bar, Nd=ND, Ed=ED)]
     return sp1d.Structure(L, phi_B=phi_B, dz=dz, T=T, extra_sheets={0: sheet} if (R > 0 or dsig) else None,
                           quantum_window=(GAN_T - QW_BELOW, GAN_T + QW_ABOVE), n_states=40,
                           classical_outside=True, holes=False)
