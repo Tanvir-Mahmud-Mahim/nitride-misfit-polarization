@@ -377,6 +377,19 @@ def extra(out):
         out["TsfScatLo"], out["TsfScatHi"] = f(min(v), 1), f(max(v), 1)
         out["TsfScatZero"] = "%d" % sum(x == 0.0 for x in v)
         out["TsfCases"] = "%d" % len(v)
+    if os.path.exists(os.path.join(R, "shen_rsigma_check.json")):
+        Rs = J("shen_rsigma_check.json")
+        P0, H0 = Rs["PBEsol"]["rows"], Rs["HSE"]["rows"]
+        assert abs(P0["0.05"]["Lambda_sigma"] - Rs["PBEsol"]["stored_fit_B"]["Lambda_e_per_nm"]) < 1e-6
+        out["RsigZeroLam"] = f(P0["0.00"]["Lambda_sigma"], 2)
+        out["RsigTenLam"] = f(P0["0.10"]["Lambda_sigma"], 2)
+        out["RsigTenFrac"] = f(P0["0.10"]["fraction_sigma"], 2)
+        out["RsigTenFracHSE"] = f(H0["0.10"]["fraction_sigma"], 2)
+        bare = abs(J("shen_analysis.json")["baseline"]["77K_mu2_0"]["predictions_t100"]
+                   ["bulk-terminated (H, improper)"]["Lambda_e_per_nm"])
+        lam, sg = abs(P0["0.10"]["Lambda_e_per_nm"]), P0["0.10"]["Lambda_sigma"]
+        out["RsigTenBulkSig"] = f((bare - lam) / sg, 1)
+        out["RsigTenNeutralSig"] = f(lam / sg, 1)
     if os.path.exists(os.path.join(R, "hiroki_95nm_check.json")):
         out["HNinetyFive"] = f(J("hiroki_95nm_check.json")["max_abs_change"], 2)
     # second order in the cell area: exact dilution (1 + e)^-2 against its linear form
