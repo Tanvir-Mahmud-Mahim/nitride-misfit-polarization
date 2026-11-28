@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24634495 (version 1.5.2; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24635713 (version 1.5.3; all versions: https://doi.org/10.5281/zenodo.24297966)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at

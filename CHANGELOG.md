@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.3 (2026-11)
+
+- `scripts/make_numbers.py`: positive forms of the AlN-on-GaN example
+  (`WangBulkAbs`, `WangFitAbs`) for clearer wording in the paper, and the
+  relative error of the line charge for relaxation errors of 0.05 and 0.10
+  (`RsigFivePct`, `RsigTenPct`, about 60 and 70 percent). No result changes.
+
 ## 1.5.2 (2026-11)
 
 - New `scripts/run_shen_rsigma.py`: the joint fit (fit B of
