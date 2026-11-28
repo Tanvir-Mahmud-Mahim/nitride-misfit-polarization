@@ -1,0 +1,41 @@
+{
+ "description": "Test of the assumption that the barrier donors are fully ionized (Shen series).",
+ "cases": {
+  "77K_mu2_0": {
+   "full_ionization": {
+    "Lambda_fit_e_per_nm": -0.8285862684205223,
+    "rms_log_misfit_pseudomorphic": 0.07858990863335757
+   },
+   "Ed_0.02": {
+    "Lambda_fit_e_per_nm": -0.8605431371610386,
+    "rms_log_misfit_pseudomorphic": 0.07946396784929781,
+    "n2DEG_model_relaxed_neutral": 8403339435178.719,
+    "n_barrier_model_t100": 750273385593.6958
+   },
+   "Ed_0.06": {
+    "Lambda_fit_e_per_nm": -0.7871245510562821,
+    "rms_log_misfit_pseudomorphic": 0.08326409745113199,
+    "n2DEG_model_relaxed_neutral": 8229500187260.636,
+    "n_barrier_model_t100": 125337099627.33864
+   }
+  },
+  "77K_mu2_83": {
+   "full_ionization": {
+    "Lambda_fit_e_per_nm": -1.2830024856356728,
+    "rms_log_misfit_pseudomorphic": 0.08767153863684185
+   },
+   "Ed_0.02": {
+    "Lambda_fit_e_per_nm": -0.8939119512523276,
+    "rms_log_misfit_pseudomorphic": 0.08013472827435586,
+    "n2DEG_model_relaxed_neutral": 8391195565556.208,
+    "n_barrier_model_t100": 749452504269.3269
+   },
+   "Ed_0.06": {
+    "Lambda_fit_e_per_nm": -0.7877242107030588,
+    "rms_log_misfit_pseudomorphic": 0.08339274278710923,
+    "n2DEG_model_relaxed_neutral": 8226550825054.623,
+    "n_barrier_model_t100": 125121612716.02185
+   }
+  }
+ }
+}

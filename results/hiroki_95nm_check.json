@@ -1,0 +1,390 @@
+{
+ "description": "Check of the thickness of the thickest x = 0.25 sample of Hiroki et al.",
+ "cases": [
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.15343897341556806,
+   "R_95nm": 0.15392301927040272,
+   "change": 0.0004840458548346638
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "electron counting",
+   "R_90nm": 0.4550944115931396,
+   "R_95nm": 0.45653413689961797,
+   "change": 0.0014397253064783455
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "neutral",
+   "R_90nm": 0.42763441918345385,
+   "R_95nm": 0.42898718228731075,
+   "change": 0.0013527631038569021
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.2741492957040339,
+   "R_95nm": 0.27501523569433384,
+   "change": 0.0008659399902999354
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.310743282888043,
+   "R_95nm": 0.31172540024105216,
+   "change": 0.000982117353009182
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.16963648365804873,
+   "R_95nm": 0.1701713833467692,
+   "change": 0.0005348996887204749
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.1741382411664175,
+   "R_95nm": 0.17583217910050378,
+   "change": 0.001693937934086287
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "electron counting",
+   "R_90nm": 0.5164375746161303,
+   "R_95nm": 0.5214543986615199,
+   "change": 0.005016824045389612
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "neutral",
+   "R_90nm": 0.4853053580599119,
+   "R_95nm": 0.4900216846834518,
+   "change": 0.004716326623539935
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.31113671350283567,
+   "R_95nm": 0.31416004366456995,
+   "change": 0.0030233301617342834
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.3526624420906203,
+   "R_95nm": 0.35608923006977744,
+   "change": 0.003426787979157131
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.1925264389945827,
+   "R_95nm": 0.194398415847907,
+   "change": 0.0018719768533243253
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.1953011471912529,
+   "R_95nm": 0.19828112665794892,
+   "change": 0.002979979466696009
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "electron counting",
+   "R_90nm": 0.5792560302467333,
+   "R_95nm": 0.5880847473980051,
+   "change": 0.008828717151271759
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "neutral",
+   "R_90nm": 0.5443049272128782,
+   "R_95nm": 0.5526003630626837,
+   "change": 0.008295435849805521
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.3489647078761942,
+   "R_95nm": 0.3542860626797561,
+   "change": 0.005321354803561884
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.3955411034676134,
+   "R_95nm": 0.4015721847131394,
+   "change": 0.006031081245525982
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.21592622285036644,
+   "R_95nm": 0.21922036467343847,
+   "change": 0.0032941418230720276
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.21614032520022378,
+   "R_95nm": 0.22045426946015162,
+   "change": 0.004313944259927843
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "electron counting",
+   "R_90nm": 0.6412509841809209,
+   "R_95nm": 0.6536372339722679,
+   "change": 0.01238624979134706
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "neutral",
+   "R_90nm": 0.602560518121382,
+   "R_95nm": 0.6141993045258971,
+   "change": 0.0116387864045151
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.3863041141785256,
+   "R_95nm": 0.3937669970514904,
+   "change": 0.00746288287296476
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.4378656518850896,
+   "R_95nm": 0.4463243741060023,
+   "change": 0.008458722220912707
+  },
+  {
+   "treatment": "as_measured",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.23902389723038153,
+   "R_95nm": 0.24378891003756747,
+   "change": 0.004765012807185942
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.11520090020715046,
+   "R_95nm": 0.11593238737559697,
+   "change": 0.0007314871684465096
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "electron counting",
+   "R_90nm": 0.3410375207505836,
+   "R_95nm": 0.34325224939864674,
+   "change": 0.002214728648063158
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "neutral",
+   "R_90nm": 0.32046173901262087,
+   "R_95nm": 0.32254293935562967,
+   "change": 0.0020812003430087933
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.2054536345765002,
+   "R_95nm": 0.20678867516259927,
+   "change": 0.0013350405860990677
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.2328749347274771,
+   "R_95nm": 0.2343878536558904,
+   "change": 0.0015129189284132927
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "0.5",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.1269201870733045,
+   "R_95nm": 0.12773576638916517,
+   "change": 0.0008155793158606817
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.13523422431413912,
+   "R_95nm": 0.13713091355258786,
+   "change": 0.00189668923844874
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "electron counting",
+   "R_90nm": 0.4014870642617973,
+   "R_95nm": 0.40719063266784217,
+   "change": 0.005703568406044857
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "neutral",
+   "R_90nm": 0.37726317860821484,
+   "R_95nm": 0.3826227006619167,
+   "change": 0.005359522053701882
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.24196937501562635,
+   "R_95nm": 0.24530057095528832,
+   "change": 0.0033311959396619684
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.274147076330476,
+   "R_95nm": 0.27804204378300584,
+   "change": 0.0038949674525298184
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.0",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.1495624224212227,
+   "R_95nm": 0.1516702485573966,
+   "change": 0.0021078261361739126
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.15587276417847684,
+   "R_95nm": 0.15889193895600853,
+   "change": 0.0030191747775316913
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "electron counting",
+   "R_90nm": 0.46239124725791747,
+   "R_95nm": 0.471238821427394,
+   "change": 0.008847574169476513
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "neutral",
+   "R_90nm": 0.4345301282187871,
+   "R_95nm": 0.4428304542988567,
+   "change": 0.008300326080069587
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.27854787678893983,
+   "R_95nm": 0.28380313783287764,
+   "change": 0.005255261043937809
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.3155543839270128,
+   "R_95nm": 0.3220344727948631,
+   "change": 0.006480088867850287
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "1.5",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.17234011766784527,
+   "R_95nm": 0.17568589101207968,
+   "change": 0.003345773344234415
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "bulk-terminated",
+   "R_90nm": 0.17659406762008262,
+   "R_95nm": 0.18071059576770526,
+   "change": 0.0041165281476226445
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "electron counting",
+   "R_90nm": 0.52356222355857,
+   "R_95nm": 0.5357062693257436,
+   "change": 0.01214404576717365
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "neutral",
+   "R_90nm": 0.4920083781832203,
+   "R_95nm": 0.5034104376229128,
+   "change": 0.011402059439692525
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction best (f=0.31)",
+   "R_90nm": 0.3154937337007061,
+   "R_95nm": 0.3228683027088545,
+   "change": 0.007374569008148424
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction low (f=0.21)",
+   "R_90nm": 0.3576040121656037,
+   "R_95nm": 0.3659629671663152,
+   "change": 0.008358955000711488
+  },
+  {
+   "treatment": "scaled_to_77K",
+   "phi_B": "2.0",
+   "line_charge": "Shen fraction high (f=0.85)",
+   "R_90nm": 0.19522821179589106,
+   "R_95nm": 0.19978424353695065,
+   "change": 0.004556031741059591
+  }
+ ],
+ "max_abs_change": 0.01238624979134706
+}
