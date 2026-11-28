@@ -394,6 +394,34 @@ def extra(out):
         out["RsigTenNeutralSig"] = f(lam / sg, 1)
         out["RsigTenPct"] = "%d" % round(100 * sg / lam, -1)
         out["RsigFivePct"] = "%d" % round(100 * P0["0.05"]["Lambda_sigma"] / lam, -1)
+    if os.path.exists(os.path.join(R, "kp_shen_crosscheck.json")):
+        K = J("kp_shen_crosscheck.json")
+        dl = max(abs(K[c]["Lambda_fit_e_per_nm"] - K["this_repository"][c]["Lambda_fit_e_per_nm"])
+                 for c in ("PBEsol", "HSE"))
+        assert dl < 1e-3
+        mine = K["this_repository"]["PBEsol"]["predictions_t100_cm2"]
+        kpv = K["PBEsol"]["predictions_t100_cm2"]
+        pairs = (("bare", "bulk-terminated (H, improper)"), ("electron-counting", "electron counting"),
+                 ("neutral", "neutral lines"))
+        dn = max(abs(kpv[a] / mine[b] - 1) for a, b in pairs)
+        assert dn < 1e-4
+        ov = K["code_overlap"]
+        assert all(v["shared"] / v["lines"] < 0.05 for v in ov.values())   # "fewer than one in twenty"
+        out["KpVersion"] = K["kpenvelope_version"]
+        out["KpLamPBE"], out["KpLamHSE"] = f(K["PBEsol"]["Lambda_fit_e_per_nm"], 2), f(K["HSE"]["Lambda_fit_e_per_nm"], 2)
+    if os.path.exists(os.path.join(R, "plan_series.json")):
+        Pl = J("plan_series.json")
+        D = {d["design"]: d for d in Pl["designs"]}
+        chk = D["Shen design (check)"]["sigma_Lambda_sR_0.05"]
+        assert abs(chk - Pl["fit_B_sigma_Lambda"]) < 1e-3
+        out["PlanCheck"] = f(chk, 2)
+        out["PlanFourFour"] = f(D["4 strained + 4 relaxed (R = 0.2 to 0.8)"]["sigma_Lambda_sR_0.05"], 2)
+        e8 = D["8 strained + 8 relaxed (all twice)"]
+        out["PlanEightEight"] = f(e8["sigma_Lambda_sR_0.05"], 2)
+        out["PlanHalf"] = f(e8["sigma_Lambda_sR_0.02_scatter_x0.50"], 2)
+        out["PlanThird"] = f(e8["sigma_Lambda_sR_0.02_scatter_x0.33"], 2)
+        mean = J("shen_analysis.json")["baseline"]["77K_mu2_0"]["pseudomorphic_mean_n2DEG_from_data"] / 1e12
+        out["PlanScatterPct"] = "%d" % round(100 * Pl["scatter_1e12"] / mean)
     if os.path.exists(os.path.join(R, "hiroki_95nm_check.json")):
         out["HNinetyFive"] = f(J("hiroki_95nm_check.json")["max_abs_change"], 2)
     # second order in the cell area: exact dilution (1 + e)^-2 against its linear form
