@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24622155 (version 1.5.0; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24634168 (version 1.5.1; all versions: https://doi.org/10.5281/zenodo.24297966)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -77,10 +77,13 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/run_shen.py` | Analysis of the AlGaN/GaN series of Shen et al. (2000): line charge from density and from mobility, with sensitivity tests |
 | `scripts/run_shen_uncertainty.py` | Joint fit of the calibration and the line charge with error bars, using [labplan](https://doi.org/10.5281/zenodo.22826765) |
 | `scripts/run_shen_300K.py` | Tests whether one parallel channel explains the extra 300 K electrons of the Shen series |
+| `scripts/run_shen_t75.py` | Lower limit on the line charge from the t = 75 nm Shen sample alone, assuming it is relaxed no more than the t = 100 nm one |
+| `scripts/run_shen_donors.py` | Tests the assumption of fully ionized barrier donors in the Shen series (trial donor depths of 20 and 60 meV at 77 K) |
+| `scripts/run_hiroki_95nm.py` | Repeats the x = 0.25 Hiroki analysis with the 95 nm thickness quoted in their text instead of the 90 nm plotted |
 | `scripts/run_hiroki.py`, `scripts/run_hiroki_map.py` | The independent series of Hiroki et al. (2002): relaxation each line charge needs, and the line charge allowed by their X-ray map |
 | `scripts/run_elwaradi.py` | The series of Elwaradi et al. (2023): AlGaN/GaN/AlN on bulk AlN with measured relaxation; the barrier on the 20 nm channel relaxed under compression (misfit lines of the opposite sign); density and mobility tests |
 | `scripts/run_jiang.py` | The Shubnikov-de Haas series of Jiang et al. (2001), same design as Shen et al., used as a control |
-| `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network: exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
+| `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
 | `scripts/run_hole_gas.py` | Hole gases at relaxing GaN/AlN: the interface charge that holds the holes at a given relaxation, for each line charge |
@@ -126,6 +129,10 @@ python3 scripts/run_jiang.py       # about 10 minutes
 python3 scripts/run_shen_spacer.py  # about 20 minutes
 python3 scripts/run_shen_spacer_local.py   # about 20 minutes
 python3 scripts/run_line_network_check.py && python3 scripts/run_line_network_check.py --shen
+python3 scripts/run_line_network_check.py --mix   # about 30 minutes
+python3 scripts/run_shen_donors.py   # about 10 minutes
+python3 scripts/run_shen_t75.py   # about 15 minutes
+python3 scripts/run_hiroki_95nm.py   # about 10 minutes
 python3 scripts/run_second_order_check.py
 python3 scripts/run_prediction.py
 python3 scripts/run_hole_gas.py

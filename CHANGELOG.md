@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.5.1 (2026-11)
+
+- `scripts/run_line_network_check.py --mix`: mixed misfit networks, a
+  fraction of the line length in random directions (120 directions, which
+  reproduce the random-line kernel within 0.1 percent) and the rest straight
+  along three directions, solved exactly. With a tenth of the length in
+  random directions the strict mobility limit falls to 1.8 to 2.2 e/nm (Shen,
+  77 K) and 2.0 to 2.2 e/nm (Elwaradi), below the bare-end values; bare ends
+  pass it only if more than 97 percent (Shen) or 98 percent (Elwaradi,
+  R = 0.20) of the line length is straight. New test in
+  `tests/test_line_network.py`.
+- New `scripts/run_shen_donors.py`: barrier donors 20 or 60 meV deep instead
+  of fully ionized. At 77 K the line charge becomes -0.79 to -0.89 e/nm with
+  either barrier mobility (baseline -0.83).
+- `scripts/run_shen.py`: optional donor depth `ED` (default None, fully
+  ionized; results unchanged).
+- `src/nmp/sp1d.py`: numerically stable form of the ionized-donor fraction
+  (same formula; only used when a donor depth is given).
+- New `scripts/run_shen_t75.py`: if the t = 75 nm Shen sample is relaxed no
+  more than the t = 100 nm one (R <= 0.78), its 77 K density needs
+  |Lambda| >= 0.1 to 1.0 e/nm over 16 cases (surface barrier, barrier
+  mobility, constants); with its density raised by the rms scatter of the
+  strained samples the limit falls to 0 to 0.4 e/nm. A weak, supporting check.
+- New `scripts/run_hiroki_95nm.py`: the thickest x = 0.25 Hiroki sample at
+  95 nm (text) instead of 90 nm (figure) changes the relaxation needed by at
+  most 0.01.
+- `scripts/make_numbers.py`: the new numbers; the straight-network strict
+  limit range is now for 77 K only (2.6 to 3.3 e/nm).
+- `scripts/figures.py`: wording of Figs. 1 and 3 (Hiroki loss "too large for
+  neutral lines alone", hole gases need "more strongly charged lines",
+  "parallel layer", "Shen charge"), and the label of Fig. 3(a) moved off the
+  data.
+
 ## 1.5.0 (2026-11)
 
 - New `scripts/run_hole_gas.py`: hole gases at relaxing GaN/AlN interfaces.
