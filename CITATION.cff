@@ -7,8 +7,8 @@ authors:
     affiliation: "Department of Electrical and Electronic Engineering, BRAC University, Dhaka 1212, Bangladesh"
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization"
-doi: 10.5281/zenodo.24635713
-version: "1.5.3"
+doi: 10.5281/zenodo.24636211
+version: "1.6.0"
 date-released: "2026-11-28"
 keywords:
   - GaN
@@ -21,12 +21,12 @@ keywords:
   - two-dimensional electron gas
 references:
   - type: software
-    title: "kpenvelope: self-consistent six-band k.p envelope-function solver for wurtzite heterostructures"
+    title: "kpenvelope: interface charges, misfit-dislocation charge, two-dimensional electron and hole gases and device curves of wurtzite nitride stacks, with a self-consistent six-band k.p solver"
     authors:
       - family-names: Mahim
         given-names: Tanvir M.
-    version: "0.16.0"
-    doi: 10.5281/zenodo.24110844
+    version: "0.38.0"
+    doi: 10.5281/zenodo.24526888
   - type: software
     title: "labplan: exact measurement planning, calibration and audit trails for any lab model"
     authors:

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.6.0 (2026-11)
+
+- New `scripts/run_kp_shen_crosscheck.py`: the main 77 K analysis of the Shen
+  series repeated with kpenvelope 0.38.0 (doi:10.5281/zenodo.24526888), whose
+  electron solver and interface-charge code were written separately (fewer
+  than one in twenty of the longer code lines are shared; the script reports
+  the count). Line charge -0.83 (PBEsol) and -0.56 e/nm (HSE), equal to this
+  repository's values within 0.001 e/nm; predicted densities within 0.01
+  percent. kpenvelope's line-scattering kernel and its list of constraints on
+  Lambda were taken over from this work and are not used as checks.
+- New `scripts/run_plan_series.py`: a plan, made with labplan, of how well a new
+  thickness series would fix the line charge. The Shen design gives back the
+  error bar of the actual fit (0.53 e/nm). With the scatter of the Shen samples
+  (about 9 percent) four strained and four relaxed samples give 0.44 e/nm and
+  twice as many 0.31 e/nm; with the scatter halved or cut to a third the
+  larger series gives 0.15 or 0.11 e/nm.
+- `scripts/make_numbers.py`: the new numbers, with checks that the cross-check
+  agrees and that the plan reproduces the fit.
+- New test in `tests/test_new_analyses.py`: the two solvers give the same density
+  for a relaxed Shen sample.
+- `requirements.txt` and `CITATION.cff`: kpenvelope 0.38.0. `scripts/run_kp_check.py`
+  gives the same results with 0.38.0 as with 0.16.0 (`results/kp_check.json`
+  differs only in the version string).
+
 ## 1.5.3 (2026-11)
 
 - `scripts/make_numbers.py`: positive forms of the AlN-on-GaN example

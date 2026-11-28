@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24635713 (version 1.5.3; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24636211 (version 1.6.0; all versions: https://doi.org/10.5281/zenodo.24297966)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -91,6 +91,8 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/run_prediction.py` | The relaxed AlGaN/GaN interface, and the change of interface charge with relaxation for bound and for trapped line charge (GaN on AlN, AlN on GaN, AlGaN on GaN) |
 | `scripts/wordcount.py` | Length of the Letter by the APS rules |
 | `scripts/run_prb_link.py` | What the line charge would mean for the GaN/AlN hole gas of the PRB paper, for randomly oriented lines (kept for reference; no longer used in the paper) |
+| `scripts/run_kp_shen_crosscheck.py` | Repeats the main 77 K Shen analysis with the separately written electron solver and interface-charge code of [kpenvelope](https://doi.org/10.5281/zenodo.24526888) 0.38.0 |
+| `scripts/run_plan_series.py` | Plans a new thickness series with labplan: the error bar of the line charge for several designs and sample scatters |
 | `scripts/run_kp_check.py` | Recomputes the hole gas of the PRB paper with [kpenvelope](https://doi.org/10.5281/zenodo.22015269), an independent six-band solver |
 | `scripts/make_numbers.py` | Writes every number used in the paper into `paper/numbers.tex` |
 | `scripts/figures.py` | The three figures of the Letter and Fig. S1 (Fig. S2, the hole-gas link, is still drawn but no longer used), 1000 dpi, Times-metric font |
@@ -140,6 +142,8 @@ python3 scripts/run_prediction.py
 python3 scripts/run_hole_gas.py
 python3 scripts/run_prb_link.py
 python3 scripts/run_kp_check.py    # about 10 minutes (needs kpenvelope)
+python3 scripts/run_kp_shen_crosscheck.py   # about 2 minutes (needs kpenvelope 0.38.0)
+python3 scripts/run_plan_series.py   # about 15 minutes (needs labplan)
 python3 scripts/make_numbers.py
 python3 scripts/figures.py
 ```
@@ -147,7 +151,7 @@ python3 scripts/figures.py
 All results are already in `results/`, so `make_numbers.py` and
 `figures.py` run in seconds without redoing anything. `labplan` and
 `kpenvelope` are installed with `pip install labplan kpenvelope` (versions
-0.6.0 and 0.16.0 were used). `scripts/make_numbers.py` writes `paper/numbers.tex`
+0.6.0 and 0.38.0 were used). `scripts/make_numbers.py` writes `paper/numbers.tex`
 and `paper/supp_tables.tex` (the numbers and tables quoted in the paper), and
 `scripts/figures.py` writes `figures/`; Fig. 2 needs the slab potential
 profiles, so unpack `dft/dft_runs.tar.gz` first.
