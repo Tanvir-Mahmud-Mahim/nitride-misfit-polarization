@@ -26,9 +26,13 @@ def pdf_aspect(path):
 def main(tex):
     src = open(tex).read()
     src = re.sub(r"(?<!\\)%.*", "", src)
-    body = src[src.index(r"\maketitle"):src.index(r"\begin{acknowledgments}")]
-    tail = src[src.index(r"\end{acknowledgments}"):src.index(r"\bibliography")]
-    body += tail   # data-availability statement counted as text
+    end = src.index(r"\bibliography")
+    if r"\begin{acknowledgments}" in src:   # acknowledgments are not counted
+        body = src[src.index(r"\maketitle"):src.index(r"\begin{acknowledgments}")]
+        body += src[src.index(r"\end{acknowledgments}"):end]
+    else:
+        body = src[src.index(r"\maketitle"):end]
+    # the data-availability statement is counted as text (conservative)
     base = os.path.dirname(os.path.abspath(tex))
     extra = 0.0
     items = []
