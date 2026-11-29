@@ -442,7 +442,8 @@ def fig3():
     ax.set_ylabel(r"electron density ($10^{13}$ cm$^{-2}$)")
     ax.set_ylim(0, 1.5)
     ax.set_xlim(15, 108)
-    ax.legend(frameon=False, loc="upper right", fontsize=6)
+    # legend in the empty lower-left corner, so that its marker is not read as a seventh sample
+    ax.legend(frameon=False, loc="lower left", fontsize=6)
     # (b) line charge: density versus mobility
     ax = axs[1]
     FS.label(ax, "(b)", x=-0.2)
