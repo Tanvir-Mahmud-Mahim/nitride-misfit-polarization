@@ -474,6 +474,9 @@ if __name__ == "__main__":
     main()
 
 
+PRINT_HIROKI_TABLE = False
+
+
 def tables():
     """paper/supp_tables.tex: the tables of the Supplemental Material."""
     sh = J("shen_analysis.json")
@@ -567,8 +570,10 @@ def tables():
                 "%.0f" % ff["line_spacing_nm"] if ff["possible"] else "",
                 "%.1f" % (100 * ff["delta_relative_to_measured_density"]) if ff["possible"] else ""))
         L.append(r"\end{tabular}\end{ruledtabular}\end{table}")
-    # Hiroki et al.
-    if os.path.exists(os.path.join(R, "hiroki_analysis.json")):
+    # Hiroki et al.: the full table (every surface barrier and both treatments of the
+    # room-temperature excess) is no longer printed in the Supplemental Material
+    # (since 1.6.1); its numbers are in results/hiroki_analysis.json and in Fig. 3(c).
+    if PRINT_HIROKI_TABLE and os.path.exists(os.path.join(R, "hiroki_analysis.json")):
         Hh = J("hiroki_analysis.json")
         best = [k for k in Hh["as_measured"]["0.35"]["phi"]["0.5"]["relaxed"]["85"]["R_needed"]
                 if k.startswith("Shen fraction best")][0]
