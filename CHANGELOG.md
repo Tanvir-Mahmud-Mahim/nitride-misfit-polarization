@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.2 (2026-11)
+
+- `scripts/figures.py`: the legend of Fig. 3(a) moved to the empty lower-left
+  corner. In its old place its circle marker sat next to the data and could be
+  read as a seventh sample (the Shen series has six). No number changes.
+
 ## 1.6.1 (2026-11)
 
 - `scripts/make_numbers.py`: the full Hiroki table (every surface barrier and
