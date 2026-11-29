@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.3 (2026-11)
+
+- `scripts/wordcount.py`: works when the manuscript has no acknowledgments
+  section (the text is then counted up to the bibliography). The counting rules
+  are unchanged. No result changes.
+
 ## 1.6.2 (2026-11)
 
 - `scripts/figures.py`: the legend of Fig. 3(a) moved to the empty lower-left
