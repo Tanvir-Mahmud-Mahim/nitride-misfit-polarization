@@ -236,7 +236,7 @@ def fig1():
     rows = [("bare end (H recipe)", lam["bulk-terminated (H, improper)"], None, C["bulk"], "v"),
             ("measured (Shen density)", float(N["LamLP"]), float(N["LamLPsig"]), "black", "o"),
             ("allowed by the mobility", None,
-             (float(N["LamMobStrictBase"]), float(N["LamMobNet"])), C["fit"], None),
+             (float(N["LamMobStrict"]), float(N["LamMobNet"])), C["fit"], None),
             ("electron counting", lam["electron counting"], None, C["ecr"], "^"),
             ("neutral (ZB recipe)", lam["neutral lines"], None, C["neutral"], "s")]
     xl = (-3.2, 1.6)
@@ -294,7 +294,7 @@ def fig1():
          f"predicted {N['PredBulkSeventySeven']} for bare ends\n"
          f"and {N['PredNeutralSeventySeven']} for neutral lines", reg=boxes)
     _box(axb, xs[2], y1, bw, h1, C["fit"], "mobility, two series",
-         f"Shen, $|\\Lambda|\\leq{N['LamMobStrictBase']}$ (random\n"
+         f"Shen, $|\\Lambda|\\leq{N['LamMobStrict']}$ (random\n"
          f"lines) to {N['LamMobNet']} (straight);\n"
          f"Elwaradi, {N['ElwMobStrictLo']} to {N['ElwMobNetHi']} e nm$^{{-1}}$",
          f"bare ends would carry\n{N['LamBulkAlGaN']} and {N['ElwLamBare']} e nm$^{{-1}}$", reg=boxes)
