@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.4 (2026-11)
+
+- `scripts/figures.py`: Fig. 1 now shows the mobility limit for randomly
+  oriented lines as the largest value over all model inputs (1.35 e/nm), the
+  conservative choice that matches the Letter text, instead of the baseline
+  value (1.28 e/nm). The panel (b) box and the bar in panel (a) change
+  accordingly. No other figure and no computed number changes.
+
 ## 1.6.3 (2026-11)
 
 - `scripts/wordcount.py`: works when the manuscript has no acknowledgments

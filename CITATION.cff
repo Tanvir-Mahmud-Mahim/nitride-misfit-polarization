@@ -7,8 +7,8 @@ authors:
     affiliation: "Department of Electrical and Electronic Engineering, BRAC University, Dhaka 1212, Bangladesh"
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization"
-doi: 10.5281/zenodo.24646066
-version: "1.6.3"
+doi: 10.5281/zenodo.24648311
+version: "1.6.4"
 date-released: "2026-11-29"
 keywords:
   - GaN
