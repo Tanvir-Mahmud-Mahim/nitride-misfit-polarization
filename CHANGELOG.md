@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1 (2026-11)
+
+- `scripts/make_numbers.py`: the full Hiroki table (every surface barrier and
+  both treatments of the room-temperature excess) is no longer written into
+  the Supplemental Material tables (flag `PRINT_HIROKI_TABLE`, default off),
+  because the Supplemental Material was shortened; the numbers are unchanged
+  and remain in `results/hiroki_analysis.json`. No result changes.
+
 ## 1.6.0 (2026-11)
 
 - New `scripts/run_kp_shen_crosscheck.py`: the main 77 K analysis of the Shen
