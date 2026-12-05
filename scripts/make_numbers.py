@@ -393,6 +393,27 @@ def extra(out):
         out["RsigTenBulkSig"] = f((bare - lam) / sg, 1)
         out["RsigTenNeutralSig"] = f(lam / sg, 1)
         out["RsigTenPct"] = "%d" % round(100 * sg / lam, -1)
+    if os.path.exists(os.path.join(R, "dft_slab_thick.json")):
+        T = J("dft_slab_thick.json")["AlN"]
+        six = J("dft_slab.json")["AlN"]["sigma_from_field_Cm2"][-1]
+        e8 = T["runs"]["8"]
+        out["SlabEightAlN"] = f(e8["sigma_Cm2"], 3)
+        out["SlabEightDiff"] = "%.4f" % abs(e8["sigma_Cm2"] - six)
+        out["SlabEightGap"] = f(e8["gap_eV"], 1)
+        if "4" in T["runs"]:
+            assert abs(T["runs"]["4"]["sigma_Cm2"] - J("dft_slab.json")["AlN"]["sigma_from_field_Cm2"][0]) < 1e-4
+    if os.path.exists(os.path.join(R, "elastic_check.json")):
+        E = J("elastic_check.json")["cases"]
+        out["ElasticdLam"] = f(max(c["dLambda_e_per_nm_for_10pct"] for c in E.values()), 2)
+        out["ElasticdLamLo"] = f(min(c["dLambda_e_per_nm_for_10pct"] for c in E.values()), 2)
+        out["ElasticdFracHi"] = f(max(c["d_fraction_for_10pct"] for c in E.values()), 2)
+    if os.path.exists(os.path.join(R, "r_alloy_check.json")):
+        A = J("r_alloy_check.json")
+        out["RxErr"] = f(A["max_shift_of_R_for_dx_0.01"], 2)
+        out["RxLo"] = f(min(A["R_at_x"].values()), 2)
+        out["RxHi"] = f(max(A["R_at_x"].values()), 2)
+        out["BareChangePct"] = f(100 * max(abs(r["relative_change_0.22_to_0.30"])
+                                          for r in A["bare_end_e_per_nm"].values()), 1)
         out["RsigFivePct"] = "%d" % round(100 * P0["0.05"]["Lambda_sigma"] / lam, -1)
     if os.path.exists(os.path.join(R, "kp_shen_crosscheck.json")):
         K = J("kp_shen_crosscheck.json")

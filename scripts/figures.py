@@ -234,7 +234,7 @@ def fig1():
     fx0, fx1 = (bx0 + 0.9) / (10 * W_IN), (bx1 - 0.5) / (10 * W_IN)
     axf = fig.add_axes([fx0, 3.3 / HA, fx1 - fx0, 13.4 / HA])
     rows = [("bare end (H recipe)", lam["bulk-terminated (H, improper)"], None, C["bulk"], "v"),
-            ("measured (Shen density)", float(N["LamLP"]), float(N["LamLPsig"]), "black", "o"),
+            ("estimated (Shen density)", float(N["LamLP"]), float(N["LamLPsig"]), "black", "o"),
             ("allowed by the mobility", None,
              (float(N["LamMobStrict"]), float(N["LamMobNet"])), C["fit"], None),
             ("electron counting", lam["electron counting"], None, C["ecr"], "^"),
@@ -320,7 +320,7 @@ def fig1():
     bw3 = (Wb - m0 - mr - gap) / 2
     _box(axb, m0, y3, bw3, h3, cons, "hole gases",
          "relaxed Al$_{0.3}$Ga$_{0.7}$N/GaN stays positive with\n"
-         f"the measured $\\Lambda$ (${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$);\n"
+         f"the estimated $\\Lambda$ (${N['AlThirtyShenLo']}$ to ${N['AlThirtyShenHi']}\\times10^{{13}}$ cm$^{{-2}}$);\n"
          "holes there need more strongly charged lines",
          "at GaN/AlN the holes sit where the GaN\n"
          "relaxes; with HSE constants bare ends leave\n"
