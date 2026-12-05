@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24648311 (version 1.6.4; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo: https://doi.org/10.5281/zenodo.24297966 (all versions; this release is version 1.7.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -74,6 +74,9 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/dft_relax_bulk.py` | Relaxed AlN and GaN structures (PBEsol) |
 | `scripts/dft_polarization.py` | Berry-phase spontaneous polarization, zinc-blende check, piezoelectric and elastic ratios |
 | `scripts/dft_slab.py` | Field inside electron-counting slabs, and the dielectric constant from perturbation theory |
+| `scripts/dft_slab_thick.py` | Repeats the electron-counting slab test for thicker slabs (eight formula units) and reproduces the four-unit value in a fresh run |
+| `scripts/run_elastic_check.py` | How much the line charge moves if C13/C33 changes by 10 percent (the HSE set of Dreyer et al. has no elastic constants, so the PBEsol ratio is used with it) |
+| `scripts/run_r_alloy_check.py` | Shift of the Shen relaxation for an Al-content error of 0.01, and change of the bare-end charge from x = 0.22 to 0.3 |
 | `scripts/run_shen.py` | Analysis of the AlGaN/GaN series of Shen et al. (2000): line charge from density and from mobility, with sensitivity tests |
 | `scripts/run_shen_uncertainty.py` | Joint fit of the calibration and the line charge with error bars, using [labplan](https://doi.org/10.5281/zenodo.22826765) |
 | `scripts/run_shen_300K.py` | Tests whether one parallel channel explains the extra 300 K electrons of the Shen series |
@@ -121,6 +124,7 @@ The pseudopotentials can be regenerated with `ld1.x < dft/pseudo/ld1_X.in`.
 
 ```
 bash scripts/run_all_dft.sh        # about 12 hours on two cores (the GaN slab alone takes about 4)
+python3 scripts/dft_slab_thick.py AlN:4 AlN:8   # slab thickness check, about 50 minutes on two cores
 python3 scripts/run_shen.py        # about 1 hour
 python3 scripts/run_shen_uncertainty.py   # about 1 hour (needs labplan)
 python3 scripts/run_shen_uncertainty.py hse   # the same with the HSE constants, about 15 minutes
@@ -136,6 +140,8 @@ python3 scripts/run_line_network_check.py --mix   # about 30 minutes
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
 python3 scripts/run_shen_rsigma.py   # about 10 minutes (needs labplan)
+python3 scripts/run_elastic_check.py
+python3 scripts/run_r_alloy_check.py
 python3 scripts/run_hiroki_95nm.py   # about 10 minutes
 python3 scripts/run_second_order_check.py
 python3 scripts/run_prediction.py

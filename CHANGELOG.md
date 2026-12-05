@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.7.0 (2026-12)
+
+Answers to reviewer questions on the Letter. No earlier result changes.
+
+- `scripts/run_elastic_check.py` (new, output `results/elastic_check.json`):
+  the HSE constant set of Dreyer et al. has no elastic constants, so every
+  analysis with it uses the PBEsol C13/C33. Because the interface charge is
+  fitted to the strained samples, a change d of the ratio moves the fitted line
+  charge by b e33 d. A 10 percent change gives 0.048 (PBEsol) and 0.058 e/nm
+  (HSE), about a tenth of the error bar.
+- `scripts/run_r_alloy_check.py` (new, output `results/r_alloy_check.json`):
+  an error of 0.01 in the Al content moves the Shen relaxation from 0.78 to
+  0.75 to 0.82 at fixed in-plane lattice constant (basis of the assumed error
+  of 0.05); the bare-end charge P_H b changes by at most 0.2 percent from
+  x = 0.22 to 0.3 (the Shen fraction is carried over to Al0.3Ga0.7N).
+- `scripts/dft_slab_thick.py` (new, output `results/dft_slab_thick.json`):
+  repeats the electron-counting slab test in a separate run tree. The
+  four-formula-unit AlN slab reproduces the stored value (-0.0885 C/m2), and
+  an eight-unit AlN slab gives -0.0948 C/m2, within 0.0001 C/m2 of the six-unit
+  value (P_ZB = -0.0956 C/m2); the eight-unit slab is still insulating (gap
+  2.0 eV). GaN was not repeated at eight units (its four-to-six change equals
+  that of AlN, and the run would take many hours). The computed fields, gaps and
+  face charges are in `results/dft_slab_thick.json`; the run directories are not
+  part of the repository (the script regenerates them).
+- `tests/test_review_checks.py` (new): the elastic-ratio shift is absorbed
+  exactly by the line charge; the relaxation shift and the alloy transfer; the
+  slab thickness check. All 35 tests pass.
+- `scripts/make_numbers.py`: writes the new numbers (SlabEightAlN,
+  ElasticdLam, RxErr, BareChangePct and related).
+- `scripts/figures.py`: Fig. 1 says "estimated" instead of "measured" for the
+  line charge from the Shen density (the line charge is inferred with a model,
+  not measured directly). No number changes.
+
 ## 1.6.4 (2026-11)
 
 - `scripts/figures.py`: Fig. 1 now shows the mobility limit for randomly
