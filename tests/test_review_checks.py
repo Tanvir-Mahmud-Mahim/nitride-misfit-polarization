@@ -1,0 +1,53 @@
+"""Checks of the analyses added in answer to reviewer questions (elastic-constant
+ratio, error of the relaxation, slab thickness)."""
+
+import copy
+import json
+import os
+import sys
+
+HERE = os.path.dirname(__file__)
+ROOT = os.path.join(HERE, "..")
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from nmp import materials as M, polarization as PZ  # noqa: E402
+
+QE = 1.602176634e-19
+
+
+def test_elastic_ratio_shift_is_absorbed_by_line_charge():
+    """A change d of C13/C33, with the calibration refitted at r = 0, is matched
+    exactly by a change b e33 d of the line charge (Eq. (2) of the Letter)."""
+    d = M.dft()
+    film, sub = M.algan(0.22, 300.0, d), M.algan(0.0, 300.0, d)
+    film2 = copy.deepcopy(film)
+    delta = 0.1 * film["C13_over_C33"]
+    film2["C13_over_C33"] += delta
+    r, lam = 0.78, -0.84e-9 * QE
+    cal = PZ.sigma_decomposed(film2, sub, 0.0, 0.0) - PZ.sigma_decomposed(film, sub, 0.0, 0.0)
+    dlam = film["a"] * 1e-10 * film["e33"] * delta
+    s_old = PZ.sigma_decomposed(film, sub, r, lam)
+    s_new = PZ.sigma_decomposed(film2, sub, r, lam + dlam) - cal
+    assert abs(s_new - s_old) < 1e-12
+    out = json.load(open(os.path.join(ROOT, "results", "elastic_check.json")))
+    assert abs(out["cases"]["PBEsol"]["dLambda_e_per_nm_for_10pct"] - dlam / QE * 1e-9) < 1e-6
+
+
+def test_relaxation_shift_from_al_content():
+    out = json.load(open(os.path.join(ROOT, "results", "r_alloy_check.json")))
+    r = out["R_at_x"]
+    assert r["0.21"] > r["0.22"] > r["0.23"]
+    assert abs(r["0.22"] - 0.78) < 1e-9
+    assert 0.03 < out["max_shift_of_R_for_dx_0.01"] < 0.05
+    for row in out["bare_end_e_per_nm"].values():
+        assert abs(row["relative_change_0.22_to_0.30"]) < 0.005
+
+
+def test_slab_thickness_check():
+    """Thicker electron-counting slabs keep the face charge near P_ZB."""
+    thick = json.load(open(os.path.join(ROOT, "results", "dft_slab_thick.json")))["AlN"]
+    stored = json.load(open(os.path.join(ROOT, "results", "dft_slab.json")))["AlN"]
+    four, six = stored["sigma_from_field_Cm2"]
+    assert abs(thick["runs"]["4"]["sigma_Cm2"] - four) < 1e-4          # fresh run reproduces
+    assert abs(thick["runs"]["8"]["sigma_Cm2"] - six) < 1e-3            # converged in thickness
+    assert abs(thick["runs"]["8"]["sigma_Cm2"] - thick["P_ZB"]) < 2e-3
+    assert thick["runs"]["8"]["gap_eV"] > 0.5                           # still insulating
