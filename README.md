@@ -46,7 +46,12 @@ wall that reflects every electron, bare ends would make the lines almost such
 walls, and the 77 K mobility would then fall to 770 to 860 cm^2/Vs instead of
 the measured 1108 to 1226, whatever the directions of the lines. The Born
 treatment (`scripts/run_line_network_check.py`) overestimates the scattering of
-strong lines and made the result depend on the line directions.
+strong lines and made the result depend on the line directions. Screening worked
+out without linearizing, so that strong lines empty a strip of the electron sheet,
+and the thermal spread of electron energies change these limits little
+(`scripts/run_line_nonlinear.py`). Treated exactly, a line that attracts electrons
+scatters far less than one that repels them, so in a compressed layer, where bound
+charge attracts and trapped electrons repel, the mobility can tell the two apart.
 
 The measured charge may be bound to the line cores or carried by electrons
 trapped on them. In a layer under tension (AlGaN on GaN) both are negative and
@@ -118,6 +123,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_elwaradi.py` | The series of Elwaradi et al. (2023): AlGaN/GaN/AlN on bulk AlN with measured relaxation; the barrier on the 20 nm channel relaxed under compression (misfit lines of the opposite sign); density and mobility tests |
 | `scripts/run_jiang.py` | The Shubnikov-de Haas series of Jiang et al. (2001), same design as Shen et al., used as a control |
 | `scripts/run_line_exact.py` | Line scattering beyond the Born approximation: each line as a barrier, exact reflection by transfer matrices, random and straight networks; the mobility that bare ends would give and the line charge the mobility allows, for the Shen and Elwaradi samples |
+| `scripts/run_line_nonlinear.py` | The exact line scattering with nonlinear (Thomas-Fermi) screening, which empties a strip around strong lines, and with the thermal spread of electron energies; lines that repel and lines that attract electrons |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
@@ -172,6 +178,7 @@ python3 scripts/run_shen_spacer_local.py   # about 20 minutes
 python3 scripts/run_line_network_check.py && python3 scripts/run_line_network_check.py --shen
 python3 scripts/run_line_network_check.py --mix   # about 30 minutes
 python3 scripts/run_line_exact.py   # about 10 minutes
+python3 scripts/run_line_nonlinear.py   # about 8 minutes
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
 python3 scripts/run_shen_rsigma.py   # about 10 minutes (needs labplan)

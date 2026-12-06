@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.14.0 (2026-12)
+
+Nonlinear screening, thermal spread and the sign of the line. No earlier number changes.
+
+- `scripts/run_line_nonlinear.py` (new, `results/line_nonlinear.json`): the electron density near a
+  line follows the local Fermi level (Thomas-Fermi, Fermi-Dirac at the sample temperature) instead of
+  linear screening, so strong lines empty a strip of the sheet (about 31 nm for bare ends in the Shen
+  sample); the potential is solved self-consistently with the Fang-Howard form factors on a periodic
+  grid, and the transport time is averaged over the thermal spread of energies. Checks: the linear
+  limit equals the potential of `run_line_exact.py` (9e-5), weak lines equal the linear result, the
+  displaced electrons cancel the line exactly, and the vectorized transfer-matrix reflection matches
+  the exact result for sech^2 wells and barriers (6e-5) and the scalar routine (3e-15).
+- Shen, 77 K: the mobility drop gives |Lambda| = 0.53 to 0.66 e/nm (at most 0.02 from the linear
+  result), all scattering 0.80 to 0.89 (was 0.85 to 0.99); bare ends give 770 to 850 cm^2/Vs with the
+  strained samples' scattering against 1108 to 1226 measured.
+- Sign of the line: with the Shen sheet and line density, lines that attract electrons limit the
+  mobility at least 140 times less than lines that repel them (0.3 to 1.3 e/nm). The Shen lines repel;
+  the compressed Elwaradi barriers have attracting bound lines, which barely scatter. In a compressed
+  layer bound charge attracts and trapped electrons repel, so the mobility is a third test of trapped
+  against bound charge (Letter and Sec. S10).
+- `scripts/figures.py`: Fig. S1 with the labels written next to the lines.
+- `tests/test_review_checks.py`: test of the nonlinear screening and the sign; 44 tests.
+
 ## 1.13.1 (2026-12)
 
 - `scripts/figures.py`: Fig. 1(b) without ticks along the top edge, which ran through the labels
