@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.15.0 (2026-12)
+
+The strain field of each dislocation. Earlier numbers do not change; the mobility estimate of the
+line charge now includes the strain.
+
+- `scripts/run_line_strain.py` (new, `results/line_strain.json`): a pure edge misfit dislocation at the
+  interface (isotropic elasticity, nu from C13/C33, infinite medium) strains the GaN below it. The
+  strain shifts the conduction band (a_cz eps_zz + a_ct eps_xx, -8 eV each as in Jena and Mishra,
+  Appl. Phys. Lett. 80, 64 (2002)) and polarizes the crystal (e31, e33, e15); the charge -div P adds up
+  far away to the relaxation term of Eq. (2) but is uneven near the line. Both potentials, averaged over
+  the electron profile, are added to the line charge, screened nonlinearly and used in the exact
+  reflection. Checks: analytic strain transforms against a numerical FFT (6e-4), the piezoelectric
+  potential from -div P directly against the integrated-by-parts form (4e-5), a line charge written as
+  a step in P_z (5e-6), and the core charge formula against a direct integration.
+- Shen relaxed sample, 77 K: the strain alone limits the mobility to 7e3 to 1.5e5 cm^2/Vs, but under a
+  stretched film it attracts electrons and partly cancels the line charge, so the mobility drop gives
+  |Lambda| = 0.72 to 1.24 e/nm (0.27 to 0.47 of the bare-end charge; strict bound 0.97 to 1.65) over
+  HSE constants, nu = 0.3, band-gap deformation potentials (Yan et al., Phys. Rev. B 90, 125118
+  (2014)) or none, and e15 = -0.45 to +0.45 C/m^2, whose unsettled sign sets most of the spread.
+  Without the strain it was 0.52 to 0.66. Bare ends still give 770 to 790 cm^2/Vs against 1108 measured.
+- Compressed film: the strain repels electrons; neutral lines give about 4270 cm^2/Vs with the Shen
+  line density, bound (positive) charge of 0.64 e/nm or more cancels the strain (above 2e5), trapped
+  electrons add to it (1070 at 0.84 e/nm), so the third test of the Letter survives with the strain.
+- `scripts/figures.py`: Fig. 1(b) shows the mobility range and limit with the strain; Fig. S1 smaller.
+- `tests/test_review_checks.py`: test of the strain field; 45 tests.
+
 ## 1.14.0 (2026-12)
 
 Nonlinear screening, thermal spread and the sign of the line. No earlier number changes.
