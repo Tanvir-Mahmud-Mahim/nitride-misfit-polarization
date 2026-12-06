@@ -167,3 +167,26 @@ def test_rejection_chances_cross_checked():
             if e.get("labplan_noncentrality") is not None:
                 assert abs(e["labplan_noncentrality"] / e["noncentrality"] - 1) < 1e-3
         assert row["bare ends"]["noncentrality"] > row["neutral"]["noncentrality"]
+
+
+def test_exact_line_scattering():
+    # the reflection picture reproduces the Born kernel; the exact rate never exceeds that of walls
+    # reflecting every electron; bare ends would give a lower mobility than measured in the Shen
+    # sample for any line geometry; in the Elwaradi sample even such walls cannot explain the drop
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "line_exact.json")))
+    assert abs(d["born_check"]["relative_difference"]) < 1e-5
+    for r in d["rows"]:
+        assert r["rate_exact"] <= d["rate_max_all_reflected"] * (1 + 1e-6)
+    for key in ("shen_77K", "shen_77K_mu2_83"):
+        c = d[key]
+        for g in c["geometries"].values():
+            assert g["Lambda_strict_e_per_nm"] < c["Lambda_bare_e_per_nm"] / 2
+            assert max(g["mobility_bare_with_reference_cm2Vs"]) < 0.75 * c["mu_cm2Vs"]
+            assert g["mobility_bare_lines_only_cm2Vs"] < c["mu_cm2Vs"]
+    for c in d["elwaradi_300K"].values():
+        for g in c["geometries"].values():
+            assert g["Lambda_strict_e_per_nm"] is None
+            assert min(g["mobility_bare_with_reference_cm2Vs"]) > c["mu_cm2Vs"]
