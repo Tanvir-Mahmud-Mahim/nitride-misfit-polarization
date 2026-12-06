@@ -222,6 +222,24 @@ def extra(out):
             out["MuChanRemoved"] = "%d" % round(a["mobility"]["mu2DEG_relaxed"])
             out["LamMobChanRemoved"] = f(a["mobility"]["Lambda_strict_upper_bound_e_per_nm"], 1)
             out["LamMobEstChanRemoved"] = f(min(a["mobility"]["Lambda_estimate_range"]), 1)
+    if os.path.exists(os.path.join(R, "shen_parallel77.json")):          # 300 K channel also at 77 K
+        P7 = J("shen_parallel77.json")
+        out["ParSameMuRms"] = "%d" % round(100 * P7["same_mobility_best"]["rms_log"])
+        out["ParLamLo"], out["ParLamHi"] = f(P7["Lambda_over_bare_range"][0], 2), f(P7["Lambda_over_bare_range"][1], 2)
+        out["ParMuLo"] = "%d" % (10 * round(P7["mu_77_range_cm2Vs"][0] / 10))
+        out["ParMuHi"] = "%d" % (10 * round(P7["mu_77_range_cm2Vs"][1] / 10))
+        out["ParRelaxCorrLo"] = f(P7["relaxed_77K_correction_range"][0], 2)
+    if os.path.exists(os.path.join(R, "plan_rejection.json")):          # chance to rule out a line charge
+        PR = {(r["design"], r["sigma_R"]): r for r in J("plan_rejection.json")["rows"]}
+        pc = lambda d, k, sR=0.05: "%d" % round(100 * PR[(d, sR)][k]["chance"])  # noqa: E731
+        out["RejBareShen"] = pc("Shen design", "bare ends")
+        out["RejNeutShen"] = pc("Shen design", "neutral")
+        out["RejBareFour"] = pc("4 strained + 4 relaxed", "bare ends")
+        out["RejNeutFour"] = pc("4 strained + 4 relaxed", "neutral")
+        out["RejBareEight"] = pc("8 strained + 8 relaxed", "bare ends")
+        out["RejNeutEight"] = pc("8 strained + 8 relaxed", "neutral")
+        out["RejBareHalf"] = pc("8 strained + 8 relaxed, half the scatter", "bare ends")
+        out["RejNeutHalf"] = pc("8 strained + 8 relaxed, half the scatter", "neutral")
     if os.path.exists(os.path.join(R, "hiroki_analysis.json")):
         Hh = J("hiroki_analysis.json")
         hd = json.load(open(os.path.join(ROOT, "data", "hiroki2002_digitized.json")))
