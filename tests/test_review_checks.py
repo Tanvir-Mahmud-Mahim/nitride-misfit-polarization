@@ -190,3 +190,31 @@ def test_exact_line_scattering():
         for g in c["geometries"].values():
             assert g["Lambda_strict_e_per_nm"] is None
             assert min(g["mobility_bare_with_reference_cm2Vs"]) > c["mu_cm2Vs"]
+
+
+def test_nonlinear_screening_and_sign():
+    # nonlinear screening reduces to the linear potential for weak lines and screens completely;
+    # the reflection matches exact sech^2 wells and barriers; with nonlinear screening and the
+    # thermal spread bare ends still give a lower mobility than measured in the Shen sample, the
+    # drop estimate barely moves, and lines that attract electrons scatter far less than lines that
+    # repel them
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "line_nonlinear.json")))
+    lx = json.load(open(os.path.join(here, "..", "results", "line_exact.json")))
+    assert d["check_linear_vs_run_line_exact"] < 1e-3
+    assert d["check_weak_line_nonlinear_vs_linear"] < 1e-5
+    assert abs(d["check_neutrality_2e_per_nm"] - 1) < 1e-6
+    assert d["check_poschl_teller_wells_and_barriers"] < 1e-3
+    assert d["check_reflection_vectorized"] < 1e-10
+    for key in ("shen_77K", "shen_77K_mu2_83"):
+        c = d[key]
+        assert max(c["mobility_bare_with_reference_cm2Vs"]) < 0.75 * c["mu_cm2Vs"]
+        assert c["Lambda_strict_e_per_nm"] < c["Lambda_bare_e_per_nm"] / 2
+        for a, b in zip(c["Lambda_estimate_e_per_nm"], lx[key]["geometries"]["random"]["Lambda_estimate_e_per_nm"]):
+            assert abs(a - b) < 0.05
+    for r in d["sign_test_shen_sheet"]:
+        assert r["mobility_attracting_cm2Vs"] > 100 * r["mobility_repelling_cm2Vs"]
+    for c in d["elwaradi_300K"].values():
+        assert c["Lambda_strict_e_per_nm"] is None
