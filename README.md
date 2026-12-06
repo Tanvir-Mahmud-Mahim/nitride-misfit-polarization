@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: https://doi.org/10.5281/zenodo.24854067 (version 1.7.0; all versions: https://doi.org/10.5281/zenodo.24297966)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.8.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -62,6 +62,17 @@ not. Divide the charge change of a stretched and of a compressed layer of the
 same alloy by 2 R |eps_c| and add the two: polarization cancels and only the
 trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 
+How many electrons could the lines trap? Trapped electrons repel each other, so a
+line takes electrons only while its empty states, raised by those already there,
+stay below the Fermi level. Next to the electron sheet of the relaxed Shen
+sample each trapped electron per nm raises the states by 0.9 to 1.2 eV (linear
+screening and the simpler picture of a line that empties a 13 nm strip agree
+within 1 percent), so trapping the whole estimated charge needs empty states 0.8
+to 1.0 eV below the Fermi level. A gate test follows: if the charge is trapped,
+6 to 9 percent of the electrons a gate adds go onto the lines, so the Hall
+density follows the gate more slowly than the charge from capacitance; bound
+charge gives no such deficit (`scripts/run_trapped_limit.py`).
+
 ## 2. What is in this repository
 
 | Path | What it is |
@@ -91,6 +102,7 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
 | `scripts/run_hole_gas.py` | Hole gases at relaxing GaN/AlN: the interface charge that holds the holes at a given relaxation, for each line charge |
+| `scripts/run_trapped_limit.py` | How many electrons a misfit line can trap next to the electron sheet (repulsion of trapped electrons, screened by the sheet; checked against an emptied-strip picture), and the share of gate-induced electrons that would go onto the lines |
 | `scripts/run_prediction.py` | The relaxed AlGaN/GaN interface, and the change of interface charge with relaxation for bound and for trapped line charge (GaN on AlN, AlN on GaN, AlGaN on GaN) |
 | `scripts/wordcount.py` | Length of the Letter by the APS rules |
 | `scripts/run_prb_link.py` | What the line charge would mean for the GaN/AlN hole gas of the PRB paper, for randomly oriented lines (kept for reference; no longer used in the paper) |
@@ -98,7 +110,7 @@ trapped charge remains (`scripts/run_prediction.py`, key `odd_even_Al0.30`).
 | `scripts/run_plan_series.py` | Plans a new thickness series with labplan: the error bar of the line charge for several designs and sample scatters |
 | `scripts/run_kp_check.py` | Recomputes the hole gas of the PRB paper with [kpenvelope](https://doi.org/10.5281/zenodo.22015269), an independent six-band solver |
 | `scripts/make_numbers.py` | Writes every number used in the paper into `paper/numbers.tex` |
-| `scripts/figures.py` | The three figures of the Letter and Fig. S1 (Fig. S2, the hole-gas link, is still drawn but no longer used), 1000 dpi, Times-metric font |
+| `scripts/figures.py` | The three figures of the Letter (Fig. 1: a sketch of one misfit dislocation and the line charge allowed by each test) and Fig. S1 (Fig. S2, the hole-gas link, is still drawn but no longer used), 1000 dpi, Times-metric font |
 | `data/` | Digitized data and copied published values, each with its source |
 | `dft/pseudo/` | Pseudopotentials and the `ld1.x` inputs that generate them |
 | `dft/dft_runs.tar.gz` | Every DFT input and output file (`tar xzf dft/dft_runs.tar.gz -C dft` restores `dft/runs/`; wave functions and charge densities are not kept) |
@@ -145,6 +157,7 @@ python3 scripts/run_r_alloy_check.py
 python3 scripts/run_hiroki_95nm.py   # about 10 minutes
 python3 scripts/run_second_order_check.py
 python3 scripts/run_prediction.py
+python3 scripts/run_trapped_limit.py
 python3 scripts/run_hole_gas.py
 python3 scripts/run_prb_link.py
 python3 scripts/run_kp_check.py    # about 10 minutes (needs kpenvelope)

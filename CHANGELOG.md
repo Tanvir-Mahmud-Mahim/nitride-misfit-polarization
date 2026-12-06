@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.8.0 (2026-12)
+
+New estimate of how much charge trapped electrons can supply, and simpler figures. No earlier
+result changes.
+
+- `scripts/run_trapped_limit.py` (new, output `results/trapped_limit.json`): trapped electrons
+  on a misfit line repel each other, so the line fills only while its empty states stay below
+  the Fermi level (Read's picture). Next to the electron sheet of the relaxed Shen sample one
+  trapped electron per nm raises the states by 0.90 to 1.23 eV (core radius 0.15 to 0.5 nm;
+  Thomas-Fermi screening with Fang-Howard form factors, as for the mobility limits). A line that
+  simply empties a q/n_s = 13 nm strip gives 0.90 to 1.24 eV, within 1 percent. Trapping the
+  estimated 0.84 e/nm needs states 0.75 to 1.03 eV below the Fermi level (0.27 to 1.69 within
+  one standard deviation). A gate moves the Fermi level by 32 meV per 1e12 cm^-2, so 6 to 9
+  percent of gate-added electrons would go onto the lines if the charge is trapped.
+- `scripts/figures.py`: Fig. 1 is now one column (a sketch of one misfit dislocation, and the
+  line charge allowed by the density and by the mobility); Fig. 3 is one row of three panels
+  (its old panel b is now Fig. 1b).
+- `scripts/make_numbers.py`: numbers of the trapping estimate.
+- `tests/test_review_checks.py`: the two screening pictures agree; 36 tests pass.
+
 ## 1.7.0 (2026-12)
 
 Answers to reviewer questions on the Letter. No earlier result changes.
