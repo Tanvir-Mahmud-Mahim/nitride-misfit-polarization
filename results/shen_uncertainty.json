@@ -1,6 +1,6 @@
 {
  "description": "Statistical error bar of the line charge from the Shen series, with labplan.",
- "labplan_version": "0.6.0",
+ "labplan_version": "0.10.0",
  "readings_1e12": [
   13.02,
   11.319999999999999,

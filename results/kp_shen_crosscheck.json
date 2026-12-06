@@ -1,6 +1,6 @@
 {
  "description": "Cross-check of the Shen analysis with a separately written solver.",
- "kpenvelope_version": "0.38.0",
+ "kpenvelope_version": "0.41.0",
  "code_overlap": {
   "src/nmp/sp1d.py": {
    "lines": 152,

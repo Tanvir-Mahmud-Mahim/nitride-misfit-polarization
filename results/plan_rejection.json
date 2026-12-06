@@ -1,0 +1,205 @@
+{
+ "description": "How likely is a planned series to rule out bare ends, or neutral lines? A plan made with\nlabplan (T. M. Mahim, https://github.com/TaN-MM-Org/labplan, version 0.8.0 or later).",
+ "labplan_version": "0.10.0",
+ "theta_true": [
+  -2.722737263953934,
+  -0.8448566143029012
+ ],
+ "Lambda_bare_e_per_nm": -2.645081574331336,
+ "scatter_1e12": 1.0681876020013619,
+ "level": 0.01,
+ "rows": [
+  {
+   "design": "Shen design",
+   "sigma_R": 0.05,
+   "bare ends": {
+    "chance": 0.5659850388733698,
+    "noncentrality": 11.402389824983636,
+    "dsig_best_1e12": -1.8616209539122839,
+    "chance_scipy": 0.5659850388733692,
+    "threshold_scipy": 13.276704135987625,
+    "threshold": 13.276704135987625,
+    "labplan_noncentrality": 11.40238982479774,
+    "labplan_chance": 0.5659850388632353
+   },
+   "neutral": {
+    "chance": 0.07474875170076864,
+    "noncentrality": 2.511718729447994,
+    "dsig_best_1e12": -3.1308300442525487,
+    "chance_scipy": 0.0747487517007686,
+    "threshold_scipy": 13.276704135987625,
+    "threshold": 13.276704135987625,
+    "labplan_noncentrality": 2.511718728698409,
+    "labplan_chance": 0.07474875167304385
+   }
+  },
+  {
+   "design": "Shen design",
+   "sigma_R": 0.02,
+   "bare ends": {
+    "chance": 0.6076729520030671,
+    "noncentrality": 12.187253136837581,
+    "dsig_best_1e12": -1.8023134801471,
+    "chance_scipy": 0.6076729520030673,
+    "threshold_scipy": 13.276704135987625,
+    "threshold": 13.276704135987625,
+    "labplan_noncentrality": 12.187253136740507,
+    "labplan_chance": 0.6076729519980512
+   },
+   "neutral": {
+    "chance": 0.08124415205080811,
+    "noncentrality": 2.6839714467691316,
+    "dsig_best_1e12": -3.158900439005694,
+    "chance_scipy": 0.08124415205080805,
+    "threshold_scipy": 13.276704135987625,
+    "threshold": 13.276704135987625,
+    "labplan_noncentrality": null,
+    "labplan_note": "fit did not converge; check the starting values and that the readings actually v"
+   }
+  },
+  {
+   "design": "4 strained + 4 relaxed",
+   "sigma_R": 0.05,
+   "bare ends": {
+    "chance": 0.6951270716249409,
+    "noncentrality": 16.70568838721801,
+    "dsig_best_1e12": -1.293382519965429,
+    "chance_scipy": 0.6951270716249401,
+    "threshold_scipy": 18.475306906582365,
+    "threshold": 18.47530690658236,
+    "labplan_noncentrality": 16.705688384680045,
+    "labplan_chance": 0.6951270715257157
+   },
+   "neutral": {
+    "chance": 0.08647054061477462,
+    "noncentrality": 3.6683619100654226,
+    "dsig_best_1e12": -3.3969376805463636,
+    "chance_scipy": 0.0864705406147746,
+    "threshold_scipy": 18.475306906582365,
+    "threshold": 18.47530690658236,
+    "labplan_noncentrality": 3.6683619094958013,
+    "labplan_chance": 0.08647054059652154
+   }
+  },
+  {
+   "design": "4 strained + 4 relaxed",
+   "sigma_R": 0.02,
+   "bare ends": {
+    "chance": 0.7295962771337304,
+    "noncentrality": 17.622571987847408,
+    "dsig_best_1e12": -1.2317403447935649,
+    "chance_scipy": 0.7295962771337293,
+    "threshold_scipy": 18.475306906582365,
+    "threshold": 18.47530690658236,
+    "labplan_noncentrality": 17.622571987556494,
+    "labplan_chance": 0.7295962771232332
+   },
+   "neutral": {
+    "chance": 0.0930181916137275,
+    "noncentrality": 3.869004542438754,
+    "dsig_best_1e12": -3.4260288496032443,
+    "chance_scipy": 0.09301819161372747,
+    "threshold_scipy": 18.475306906582365,
+    "threshold": 18.47530690658236,
+    "labplan_noncentrality": 3.869004542423605,
+    "labplan_chance": 0.0930181916132243
+   }
+  },
+  {
+   "design": "8 strained + 8 relaxed",
+   "sigma_R": 0.05,
+   "bare ends": {
+    "chance": 0.9322896139772916,
+    "noncentrality": 33.41137677443602,
+    "dsig_best_1e12": -1.293382519965429,
+    "chance_scipy": 0.9322896139772912,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 33.41137676936009,
+    "labplan_chance": 0.9322896139259543
+   },
+   "neutral": {
+    "chance": 0.14227265665958327,
+    "noncentrality": 7.336723820130844,
+    "dsig_best_1e12": -3.3969376805463636,
+    "chance_scipy": 0.14227265665958314,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 7.336723818991603,
+    "labplan_chance": 0.14227265662463
+   }
+  },
+  {
+   "design": "8 strained + 8 relaxed",
+   "sigma_R": 0.02,
+   "bare ends": {
+    "chance": 0.948782769203165,
+    "noncentrality": 35.245143975694816,
+    "dsig_best_1e12": -1.2317403447935649,
+    "chance_scipy": 0.9487827692031621,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 35.24514397511299,
+    "labplan_chance": 0.9487827691985414
+   },
+   "neutral": {
+    "chance": 0.1548360866321323,
+    "noncentrality": 7.738009084877508,
+    "dsig_best_1e12": -3.4260288496032443,
+    "chance_scipy": 0.15483608663213222,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 7.73800908484721,
+    "labplan_chance": 0.1548360866311651
+   }
+  },
+  {
+   "design": "8 strained + 8 relaxed, half the scatter",
+   "sigma_R": 0.05,
+   "bare ends": {
+    "chance": 0.9999999990468362,
+    "noncentrality": 113.07422446772459,
+    "dsig_best_1e12": -1.477236090503442,
+    "chance_scipy": 0.9999999990468507,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 113.07422445935232,
+    "labplan_chance": 0.9999999990468579
+   },
+   "neutral": {
+    "chance": 0.7853055999535119,
+    "noncentrality": 24.84251713154241,
+    "dsig_best_1e12": -3.3101508227548804,
+    "chance_scipy": 0.7853055999535097,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": null,
+    "labplan_note": "fit did not converge; check the starting values and that the readings actually v"
+   }
+  },
+  {
+   "design": "8 strained + 8 relaxed, half the scatter",
+   "sigma_R": 0.02,
+   "bare ends": {
+    "chance": 0.9999999999988338,
+    "noncentrality": 136.6830843535085,
+    "dsig_best_1e12": -1.267626895375111,
+    "chance_scipy": 0.9999999999988637,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": null,
+    "labplan_note": "fit did not converge; check the starting values and that the readings actually v"
+   },
+   "neutral": {
+    "chance": 0.8896025558643939,
+    "noncentrality": 30.011669312877686,
+    "dsig_best_1e12": -3.409110155145063,
+    "chance_scipy": 0.8896025558643931,
+    "threshold_scipy": 30.577914166892494,
+    "threshold": 30.57791416689249,
+    "labplan_noncentrality": 30.011669306293715,
+    "labplan_chance": 0.8896025557640457
+   }
+  }
+ ]
+}

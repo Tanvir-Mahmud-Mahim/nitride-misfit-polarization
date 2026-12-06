@@ -1,6 +1,6 @@
 {
  "description": "How well would a new thickness series fix the line charge? A plan made\nwith labplan (T. M. Mahim, https://github.com/TaN-MM-Org/labplan) before any\nsample is grown.",
- "labplan_version": "0.6.0",
+ "labplan_version": "0.10.0",
  "scatter_1e12": 1.0681876020013619,
  "theta": [
   -2.722737263953934,

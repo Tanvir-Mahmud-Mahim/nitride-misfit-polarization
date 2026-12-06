@@ -1,6 +1,6 @@
 {
  "description": "Independent check of the hole-gas input with kpenvelope.",
- "kpenvelope_version": "0.38.0",
+ "kpenvelope_version": "0.41.0",
  "converged": true,
  "iterations": 43,
  "residual_eV": 1.4076264053974885e-05,
