@@ -172,8 +172,8 @@ def fig1():
 
     # ------------------------------------------------------------ (b) number line
     ax = fig.add_axes([0.37, 0.26 / 3.28, 0.60, 1.30 / 3.28])
-    rows = ["Shen, from the\nelectron density", "Shen, largest\nallowed by mobility",
-            "Elwaradi (compressed),\nlargest allowed by mobility"]
+    rows = ["Shen, from the\nelectron density", "Shen, from the\nmobility drop",
+            "Shen, largest\nallowed by mobility"]
     y = [2.55, 1.3, 0.0]
     for xv, col, lab, ls in ((f("LamBulkAlGaN"), C["bulk"], "bare end\n(H recipe)", "-"),
                              (f("LamECRAlGaN"), C["ecr"], "electron\ncounting", "--"),
@@ -186,15 +186,11 @@ def fig1():
     lp, sg = abs(f("LamLP")), f("LamLPsig")
     ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
                 zorder=4)
-    for yy, rnd, net in ((y[1], f("LamMobStrict"), f("LamMobNetHi")),
-                         (y[2], f("ElwMobStrictHi"), f("ElwMobNetHi"))):
-        ax.barh(yy, rnd, height=0.34, color=C["fit"], zorder=2)
-        ax.barh(yy, net - rnd, left=rnd, height=0.34, color=C["fit"], alpha=0.30, zorder=2)
-    # what the two shades mean, in the empty band between the two bar rows
-    ym = 0.5 * (y[1] + y[2])
-    ax.text(0.72, ym, "lines in all\ndirections", fontsize=6.5, ha="center", va="center", color="0.25")
-    ax.text(1.98, ym, "straight lines,\nthree directions", fontsize=6.5, ha="center", va="center",
-            color="0.25")
+    # mobility, with each line treated exactly as a barrier (scripts/run_line_exact.py): the range
+    # from the extra scattering of the relaxed sample, and the most the lines may carry
+    lo, hi = f("ExEstLo"), f("ExEstHi")
+    ax.barh(y[1], hi - lo, left=lo, height=0.34, color=C["fit"], zorder=2)
+    ax.barh(y[2], f("ExStrictHi"), height=0.34, color=C["fit"], alpha=0.45, zorder=2)
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)

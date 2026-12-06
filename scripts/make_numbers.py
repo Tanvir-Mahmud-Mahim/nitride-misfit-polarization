@@ -229,6 +229,35 @@ def extra(out):
         out["ParMuLo"] = "%d" % (10 * round(P7["mu_77_range_cm2Vs"][0] / 10))
         out["ParMuHi"] = "%d" % (10 * round(P7["mu_77_range_cm2Vs"][1] / 10))
         out["ParRelaxCorrLo"] = f(P7["relaxed_77K_correction_range"][0], 2)
+    if os.path.exists(os.path.join(R, "line_exact.json")):              # line scattering beyond Born
+        LX = J("line_exact.json")
+        out["ExBornCheck"] = "%.0e" % abs(LX["born_check"]["relative_difference"])
+        cases = [LX[k] for k in ("shen_77K", "shen_77K_mu2_83") if k in LX]
+        gs = [g for c in cases for g in c["geometries"].values()]
+        out["ExStrictLo"] = f(min(g["Lambda_strict_e_per_nm"] for g in gs), 2)
+        out["ExStrictHi"] = f(max(g["Lambda_strict_e_per_nm"] for g in gs), 2)
+        ests = [e for g in gs for e in g["Lambda_estimate_e_per_nm"]]
+        out["ExEstLo"], out["ExEstHi"] = f(min(ests), 2), f(max(ests), 2)
+        out["ExMuBareLinesLo"] = "%d" % (10 * round(min(g["mobility_bare_lines_only_cm2Vs"] for g in gs) / 10))
+        out["ExMuBareLinesHi"] = "%d" % (10 * round(max(g["mobility_bare_lines_only_cm2Vs"] for g in gs) / 10))
+        mb = [x for g in gs for x in g["mobility_bare_with_reference_cm2Vs"]]
+        out["ExMuBareRefLo"] = "%d" % (10 * round(min(mb) / 10))
+        out["ExMuBareRefHi"] = "%d" % (10 * round(max(mb) / 10))
+        out["ExMuMeasLo"] = "%d" % round(min(c["mu_cm2Vs"] for c in cases))
+        out["ExMuMeasHi"] = "%d" % round(max(c["mu_cm2Vs"] for c in cases))
+        out["ExMuMax"] = "%d" % (10 * round(LX["mobility_max_all_reflected_cm2Vs"] / 10))
+        rows = LX["rows"]
+        sat = [r["Lambda_e_per_nm"] for r in rows if r["rate_exact"] >= 0.99 * LX["rate_max_all_reflected"]]
+        out["ExSatLam"] = f(min(sat), 2)
+        r1 = [r for r in rows if abs(r["Lambda_e_per_nm"] - 0.5) < 1e-9][0]
+        out["ExBornUnderHalf"] = f(r1["rate_exact"] / r1["rate_born"], 1)
+        rb = [r for r in rows if abs(r["Lambda_e_per_nm"] - 2.65) < 1e-9][0]
+        out["ExBornOverBare"] = "%d" % round(rb["rate_born"] / rb["rate_exact"])
+        el = [g for c in LX.get("elwaradi_300K", {}).values() for g in c["geometries"].values()]
+        if el:
+            out["ExElwBareLo"] = "%d" % (10 * round(min(x for g in el for x in g["mobility_bare_with_reference_cm2Vs"]) / 10))
+            out["ExElwBareHi"] = "%d" % (10 * round(max(x for g in el for x in g["mobility_bare_with_reference_cm2Vs"]) / 10))
+            out["ExElwLinesLo"] = "%d" % (100 * round(min(g["mobility_bare_lines_only_cm2Vs"] for g in el) / 100))
     if os.path.exists(os.path.join(R, "plan_rejection.json")):          # chance to rule out a line charge
         PR = {(r["design"], r["sigma_R"]): r for r in J("plan_rejection.json")["rows"]}
         pc = lambda d, k, sR=0.05: "%d" % round(100 * PR[(d, sR)][k]["chance"])  # noqa: E731
@@ -560,11 +589,11 @@ def tables():
             s3["n2DEG_model"] / 1e13, s3["n_barrier_model"] / 1e13))
     L.append(r"\end{tabular}\end{ruledtabular}\end{table}")
     # baseline
-    L.append(r"\begin{table*}[t]\caption{\label{tab:base}Relaxed sample ($t=100$~nm, $R=0.78$),"
+    L.append(r"\begin{table*}[t]\caption{\label{tab:base}Relaxed sample ($t=100$~nm, $r=0.78$),"
              r" calibration, predicted 2DEG density for the three line charges, the measured"
              r" 2DEG density (after removing the parallel channel where $\mu_2>0$), the line charge"
              r" that reproduces it (baseline, and range over $\phi_B=0.5$ to $2$~eV), the mobility"
-             r" bounds, and the relaxation of the $t=75$~nm sample that each line charge requires."
+             r" bounds (Born approximation), and the relaxation of the $t=75$~nm sample that each line charge requires."
              r" Densities in $10^{13}$~cm$^{-2}$, $\Lambda$ in e\,nm$^{-1}$, $\delta\sigma$ in $10^{12}$~cm$^{-2}$.}")
     L.append(r"\begin{ruledtabular}\begin{tabular}{lccc}")
     L.append(r" & 77 K, $\mu_2=0$ & 77 K, $\mu_2=83$ & 300 K, $\mu_2=83$ \\ \hline")
@@ -583,22 +612,22 @@ def tables():
     row("measured 2DEG", lambda b: "%.3f" % (b["samples"][-1]["n2DEG_from_data"] / 1e13))
     row(r"$\Lambda$ from density", lambda b: "%.2f" % b["Lambda_fit_e_per_nm"])
     row(r"$\Lambda$ range over $\phi_B$", lambda b: "%.2f to %.2f" % tuple(sorted(b["Lambda_fit_range_over_phi_grid"])))
-    row(r"$|\Lambda|$, strict mobility bound", lambda b: "%.2f" % b["mobility"]["Lambda_strict_upper_bound_e_per_nm"])
-    row(r"$|\Lambda|$, from mobility drop", lambda b: "%.2f to %.2f" % tuple(b["mobility"]["Lambda_estimate_range"]))
+    row(r"$|\Lambda|$, strict mobility bound (Born)", lambda b: "%.2f" % b["mobility"]["Lambda_strict_upper_bound_e_per_nm"])
+    row(r"$|\Lambda|$, from mobility drop (Born)", lambda b: "%.2f to %.2f" % tuple(b["mobility"]["Lambda_estimate_range"]))
     for nm, lab in (("bulk-terminated (H, improper)", "bare ends"), ("electron counting", "electron counting"),
                     ("neutral lines", "neutral"), ("fitted line charge", r"fitted $\Lambda$")):
-        row(r"$R$ needed at $t=75$~nm, " + lab,
+        row(r"$r$ needed at $t=75$~nm, " + lab,
             lambda b, nm=nm: ("%.2f" % b["R_needed_t75"][nm]) if b["R_needed_t75"].get(nm) is not None else "$>1$")
     L.append(r"\end{tabular}\end{ruledtabular}\end{table*}")
     # sensitivity
     L.append(r"\begin{table*}[t]\caption{\label{tab:sens}Sensitivity tests (one change at a time from the"
-             r" baseline). $\Lambda$ from the density and the strict mobility bound on $|\Lambda|$, in e\,nm$^{-1}$.}")
+             r" baseline). $\Lambda$ from the density and the strict mobility bound on $|\Lambda|$ (Born), in e\,nm$^{-1}$.}")
     L.append(r"\begin{ruledtabular}\begin{tabular}{lcccccc}")
     L.append(r" & \multicolumn{2}{c}{77 K, $\mu_2=0$} & \multicolumn{2}{c}{77 K, $\mu_2=83$} & \multicolumn{2}{c}{300 K, $\mu_2=83$} \\")
     L.append(r"test & $\Lambda$ & bound & $\Lambda$ & bound & $\Lambda$ & bound \\ \hline")
     names = {"cbo_0.65": "band-offset fraction 0.65", "cbo_0.75": "band-offset fraction 0.75",
              "eps_eq17": r"$\epsilon(x)$ from Eq.~(17) of Ref.~\onlinecite{Ambacher2000}",
-             "psp_bowing_0.021": "spontaneous-polarization bowing", "R_0.70": "$R=0.70$", "R_0.85": "$R=0.85$",
+             "psp_bowing_0.021": "spontaneous-polarization bowing", "R_0.70": "$r=0.70$", "R_0.85": "$r=0.85$",
              "fit_without_65nm": "calibration without $t=65$~nm", "dz_0.05": "grid 0.05~nm",
              "no_offset_calibration": r"no calibration ($\delta\sigma=0$)",
              "constants_Dreyer2016_HSE": r"constants of Ref.~\onlinecite{Dreyer2016}"}
@@ -643,8 +672,8 @@ def tables():
         L.append(r"\begin{table*}[t]\caption{\label{tab:hiroki}Series of Hiroki \textit{et al.}, calibration"
                  r" of each composition on its strained samples (fixed sheet $\delta\sigma$ in $10^{12}$~cm$^{-2}$,"
                  r" rms misfit), model density of a strained barrier of the thickness of the relaxed sample, the"
-                 r" measured density (both in $10^{12}$~cm$^{-2}$), and the relaxation $R$ that each line charge needs"
-                 r" to reproduce the measured density (``none'' means not reached even at $R=1$). Upper half, room-temperature"
+                 r" measured density (both in $10^{12}$~cm$^{-2}$), and the relaxation $r$ that each line charge needs"
+                 r" to reproduce the measured density (``none'' means not reached even at $r=1$). Upper half, room-temperature"
                  r" densities as measured; lower half, all densities multiplied by the 77~K/room-temperature ratio"
                  r" measured at $40$~nm.}")
         L.append(r"\begin{ruledtabular}\begin{tabular}{llcccccccc}")
@@ -666,12 +695,12 @@ def tables():
     if os.path.exists(os.path.join(R, "prediction.json")):
         P = J("prediction.json")
         L.append(r"\begin{table*}[t]\caption{\label{tab:pred}Interface charge of a fully strained"
-                 r" layer, its change per unit relaxation $R$ for each line charge, and the charge of the"
+                 r" layer, its change per unit relaxation $r$ for each line charge, and the charge of the"
                  r" fully relaxed interface with the line charge of the Shen series taken as bound, from"
                  r" Eq.~(2) of the Letter (\texttt{scripts/run\_prediction.py}). For a film under tension"
                  r" the bound and trapped readings coincide. Charges in $10^{13}$~cm$^{-2}$.}")
         L.append(r"\begin{ruledtabular}\begin{tabular}{llccccccc}")
-        L.append(r"Interface & Constants & $\varepsilon_\mathrm{c}$ & strained & \multicolumn{4}{c}{change per unit $R$} & relaxed, \\")
+        L.append(r"Interface & Constants & $\varepsilon_\mathrm{c}$ & strained & \multicolumn{4}{c}{change per unit $r$} & relaxed, \\")
         L.append(r" & & & & bare ends & bound & neutral & trapped & bound \\ \hline")
         for name, rows in P["cases"].items():
             for lab, r in rows.items():
