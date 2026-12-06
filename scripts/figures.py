@@ -162,7 +162,7 @@ def fig1():
             color=C["bulk"])
     ax.annotate("", xy=(xf[5] + 0.3, yi + 4.6), xytext=(x1 + 0.5, yi + 4.6),
                 arrowprops=dict(arrowstyle="-", lw=0.5, color=C["bulk"]))
-    ax.text(x1 + 0.6, yi + 0.9, "its end, in the\ninterface: charge\n$\\Lambda$ per length", fontsize=fs,
+    ax.text(x1 + 0.6, yi + 0.9, "its end, in the\ninterface, carries\na charge $\\Lambda$ per length", fontsize=fs,
             va="center")
     ax.annotate("", xy=(xf[5] + 0.45, yi + 0.4), xytext=(x1 + 0.5, yi + 0.9),
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="0.3"))
@@ -206,7 +206,7 @@ def fig1():
 def figS1():
     """Former Fig. 1(b): interface charge of AlN on relaxed GaN versus relaxation."""
     d = M.dft()
-    fig, ax2 = plt.subplots(figsize=(3.4, 2.5))
+    fig, ax2 = plt.subplots(figsize=(2.6, 1.7))
     aln = M.algan(1.0, 300.0, d)
     gan = M.algan(0.0, 300.0, d)
     eps_c = (gan["a"] - aln["a"]) / aln["a"]
@@ -230,7 +230,12 @@ def figS1():
     ax2.set_xlabel(r"relaxed fraction $r$ of the AlN film")
     ax2.set_ylabel(r"interface charge ($10^{13}\,e\,\mathrm{cm}^{-2}$)")
     ax2.set_xlim(0, 1)
-    ax2.legend(frameon=False, loc="lower left", handlelength=1.8)
+    # labels written next to the lines (no legend box crossing the lines)
+    ax2.text(0.42, 7.05, "neutral (ZB recipe) and\nelectron counting (dashed)", color=C["neutral"], fontsize=6,
+             ha="left", va="bottom")
+    ax2.text(0.92, 3.0, "Shen charge", color="0.15", fontsize=6, ha="right", va="top")
+    ax2.text(0.04, 3.2, "bare ends\n(H recipe)", color=C["bulk"], fontsize=6, ha="left", va="top")
+    ax2.set_ylim(0, 9.2)
     FS.save(fig, "figS1")
 
 

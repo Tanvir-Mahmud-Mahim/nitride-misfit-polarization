@@ -4,6 +4,7 @@ so that the text cannot drift from the results.
 """
 
 import json
+import math
 import os
 import sys
 
@@ -258,6 +259,34 @@ def extra(out):
             out["ExElwBareLo"] = "%d" % (10 * round(min(x for g in el for x in g["mobility_bare_with_reference_cm2Vs"]) / 10))
             out["ExElwBareHi"] = "%d" % (10 * round(max(x for g in el for x in g["mobility_bare_with_reference_cm2Vs"]) / 10))
             out["ExElwLinesLo"] = "%d" % (100 * round(min(g["mobility_bare_lines_only_cm2Vs"] for g in el) / 100))
+    if os.path.exists(os.path.join(R, "line_nonlinear.json")):          # nonlinear screening, thermal spread
+        NL = J("line_nonlinear.json")
+        LX = J("line_exact.json")
+        ncs = [NL[k] for k in ("shen_77K", "shen_77K_mu2_83")]
+        out["NlStrictLo"] = f(min(c["Lambda_strict_e_per_nm"] for c in ncs), 2)
+        out["NlStrictHi"] = f(max(c["Lambda_strict_e_per_nm"] for c in ncs), 2)
+        nest = [e for c in ncs for e in c["Lambda_estimate_e_per_nm"]]
+        out["NlEstLo"], out["NlEstHi"] = f(min(nest), 2), f(max(nest), 2)
+        # largest change of the drop estimate against the linear, T = 0 result (random lines)
+        shift = max(abs(a - b) for k in ("shen_77K", "shen_77K_mu2_83")
+                    for a, b in zip(NL[k]["Lambda_estimate_e_per_nm"],
+                                    LX[k]["geometries"]["random"]["Lambda_estimate_e_per_nm"]))
+        out["NlEstShift"] = f(math.ceil(shift * 100) / 100, 2)
+        nmb = [x for c in ncs for x in c["mobility_bare_with_reference_cm2Vs"]]
+        out["NlMuBareRefLo"] = "%d" % (10 * round(min(nmb) / 10))
+        out["NlMuBareRefHi"] = "%d" % (10 * round(max(nmb) / 10))
+        rb = [r for r in NL["shen_77K"]["rows"] if abs(r["Lambda_e_per_nm"] - 2.65) < 1e-9][0]
+        out["NlStripBare"] = "%d" % round(rb["strip_below_half_density_nm"])
+        out["NlCheckLin"] = "%.0e" % NL["check_linear_vs_run_line_exact"]
+        out["NlCheckPT"] = "%.0e" % NL["check_poschl_teller_wells_and_barriers"]
+        st = [r for r in NL["sign_test_shen_sheet"] if abs(r["Lambda_abs_e_per_nm"] - 0.84) < 1e-9][0]
+        out["SignRep"] = "%d" % (10 * round(st["mobility_repelling_cm2Vs"] / 10))
+        out["SignAttMillion"] = "%d" % math.floor(min(r["mobility_attracting_cm2Vs"]
+                                                     for r in NL["sign_test_shen_sheet"]) / 1e6)
+        out["SignRatioMin"] = "%d" % (10 * math.floor(min(r["mobility_attracting_cm2Vs"] / r["mobility_repelling_cm2Vs"]
+                                                          for r in NL["sign_test_shen_sheet"]) / 10))
+        ew = [c for c in NL["elwaradi_300K"].values()]
+        out["NlElwMuLinesMillion"] = "%d" % math.floor(min(c["mobility_bare_lines_only_cm2Vs"] for c in ew) / 1e6)
     if os.path.exists(os.path.join(R, "plan_rejection.json")):          # chance to rule out a line charge
         PR = {(r["design"], r["sigma_R"]): r for r in J("plan_rejection.json")["rows"]}
         pc = lambda d, k, sR=0.05: "%d" % round(100 * PR[(d, sR)][k]["chance"])  # noqa: E731
@@ -419,7 +448,6 @@ def extra(out):
         out["ElwMobNetEstLo"] = f(min(v["estimate_network_with_background"] for v in el.values()), 1)
         out["ElwMobNetEstHi"] = f(max(v["estimate_network_with_background"] for v in el.values()), 1)
         if "mixed" in Nw:
-            import math
             mx = Nw["mixed"]
             out["NetRandDirCheck"] = f(100 * max(abs(c["tau_120_directions_over_kernel"] - 1)
                                                  for c in mx["check_random_limit"]), 1)
