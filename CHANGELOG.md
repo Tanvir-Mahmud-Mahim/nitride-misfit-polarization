@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.11.0 (2026-12)
+
+The gate test is an upper limit; simpler figure labels. No earlier number changes.
+
+- `scripts/run_trapped_limit.py`: trap levels spread in energy. For any spread, the trapped charge
+  responds to the Fermi level by dq/dE = 1/(u + 1/g) <= 1/u, so the share of gate-induced electrons
+  that goes onto the lines (6 to 9 percent for one sharp level) is an upper limit; Gaussian spreads
+  up to 0.4 eV give 5 to 9 percent, and levels that are all full give none. New fields
+  `spread_levels` and summary entries in `results/trapped_limit.json`.
+- `scripts/make_numbers.py`: GateShareSpreadLo.
+- `scripts/figures.py`: plainer labels (Fig. 2 axes and slab charges, Fig. 3(b) Al content in
+  percent, Fig. 3(d) "Shen, fixed" and "Shen, trapped").
+- `scripts/wordcount.py`: accepts figures included at their drawn size.
+- `tests/test_review_checks.py`: new test that the gate share falls as the levels spread; 39 tests.
+- README: author list of the paper.
+
 ## 1.10.0 (2026-12)
 
 Figures only; no number changes.

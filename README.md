@@ -4,12 +4,12 @@
 
 This repository holds the code, the inputs and the derived data for the paper
 **"Relaxed nitride interfaces measure the charge of misfit dislocations,
-not the polarization reference"** by T. M. Mahim, A. S. M. Mohsin,
-N. Chowdhury, T. Hasan and M. M. Rahman. The paper itself is not in
+not the polarization reference"** by T. M. Mahim, R. Rahad,
+A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.10.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.11.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -69,9 +69,12 @@ sample each trapped electron per nm raises the states by 0.9 to 1.2 eV (linear
 screening and the simpler picture of a line that empties a 13 nm strip agree
 within 1 percent), so trapping the whole estimated charge needs empty states 0.8
 to 1.0 eV below the Fermi level. A gate test follows: if the charge is trapped,
-6 to 9 percent of the electrons a gate adds go onto the lines, so the Hall
-density follows the gate more slowly than the charge from capacitance; bound
-charge gives no such deficit (`scripts/run_trapped_limit.py`).
+at most 6 to 9 percent of the electrons a gate adds go onto the lines, so the
+Hall density follows the gate more slowly than the charge from capacitance;
+bound charge gives no such deficit. This share is an upper limit for any spread
+of the trap levels in energy (dq/dE = 1/(u + 1/g) <= 1/u; 5 to 9 percent for
+spreads up to 0.4 eV), so a deficit shows trapped electrons, while its absence
+would not exclude levels that are all full (`scripts/run_trapped_limit.py`).
 
 Relaxations read from densities depend on the line charge. Mondal et al. (Appl.
 Phys. Lett. 127, 243505 (2025)) read the relaxation of AlN barriers of 3 to 18
