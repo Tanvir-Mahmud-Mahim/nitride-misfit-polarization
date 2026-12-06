@@ -9,7 +9,7 @@ and Electronic Engineering, BRAC University). The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.8.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.9.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -73,6 +73,16 @@ to 1.0 eV below the Fermi level. A gate test follows: if the charge is trapped,
 density follows the gate more slowly than the charge from capacitance; bound
 charge gives no such deficit (`scripts/run_trapped_limit.py`).
 
+Relaxations read from densities depend on the line charge. Mondal et al. (Appl.
+Phys. Lett. 127, 243505 (2025)) read the relaxation of AlN barriers of 3 to 18
+nm on GaN from their 2DEG densities with the layered-hexagonal recipe and no
+dislocation term, which is Eq. (2) of the paper with bare ends (their Fig. 4(c)
+slope, 7.7e13 cm^-2 per unit relaxation, equals our bare-end slope). The same
+densities need 2.1 to 2.2 times more relaxation with neutral lines and 1.6 to
+1.7 times more with the Shen charge; X-ray maps of such a series would measure
+the line charge (`scripts/run_mondal_relaxation.py`,
+`data/mondal2025_fig4b_read.json`).
+
 ## 2. What is in this repository
 
 | Path | What it is |
@@ -102,6 +112,7 @@ charge gives no such deficit (`scripts/run_trapped_limit.py`).
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
 | `scripts/run_hole_gas.py` | Hole gases at relaxing GaN/AlN: the interface charge that holds the holes at a given relaxation, for each line charge |
+| `scripts/run_mondal_relaxation.py` | The AlN/GaN series of Mondal et al. (2025): the relaxation their densities need for each line charge, a check that their recipe is the bare-end case, and the precision an X-ray measurement would give |
 | `scripts/run_trapped_limit.py` | How many electrons a misfit line can trap next to the electron sheet (repulsion of trapped electrons, screened by the sheet; checked against an emptied-strip picture), and the share of gate-induced electrons that would go onto the lines |
 | `scripts/run_prediction.py` | The relaxed AlGaN/GaN interface, and the change of interface charge with relaxation for bound and for trapped line charge (GaN on AlN, AlN on GaN, AlGaN on GaN) |
 | `scripts/wordcount.py` | Length of the Letter by the APS rules |
@@ -158,6 +169,7 @@ python3 scripts/run_hiroki_95nm.py   # about 10 minutes
 python3 scripts/run_second_order_check.py
 python3 scripts/run_prediction.py
 python3 scripts/run_trapped_limit.py
+python3 scripts/run_mondal_relaxation.py
 python3 scripts/run_hole_gas.py
 python3 scripts/run_prb_link.py
 python3 scripts/run_kp_check.py    # about 10 minutes (needs kpenvelope)

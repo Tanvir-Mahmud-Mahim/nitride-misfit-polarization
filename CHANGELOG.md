@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.9.0 (2026-12)
+
+The AlN/GaN series of Mondal et al. (2025), and figures redrawn at print size. No earlier result
+changes.
+
+- `data/mondal2025_fig4b_read.json` (new): the relaxation r_app that Mondal et al. (Appl. Phys.
+  Lett. 127, 243505 (2025)) read from their AlN/GaN densities with the layered-hexagonal recipe
+  (their Fig. 4(b), marker centres found by colour in the embedded image: 0.14, 0.20, 0.24, 0.24,
+  0.30, 0.43 at 3, 4, 6, 8, 12, 18 nm), and five readings of their Fig. 4(c).
+- `scripts/run_mondal_relaxation.py` (new, output `results/mondal_relaxation.json`): their recipe is
+  Eq. (2) with bare ends (their piezoelectric charge falls by 7.68e13 cm^-2 per unit relaxation,
+  our bare-end slope is 7.73e13 with the HSE constants). The same densities need 2.1 to 2.2 times
+  more relaxation with neutral lines, 1.6 to 1.7 with the Shen charge and 2.3 with electron
+  counting; the 18 nm barrier, read as 0.43 relaxed, needs 0.92 to 0.93 with neutral lines, or 0.29,
+  0.46 to 0.50 and 0.62 to 0.63 (bare, Shen, neutral) with the 3 nm value removed as an offset.
+  An X-ray relaxation to +-0.05 would fix the bound fraction f to +-0.04 to 0.17.
+- `scripts/figures.py`: Fig. 3 is now 2 x 2 with the new panel (c); Fig. 2 is drawn at its printed
+  width; every label is at least 6.5 pt at print size and label clashes were removed.
+- `scripts/make_numbers.py`: numbers of the new analysis.
+- `tests/test_review_checks.py`: two new tests; 38 tests pass.
+
 ## 1.8.0 (2026-12)
 
 New estimate of how much charge trapped electrons can supply, and simpler figures. No earlier
