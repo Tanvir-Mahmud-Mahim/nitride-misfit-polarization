@@ -123,9 +123,9 @@ def fig1():
     assert "%.2f" % abs(lam["electron counting"]) == N["LamECRAlGaN"]
     f = lambda k: float(N[k])  # noqa: E731
 
-    fig = plt.figure(figsize=(3.4, 3.1))
+    fig = plt.figure(figsize=(3.4, 3.28))
     # ------------------------------------------------------------ (a) sketch
-    ax = fig.add_axes([0.0, 0.50, 1.0, 0.50])
+    ax = fig.add_axes([0.0, 1.0 - 1.55 / 3.28, 1.0, 1.55 / 3.28])
     ax.set_xlim(0, 34)
     ax.set_ylim(-1.2, 16.5)
     ax.axis("off")
@@ -171,17 +171,17 @@ def fig1():
                 arrowprops=dict(arrowstyle="-", lw=0.5, color="#2B6CB0"))
 
     # ------------------------------------------------------------ (b) number line
-    ax = fig.add_axes([0.37, 0.085, 0.60, 0.37])
+    ax = fig.add_axes([0.37, 0.26 / 3.28, 0.60, 1.30 / 3.28])
     rows = ["Shen, from the\nelectron density", "Shen, largest\nallowed by mobility",
             "Elwaradi (compressed),\nlargest allowed by mobility"]
-    y = [2.0, 1.0, 0.0]
+    y = [2.55, 1.3, 0.0]
     for xv, col, lab, ls in ((f("LamBulkAlGaN"), C["bulk"], "bare end\n(H recipe)", "-"),
                              (f("LamECRAlGaN"), C["ecr"], "electron\ncounting", "--"),
                              (0.0, C["neutral"], "neutral\n(ZB recipe)", ":")):
         ax.axvline(xv, color=col, lw=0.9, ls=ls, zorder=1)
-    ax.text(f("LamBulkAlGaN") - 0.06, 2.75, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.5,
+    ax.text(f("LamBulkAlGaN") - 0.06, 3.38, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.5,
             ha="right", va="top")
-    ax.text(0.17, 2.75, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
+    ax.text(0.17, 3.38, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
             ha="left", va="top")
     lp, sg = abs(f("LamLP")), f("LamLPsig")
     ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
@@ -190,17 +190,18 @@ def fig1():
                          (y[2], f("ElwMobStrictHi"), f("ElwMobNetHi"))):
         ax.barh(yy, rnd, height=0.34, color=C["fit"], zorder=2)
         ax.barh(yy, net - rnd, left=rnd, height=0.34, color=C["fit"], alpha=0.30, zorder=2)
-    ax.text(f("LamMobStrict") / 2, y[1] - 0.33, "lines in all\ndirections", fontsize=6.5, ha="center",
-            va="top", color="0.25")
-    ax.text(1.98, y[1] - 0.33, "straight lines,\nthree directions",
-            fontsize=6.5, ha="center", va="top", color="0.25")
+    # what the two shades mean, in the empty band between the two bar rows
+    ym = 0.5 * (y[1] + y[2])
+    ax.text(0.72, ym, "lines in all\ndirections", fontsize=6.5, ha="center", va="center", color="0.25")
+    ax.text(1.98, ym, "straight lines,\nthree directions", fontsize=6.5, ha="center", va="center",
+            color="0.25")
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)
-    ax.set_ylim(-0.45, 2.85)
+    ax.set_ylim(-0.4, 3.45)
     ax.set_xlim(0, 3.45)
     ax.set_xlabel(r"charge per length of the dislocation, $|\Lambda|$ (e nm$^{-1}$)", fontsize=7)
-    ax.text(-0.62, 3.05, "(b)", transform=ax.transData, fontsize=9, fontweight="bold", va="top",
+    ax.text(-0.62, 3.72, "(b)", transform=ax.transData, fontsize=9, fontweight="bold", va="top",
             ha="left", clip_on=False)
     FS.save(fig, "fig1")
 
@@ -296,14 +297,19 @@ def fig3():
             label="measured, 77 K")
     ax.plot(t[:4], [s_["n2DEG_model"] / 1e13 for s_ in b["samples"][:4]], "-", color="0.4",
             label="model, strained")
-    for name, col, mk in (("bulk-terminated (H, improper)", C["bulk"], "v"),
-                          ("electron counting", C["ecr"], "^"), ("neutral lines", C["neutral"], "s")):
-        ax.plot(100, b["predictions_t100"][name]["n2DEG_model"] / 1e13, mk, color=col, ms=4.5)
-    ax.text(105, b["predictions_t100"]["bulk-terminated (H, improper)"]["n2DEG_model"] / 1e13, "bare ends",
+    # neutral and electron-counting lines give nearly the same density, so their symbols sit
+    # side by side instead of on top of each other
+    for name, col, mk, xm in (("bulk-terminated (H, improper)", C["bulk"], "v", 100),
+                              ("electron counting", C["ecr"], "^", 102.5),
+                              ("neutral lines", C["neutral"], "s", 97.5)):
+        ax.plot(xm, b["predictions_t100"][name]["n2DEG_model"] / 1e13, mk, color=col, ms=4.5)
+    ax.text(107, b["predictions_t100"]["bulk-terminated (H, improper)"]["n2DEG_model"] / 1e13, "bare ends",
             fontsize=fs, color=C["bulk"], va="center")
-    ax.text(105, b["predictions_t100"]["neutral lines"]["n2DEG_model"] / 1e13 + 0.04, "neutral or\nelectron\ncounting",
-            fontsize=fs, color=C["neutral"], va="center")
+    ax.text(107, b["predictions_t100"]["neutral lines"]["n2DEG_model"] / 1e13 + 0.04, "neutral or\nelectron\ncounting",
+            fontsize=fs, color="0.25", va="center")
     ax.axvspan(65, 75, color="0.92", lw=0)
+    ax.text(70, 0.42, "critical thickness", rotation=90, fontsize=6.5, color="0.4", ha="center",
+            va="center")
     ax.set_xlabel("doped AlGaN thickness (nm)")
     ax.set_ylabel(r"electron density ($10^{13}$ cm$^{-2}$)")
     ax.set_ylim(0, 1.5)
@@ -356,13 +362,14 @@ def fig3():
                             ("neutral", C["neutral"], "s", "neutral")):
         ax.plot(tt, hse[k], mk + "-", color=col, ms=4, lw=0.8, label=lab)
     ax.axhline(1.0, color="0.6", lw=0.6, ls=":")
-    ax.axvline(6.5, color="0.6", lw=0.6, ls="--")
-    ax.text(6.7, 0.04, "critical\nthickness", fontsize=fs, color="0.4", va="bottom")
+    # the line stops below the key so that no label crosses it
+    ax.plot([6.5, 6.5], [0, 0.62], color="0.6", lw=0.6, ls="--")
+    ax.text(6.8, 0.03, "critical thickness", fontsize=fs, color="0.4", va="bottom")
     ax.set_xlim(0, 19)
     ax.set_ylim(0, 1.05)
     ax.set_xlabel("AlN thickness on GaN (nm)")
     ax.set_ylabel("relaxation needed, $r$")
-    ax.legend(frameon=False, loc="upper left", fontsize=fs)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.95), fontsize=fs)
     # (d) prediction: change of the interface charge as the compressed AlGaN relaxes
     ax = axs[3]
     FS.label(ax, "(d)", x=-0.15)
