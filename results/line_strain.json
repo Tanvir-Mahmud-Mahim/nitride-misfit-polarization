@@ -1,0 +1,883 @@
+{
+ "description": "The strain field of each misfit dislocation, added to its charge, in the exact line scattering.",
+ "b_nm": 0.3189,
+ "nu_from_C13_C33": 0.194699,
+ "n_s_cm2": 6450000000000.0,
+ "L_A_per_cm": 262637.0,
+ "mu_cm2Vs": 1108.0,
+ "mu_ref_cm2Vs": [
+  2727.0,
+  2899.0,
+  3019.0,
+  2711.0
+ ],
+ "check_core_charge": {
+  "formula_e_per_nm": -0.0741113,
+  "numeric_e_per_nm": -0.0741113
+ },
+ "check_integration_by_parts": 4.15657e-05,
+ "check_line_charge": -4.99884e-06,
+ "check_strain_fourier_transforms": 0.000613708,
+ "shen_77K": [
+  {
+   "label": "baseline",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.259485,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 58267.2,
+     "U_max_over_EF": 0.155207,
+     "U_min_over_EF": -0.783807
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 19490.8,
+     "U_max_over_EF": 0.216582,
+     "U_min_over_EF": -0.46155
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 11362.4,
+     "U_max_over_EF": 0.30665,
+     "U_min_over_EF": -0.139289
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 10593.1,
+     "U_max_over_EF": 0.404083,
+     "U_min_over_EF": 1.81028e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 7867.56,
+     "U_max_over_EF": 0.538579,
+     "U_min_over_EF": 1.91528e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 4172.28,
+     "U_max_over_EF": 0.712149,
+     "U_min_over_EF": 2.02055e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1962.37,
+     "U_max_over_EF": 0.924233,
+     "U_min_over_EF": 2.1285e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1067.97,
+     "U_max_over_EF": 1.80616,
+     "U_min_over_EF": 2.45278e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 3.80735,
+     "U_min_over_EF": 3.1969e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 6.93487,
+     "U_min_over_EF": 4.53848e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 10.1503,
+     "U_min_over_EF": 6.11034e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 58267.2,
+   "Lambda_strict_e_per_nm": 1.27622,
+   "Lambda_estimate_e_per_nm": [
+    1.01844,
+    1.03374,
+    1.04337,
+    1.01692
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "HSE piezo constants",
+   "constants": "HSE",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.313726,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 67635.0,
+     "U_max_over_EF": 0.177963,
+     "U_min_over_EF": -0.830821
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 23391.8,
+     "U_max_over_EF": 0.233485,
+     "U_min_over_EF": -0.508565
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 11520.0,
+     "U_max_over_EF": 0.310097,
+     "U_min_over_EF": -0.186305
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 10077.9,
+     "U_max_over_EF": 0.389489,
+     "U_min_over_EF": 2.13012e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 8630.08,
+     "U_max_over_EF": 0.49967,
+     "U_min_over_EF": 2.23523e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 5104.03,
+     "U_max_over_EF": 0.655746,
+     "U_min_over_EF": 2.34048e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 2419.06,
+     "U_max_over_EF": 0.858808,
+     "U_min_over_EF": 2.44719e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1071.08,
+     "U_max_over_EF": 1.65587,
+     "U_min_over_EF": 2.74676e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 3.6355,
+     "U_min_over_EF": 3.47912e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 6.77047,
+     "U_min_over_EF": 4.82797e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 10.0002,
+     "U_min_over_EF": 6.41514e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 67635.0,
+   "Lambda_strict_e_per_nm": 1.28206,
+   "Lambda_estimate_e_per_nm": [
+    1.0706,
+    1.08315,
+    1.09106,
+    1.06936
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "e15 = -0.45",
+   "constants": "PBEsol",
+   "e15": -0.45,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": 0.0185754,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 153886.0,
+     "U_max_over_EF": 0.0934072,
+     "U_min_over_EF": -1.01379
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 131406.0,
+     "U_max_over_EF": 0.121467,
+     "U_min_over_EF": -0.691536
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 77717.0,
+     "U_max_over_EF": 0.158254,
+     "U_min_over_EF": -0.369281
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 39444.0,
+     "U_max_over_EF": 0.195079,
+     "U_min_over_EF": -0.127589
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 38136.8,
+     "U_max_over_EF": 0.245032,
+     "U_min_over_EF": 1.98166e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 19958.2,
+     "U_max_over_EF": 0.379179,
+     "U_min_over_EF": 2.08679e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 6717.24,
+     "U_max_over_EF": 0.612181,
+     "U_min_over_EF": 2.19198e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1479.08,
+     "U_max_over_EF": 1.13853,
+     "U_min_over_EF": 2.41208e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.53,
+     "U_max_over_EF": 2.56034,
+     "U_min_over_EF": 2.89416e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 5.26872,
+     "U_min_over_EF": 3.9345e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 8.22895,
+     "U_min_over_EF": 5.26028e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 153886.0,
+   "Lambda_strict_e_per_nm": 1.64633,
+   "Lambda_estimate_e_per_nm": [
+    1.22018,
+    1.23256,
+    1.24036,
+    1.21895
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "e15 = +0.45",
+   "constants": "PBEsol",
+   "e15": 0.45,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.537545,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 7426.61,
+     "U_max_over_EF": 0.321,
+     "U_min_over_EF": -0.553815
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 4631.24,
+     "U_max_over_EF": 0.444686,
+     "U_min_over_EF": -0.231531
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 3996.34,
+     "U_max_over_EF": 0.601324,
+     "U_min_over_EF": 1.63705e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 3635.15,
+     "U_max_over_EF": 0.741813,
+     "U_min_over_EF": 1.74197e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 2397.09,
+     "U_max_over_EF": 0.906979,
+     "U_min_over_EF": 1.84896e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 1273.34,
+     "U_max_over_EF": 1.13963,
+     "U_min_over_EF": 1.97076e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1068.86,
+     "U_max_over_EF": 1.6145,
+     "U_min_over_EF": 2.16059e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 3.03163,
+     "U_min_over_EF": 2.71051e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 5.38265,
+     "U_min_over_EF": 3.70035e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 8.80228,
+     "U_min_over_EF": 5.31835e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 12.2165,
+     "U_min_over_EF": 7.12294e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 7426.61,
+   "Lambda_strict_e_per_nm": 0.967005,
+   "Lambda_estimate_e_per_nm": [
+    0.748342,
+    0.757206,
+    0.762793,
+    0.74746
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "nu = 0.3",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.3,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.357661,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 47802.4,
+     "U_max_over_EF": 0.177973,
+     "U_min_over_EF": -0.593839
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 18528.5,
+     "U_max_over_EF": 0.24165,
+     "U_min_over_EF": -0.271582
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 14139.9,
+     "U_max_over_EF": 0.335571,
+     "U_min_over_EF": 1.89986e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 11658.3,
+     "U_max_over_EF": 0.442156,
+     "U_min_over_EF": 2.005e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 6139.73,
+     "U_max_over_EF": 0.603824,
+     "U_min_over_EF": 2.11016e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 2781.06,
+     "U_max_over_EF": 0.816955,
+     "U_min_over_EF": 2.2162e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1401.66,
+     "U_max_over_EF": 1.09048,
+     "U_min_over_EF": 2.33166e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1066.64,
+     "U_max_over_EF": 2.18003,
+     "U_min_over_EF": 2.70674e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 4.29065,
+     "U_min_over_EF": 3.50472e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 7.50632,
+     "U_min_over_EF": 4.91381e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 10.7805,
+     "U_min_over_EF": 6.54724e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 47802.4,
+   "Lambda_strict_e_per_nm": 1.25315,
+   "Lambda_estimate_e_per_nm": [
+    0.92471,
+    0.933933,
+    0.939745,
+    0.923793
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "gap deformation potentials",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": -6.07,
+   "a_ct_eV": -8.88,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.259485,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 93000.9,
+     "U_max_over_EF": 0.149822,
+     "U_min_over_EF": -0.643581
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 29302.5,
+     "U_max_over_EF": 0.204428,
+     "U_min_over_EF": -0.321325
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 17851.4,
+     "U_max_over_EF": 0.283292,
+     "U_min_over_EF": 1.75926e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 16544.0,
+     "U_max_over_EF": 0.37013,
+     "U_min_over_EF": 1.8644e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 8910.71,
+     "U_max_over_EF": 0.50691,
+     "U_min_over_EF": 1.96949e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 3883.57,
+     "U_max_over_EF": 0.729448,
+     "U_min_over_EF": 2.07487e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1814.62,
+     "U_max_over_EF": 0.989073,
+     "U_min_over_EF": 2.18389e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1068.09,
+     "U_max_over_EF": 1.93302,
+     "U_min_over_EF": 2.50707e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 3.93295,
+     "U_min_over_EF": 3.23866e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 7.05485,
+     "U_min_over_EF": 4.56965e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 10.2651,
+     "U_min_over_EF": 6.13458e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 93000.9,
+   "Lambda_strict_e_per_nm": 1.27374,
+   "Lambda_estimate_e_per_nm": [
+    0.992206,
+    1.00506,
+    1.01574,
+    0.9911
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "no deformation potential",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": 0.0,
+   "a_ct_eV": 0.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -0.259485,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 128400.0,
+     "U_max_over_EF": 0.1024,
+     "U_min_over_EF": -0.1268
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 81617.4,
+     "U_max_over_EF": 0.231595,
+     "U_min_over_EF": 1.29108e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 10886.1,
+     "U_max_over_EF": 0.55396,
+     "U_min_over_EF": 1.43138e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 4162.03,
+     "U_max_over_EF": 0.797117,
+     "U_min_over_EF": 1.53679e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 2042.17,
+     "U_max_over_EF": 1.0567,
+     "U_min_over_EF": 1.64497e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 1258.19,
+     "U_max_over_EF": 1.39448,
+     "U_min_over_EF": 1.76799e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1082.89,
+     "U_max_over_EF": 1.84926,
+     "U_min_over_EF": 1.91955e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1066.48,
+     "U_max_over_EF": 3.07115,
+     "U_min_over_EF": 2.33242e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 5.18281,
+     "U_min_over_EF": 3.12565e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 8.35918,
+     "U_min_over_EF": 4.49873e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 11.5937,
+     "U_min_over_EF": 6.08836e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 128400.0,
+   "Lambda_strict_e_per_nm": 0.975601,
+   "Lambda_estimate_e_per_nm": [
+    0.722688,
+    0.733384,
+    0.740124,
+    0.721624
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  },
+  {
+   "label": "no strain field",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": 0.0,
+   "a_ct_eV": 0.0,
+   "b_sign": 1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": -8.13687e-22,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 1.59303e+34,
+     "U_max_over_EF": 3.21101e-22,
+     "U_min_over_EF": -3.97618e-22
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.2,
+     "mobility_lines_cm2Vs": 28131.6,
+     "U_max_over_EF": 0.322267,
+     "U_min_over_EF": 1.37265e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.4,
+     "mobility_lines_cm2Vs": 5689.4,
+     "U_max_over_EF": 0.644896,
+     "U_min_over_EF": 2.74598e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.55,
+     "mobility_lines_cm2Vs": 2609.54,
+     "U_max_over_EF": 0.891468,
+     "U_min_over_EF": 3.78413e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.7,
+     "mobility_lines_cm2Vs": 1477.2,
+     "U_max_over_EF": 1.18049,
+     "U_min_over_EF": 4.89912e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.85,
+     "mobility_lines_cm2Vs": 1121.23,
+     "U_max_over_EF": 1.58219,
+     "U_min_over_EF": 6.25297e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.0,
+     "mobility_lines_cm2Vs": 1070.14,
+     "U_max_over_EF": 2.08971,
+     "U_min_over_EF": 7.9037e-06
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1066.47,
+     "U_max_over_EF": 3.35101,
+     "U_min_over_EF": 1.21429e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.7,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 5.43085,
+     "U_min_over_EF": 1.98289e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.2,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 8.51795,
+     "U_min_over_EF": 3.28039e-05
+    },
+    {
+     "Lambda_abs_e_per_nm": 2.65,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 11.6598,
+     "U_min_over_EF": 4.77123e-05
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 1.59303e+34,
+   "Lambda_strict_e_per_nm": 0.88753,
+   "Lambda_estimate_e_per_nm": [
+    0.627932,
+    0.639042,
+    0.646043,
+    0.626827
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  }
+ ],
+ "compressed_sign_test": [
+  {
+   "label": "compressed, lines attract",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": -1,
+   "line_sign": "attracts",
+   "core_charge_e_per_nm": 0.259485,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 4273.85,
+     "U_max_over_EF": 0.784646,
+     "U_min_over_EF": -0.155153
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.3,
+     "mobility_lines_cm2Vs": 23410.7,
+     "U_max_over_EF": 0.300427,
+     "U_min_over_EF": -0.25704
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.64,
+     "mobility_lines_cm2Vs": 239594.0,
+     "U_max_over_EF": -1.87323e-05,
+     "U_min_over_EF": -0.479817
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.84,
+     "mobility_lines_cm2Vs": 793703.0,
+     "U_max_over_EF": -2.01309e-05,
+     "U_min_over_EF": -0.698209
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 8341630.0,
+     "U_max_over_EF": -2.33439e-05,
+     "U_min_over_EF": -1.35067
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 4273.85,
+   "Lambda_strict_e_per_nm": null,
+   "Lambda_estimate_e_per_nm": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    2726.11,
+    2897.99,
+    3017.91,
+    2710.12
+   ]
+  },
+  {
+   "label": "compressed, lines repel",
+   "constants": "PBEsol",
+   "e15": 0.0,
+   "nu": 0.194699,
+   "a_cz_eV": -8.0,
+   "a_ct_eV": -8.0,
+   "b_sign": -1,
+   "line_sign": "repels",
+   "core_charge_e_per_nm": 0.259485,
+   "rows": [
+    {
+     "Lambda_abs_e_per_nm": 0.0,
+     "mobility_lines_cm2Vs": 4273.85,
+     "U_max_over_EF": 0.784646,
+     "U_min_over_EF": -0.155153
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.3,
+     "mobility_lines_cm2Vs": 1507.21,
+     "U_max_over_EF": 1.33279,
+     "U_min_over_EF": -0.0927138
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.64,
+     "mobility_lines_cm2Vs": 1076.64,
+     "U_max_over_EF": 2.26003,
+     "U_min_over_EF": -0.0430283
+    },
+    {
+     "Lambda_abs_e_per_nm": 0.84,
+     "mobility_lines_cm2Vs": 1066.94,
+     "U_max_over_EF": 2.96128,
+     "U_min_over_EF": -0.0228262
+    },
+    {
+     "Lambda_abs_e_per_nm": 1.3,
+     "mobility_lines_cm2Vs": 1066.46,
+     "U_max_over_EF": 4.95603,
+     "U_min_over_EF": -0.00048369
+    }
+   ],
+   "mobility_strain_only_cm2Vs": 4273.85,
+   "Lambda_strict_e_per_nm": 0.606318,
+   "Lambda_estimate_e_per_nm": [
+    0.210835,
+    0.226032,
+    0.235609,
+    0.209323
+   ],
+   "mobility_bare_with_reference_cm2Vs": [
+    766.647,
+    779.652,
+    788.076,
+    765.377
+   ]
+  }
+ ]
+}
