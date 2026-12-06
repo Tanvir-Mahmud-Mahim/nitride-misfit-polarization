@@ -98,3 +98,17 @@ def test_mondal_recipe_is_bare_ends():
     here = os.path.dirname(os.path.abspath(__file__))
     d = json.load(open(os.path.join(here, "..", "results", "mondal_relaxation.json")))
     assert abs(d["fig4c_slope_1e13cm2_per_unit_r"] / d["bare_end_slope_HSE_1e13cm2"] - 1) < 0.03
+
+
+def test_gate_share_is_an_upper_limit_for_spread_levels():
+    # dq/dE = 1/(u + 1/g) <= 1/u: spreading the trap levels in energy can only lower the gate response
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "trapped_limit.json")))
+    assert d["summary"]["response_never_above_1_over_u"]
+    for row in d["rows"].values():
+        sh = [row["spread_levels"][k]["gate_share"] for k in sorted(row["spread_levels"])]
+        assert all(b <= a + 1e-9 for a, b in zip(sh, sh[1:]))
+        assert sh[0] <= row["gate_share_on_lines"] + 1e-3
+
