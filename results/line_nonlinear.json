@@ -1,0 +1,462 @@
+{
+ "description": "Mobility limits with nonlinear screening and thermal spread.",
+ "check_linear_vs_run_line_exact": 9.089694233119819e-05,
+ "check_weak_line_nonlinear_vs_linear": 8.892692608469728e-07,
+ "check_neutrality_2e_per_nm": 0.9999999999571538,
+ "check_reflection_vectorized": 2.7755575615628914e-15,
+ "check_poschl_teller_wells_and_barriers": 5.9207204795568014e-05,
+ "sign_test_shen_sheet": [
+  {
+   "Lambda_abs_e_per_nm": 0.3,
+   "mobility_repelling_cm2Vs": 11256.008187821793,
+   "mobility_attracting_cm2Vs": 1577227.835672227
+  },
+  {
+   "Lambda_abs_e_per_nm": 0.64,
+   "mobility_repelling_cm2Vs": 1811.26056138738,
+   "mobility_attracting_cm2Vs": 2133606.0085150856
+  },
+  {
+   "Lambda_abs_e_per_nm": 0.84,
+   "mobility_repelling_cm2Vs": 1131.1571807555952,
+   "mobility_attracting_cm2Vs": 2562811.0891434867
+  },
+  {
+   "Lambda_abs_e_per_nm": 1.3,
+   "mobility_repelling_cm2Vs": 1066.485197677612,
+   "mobility_attracting_cm2Vs": 3962375.8239588393
+  }
+ ],
+ "shen_77K": {
+  "label": "Shen 77 K",
+  "sign": "repels electrons (barrier)",
+  "T_K": 77.0,
+  "n_s_cm2": 6449999999999.999,
+  "mu_cm2Vs": 1108.0,
+  "mu_ref_cm2Vs": [
+   2727.0,
+   2899.0,
+   3019.0,
+   2711.0
+  ],
+  "L_A_per_cm": 262636.5817813589,
+  "Lambda_bare_e_per_nm": 2.645081574331336,
+  "rows": [
+   {
+    "Lambda_e_per_nm": 0.1,
+    "iterations": 29,
+    "peak_U_over_EF": 0.16095906689250164,
+    "strip_below_half_density_nm": 0.0,
+    "tau_lines_thermal_ps": 14.511941901051955,
+    "tau_lines_EF_ps": 13.839835805517001,
+    "mobility_lines_thermal_cm2Vs": 127619.46905366603,
+    "mobility_lines_EF_cm2Vs": 121708.90080272191
+   },
+   {
+    "Lambda_e_per_nm": 0.25,
+    "iterations": 39,
+    "peak_U_over_EF": 0.402421603496859,
+    "strip_below_half_density_nm": 0.0,
+    "tau_lines_thermal_ps": 1.9434777236895113,
+    "tau_lines_EF_ps": 1.843209139875309,
+    "mobility_lines_thermal_cm2Vs": 17091.137554575227,
+    "mobility_lines_EF_cm2Vs": 16209.365596254202
+   },
+   {
+    "Lambda_e_per_nm": 0.4,
+    "iterations": 47,
+    "peak_U_over_EF": 0.6442119702898447,
+    "strip_below_half_density_nm": 2.685546875,
+    "tau_lines_thermal_ps": 0.6483998798937168,
+    "tau_lines_EF_ps": 0.6093105611341512,
+    "mobility_lines_thermal_cm2Vs": 5702.093418696681,
+    "mobility_lines_EF_cm2Vs": 5358.338038487802
+   },
+   {
+    "Lambda_e_per_nm": 0.55,
+    "iterations": 58,
+    "peak_U_over_EF": 0.8904866065975031,
+    "strip_below_half_density_nm": 5.126953125,
+    "tau_lines_thermal_ps": 0.2973482315664226,
+    "tau_lines_EF_ps": 0.275919154258206,
+    "mobility_lines_thermal_cm2Vs": 2614.9100992336953,
+    "mobility_lines_EF_cm2Vs": 2426.46064932332
+   },
+   {
+    "Lambda_e_per_nm": 0.7,
+    "iterations": 87,
+    "peak_U_over_EF": 1.1789131961571124,
+    "strip_below_half_density_nm": 7.080078125,
+    "tau_lines_thermal_ps": 0.16824225499979473,
+    "tau_lines_EF_ps": 0.15746663151286458,
+    "mobility_lines_thermal_cm2Vs": 1479.5392237553601,
+    "mobility_lines_EF_cm2Vs": 1384.7773126685638
+   },
+   {
+    "Lambda_e_per_nm": 0.85,
+    "iterations": 127,
+    "peak_U_over_EF": 1.5798705270751205,
+    "strip_below_half_density_nm": 8.7890625,
+    "tau_lines_thermal_ps": 0.1275521507353046,
+    "tau_lines_EF_ps": 0.12553598336716287,
+    "mobility_lines_thermal_cm2Vs": 1121.7063756514049,
+    "mobility_lines_EF_cm2Vs": 1103.9759980906376
+   },
+   {
+    "Lambda_e_per_nm": 1.0,
+    "iterations": 165,
+    "peak_U_over_EF": 2.08677032085003,
+    "strip_below_half_density_nm": 10.7421875,
+    "tau_lines_thermal_ps": 0.12169471661948073,
+    "tau_lines_EF_ps": 0.12194521179484649,
+    "mobility_lines_thermal_cm2Vs": 1070.195513977952,
+    "mobility_lines_EF_cm2Vs": 1072.398393613128
+   },
+   {
+    "Lambda_e_per_nm": 1.15,
+    "iterations": 202,
+    "peak_U_over_EF": 2.679891970223061,
+    "strip_below_half_density_nm": 12.6953125,
+    "tau_lines_thermal_ps": 0.12128974307816853,
+    "tau_lines_EF_ps": 0.12173813130406393,
+    "mobility_lines_thermal_cm2Vs": 1066.6341361364864,
+    "mobility_lines_EF_cm2Vs": 1070.5773070579837
+   },
+   {
+    "Lambda_e_per_nm": 1.3,
+    "iterations": 239,
+    "peak_U_over_EF": 3.3470091801608954,
+    "strip_below_half_density_nm": 14.648437499999998,
+    "tau_lines_thermal_ps": 0.12127280689846144,
+    "tau_lines_EF_ps": 0.12173060892379794,
+    "mobility_lines_thermal_cm2Vs": 1066.485197677612,
+    "mobility_lines_EF_cm2Vs": 1070.5111544932813
+   },
+   {
+    "Lambda_e_per_nm": 1.5,
+    "iterations": 287,
+    "peak_U_over_EF": 4.336414962754287,
+    "strip_below_half_density_nm": 17.08984375,
+    "tau_lines_thermal_ps": 0.12127232433584861,
+    "tau_lines_EF_ps": 0.12173042274169113,
+    "mobility_lines_thermal_cm2Vs": 1066.4809539737125,
+    "mobility_lines_EF_cm2Vs": 1070.5095171892058
+   },
+   {
+    "Lambda_e_per_nm": 2.0,
+    "iterations": 407,
+    "peak_U_over_EF": 7.220406943781312,
+    "strip_below_half_density_nm": 23.193359374999996,
+    "tau_lines_thermal_ps": 0.1212723219522289,
+    "tau_lines_EF_ps": 0.12173042198080126,
+    "mobility_lines_thermal_cm2Vs": 1066.4809330119224,
+    "mobility_lines_EF_cm2Vs": 1070.509510497864
+   },
+   {
+    "Lambda_e_per_nm": 2.65,
+    "iterations": 562,
+    "peak_U_over_EF": 11.651709065697617,
+    "strip_below_half_density_nm": 30.76171875,
+    "tau_lines_thermal_ps": 0.12127232195222855,
+    "tau_lines_EF_ps": 0.12173042198080129,
+    "mobility_lines_thermal_cm2Vs": 1066.4809330119192,
+    "mobility_lines_EF_cm2Vs": 1070.5095104978643
+   }
+  ],
+  "Lambda_strict_e_per_nm": 0.889913064563824,
+  "Lambda_estimate_e_per_nm": [
+   0.6405772642408691,
+   0.65126551561274,
+   0.6577257853416965,
+   0.6394847396642286
+  ],
+  "mobility_bare_lines_only_cm2Vs": 1066.4809330119192,
+  "Lambda_used_for_bare_e_per_nm": 2.65,
+  "mobility_bare_with_reference_cm2Vs": [
+   766.6556272933205,
+   779.6603431032714,
+   788.0849255094519,
+   765.3856791515378
+  ]
+ },
+ "shen_77K_mu2_83": {
+  "label": "Shen 77 K, barrier mobility 83",
+  "sign": "repels electrons (barrier)",
+  "T_K": 77.0,
+  "n_s_cm2": 5231573491895.268,
+  "mu_cm2Vs": 1225.5292519541888,
+  "mu_ref_cm2Vs": [
+   2728.7706785535547,
+   2909.6441736654656,
+   3041.6316312054146,
+   2751.641382301924
+  ],
+  "L_A_per_cm": 262636.5817813589,
+  "Lambda_bare_e_per_nm": 2.645081574331336,
+  "rows": [
+   {
+    "Lambda_e_per_nm": 0.1,
+    "iterations": 36,
+    "peak_U_over_EF": 0.19010272094789255,
+    "strip_below_half_density_nm": 0.0,
+    "tau_lines_thermal_ps": 11.56489741748962,
+    "tau_lines_EF_ps": 10.755992704456238,
+    "mobility_lines_thermal_cm2Vs": 101702.86500204027,
+    "mobility_lines_EF_cm2Vs": 94589.27602158516
+   },
+   {
+    "Lambda_e_per_nm": 0.25,
+    "iterations": 45,
+    "peak_U_over_EF": 0.47547730473877586,
+    "strip_below_half_density_nm": 0.0,
+    "tau_lines_thermal_ps": 1.5185146895683341,
+    "tau_lines_EF_ps": 1.3975660143868265,
+    "mobility_lines_thermal_cm2Vs": 13353.970113321326,
+    "mobility_lines_EF_cm2Vs": 12290.335362393236
+   },
+   {
+    "Lambda_e_per_nm": 0.4,
+    "iterations": 54,
+    "peak_U_over_EF": 0.7635332486723923,
+    "strip_below_half_density_nm": 4.150390625,
+    "tau_lines_thermal_ps": 0.4974755098783272,
+    "tau_lines_EF_ps": 0.45008315988770337,
+    "mobility_lines_thermal_cm2Vs": 4374.849408215435,
+    "mobility_lines_EF_cm2Vs": 3958.0763406102988
+   },
+   {
+    "Lambda_e_per_nm": 0.55,
+    "iterations": 76,
+    "peak_U_over_EF": 1.0801181975505068,
+    "strip_below_half_density_nm": 6.8359375,
+    "tau_lines_thermal_ps": 0.22887183172313708,
+    "tau_lines_EF_ps": 0.20602333265643022,
+    "mobility_lines_thermal_cm2Vs": 2012.7217876836635,
+    "mobility_lines_EF_cm2Vs": 1811.7898008104976
+   },
+   {
+    "Lambda_e_per_nm": 0.7,
+    "iterations": 123,
+    "peak_U_over_EF": 1.5221121133302657,
+    "strip_below_half_density_nm": 9.033203125,
+    "tau_lines_thermal_ps": 0.14723044813062536,
+    "tau_lines_EF_ps": 0.14218280279698392,
+    "mobility_lines_thermal_cm2Vs": 1294.7592918354844,
+    "mobility_lines_EF_cm2Vs": 1250.369793735038
+   },
+   {
+    "Lambda_e_per_nm": 0.85,
+    "iterations": 169,
+    "peak_U_over_EF": 2.1212538478490752,
+    "strip_below_half_density_nm": 11.474609375,
+    "tau_lines_thermal_ps": 0.13511651220026988,
+    "tau_lines_EF_ps": 0.13544828645871831,
+    "mobility_lines_thermal_cm2Vs": 1188.2281272178789,
+    "mobility_lines_EF_cm2Vs": 1191.1457832419699
+   },
+   {
+    "Lambda_e_per_nm": 1.0,
+    "iterations": 215,
+    "peak_U_over_EF": 2.845818076175388,
+    "strip_below_half_density_nm": 13.671875,
+    "tau_lines_thermal_ps": 0.13444494527949138,
+    "tau_lines_EF_ps": 0.13517126722255723,
+    "mobility_lines_thermal_cm2Vs": 1182.3223005236896,
+    "mobility_lines_EF_cm2Vs": 1188.7096483623252
+   },
+   {
+    "Lambda_e_per_nm": 1.15,
+    "iterations": 259,
+    "peak_U_over_EF": 3.6751389969134722,
+    "strip_below_half_density_nm": 16.113281249999996,
+    "tau_lines_thermal_ps": 0.1344264700809204,
+    "tau_lines_EF_ps": 0.1351651554450929,
+    "mobility_lines_thermal_cm2Vs": 1182.1598277789415,
+    "mobility_lines_EF_cm2Vs": 1188.6559007797966
+   },
+   {
+    "Lambda_e_per_nm": 1.3,
+    "iterations": 304,
+    "peak_U_over_EF": 4.594920429641476,
+    "strip_below_half_density_nm": 18.310546875,
+    "tau_lines_thermal_ps": 0.13442616960489154,
+    "tau_lines_EF_ps": 0.1351650752771416,
+    "mobility_lines_thermal_cm2Vs": 1182.15718536268,
+    "mobility_lines_EF_cm2Vs": 1188.6551957748122
+   },
+   {
+    "Lambda_e_per_nm": 1.5,
+    "iterations": 363,
+    "peak_U_over_EF": 5.943650748096101,
+    "strip_below_half_density_nm": 21.240234375,
+    "tau_lines_thermal_ps": 0.1344261664918927,
+    "tau_lines_EF_ps": 0.13516507461087926,
+    "mobility_lines_thermal_cm2Vs": 1182.1571579866566,
+    "mobility_lines_EF_cm2Vs": 1188.6551899156343
+   },
+   {
+    "Lambda_e_per_nm": 2.0,
+    "iterations": 510,
+    "peak_U_over_EF": 9.818591920621119,
+    "strip_below_half_density_nm": 28.80859375,
+    "tau_lines_thermal_ps": 0.13442616648819422,
+    "tau_lines_EF_ps": 0.13516507461029226,
+    "mobility_lines_thermal_cm2Vs": 1182.1571579541317,
+    "mobility_lines_EF_cm2Vs": 1188.6551899104722
+   },
+   {
+    "Lambda_e_per_nm": 2.65,
+    "iterations": 701,
+    "peak_U_over_EF": 15.692793706037872,
+    "strip_below_half_density_nm": 38.0859375,
+    "tau_lines_thermal_ps": 0.13442616648819417,
+    "tau_lines_EF_ps": 0.13516507461029234,
+    "mobility_lines_thermal_cm2Vs": 1182.1571579541312,
+    "mobility_lines_EF_cm2Vs": 1188.655189910473
+   }
+  ],
+  "Lambda_strict_e_per_nm": 0.7974785737062914,
+  "Lambda_estimate_e_per_nm": [
+   0.5307001415373513,
+   0.5403725435461421,
+   0.5463194805485351,
+   0.5320345968626893
+  ],
+  "mobility_bare_lines_only_cm2Vs": 1182.1571579541312,
+  "Lambda_used_for_bare_e_per_nm": 2.65,
+  "mobility_bare_with_reference_cm2Vs": [
+   824.8262113033486,
+   840.6216255950764,
+   851.2941305014105,
+   826.9036970051055
+  ]
+ },
+ "elwaradi_300K": {
+  "R_bar_0.2": {
+   "label": "Elwaradi R_bar_0.2",
+   "sign": "attracts electrons (well)",
+   "T_K": 300.0,
+   "n_s_cm2": 2200000000000.0,
+   "mu_cm2Vs": 310.0,
+   "mu_ref_cm2Vs": [
+    460.0
+   ],
+   "L_A_per_cm": 190523.26713468798,
+   "Lambda_bare_e_per_nm": 2.6393344383276034,
+   "rows": [
+    {
+     "Lambda_e_per_nm": 0.5,
+     "iterations": 55,
+     "peak_U_over_EF": 3.8901899925200967,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 934.5519433326441,
+     "tau_lines_EF_ps": 413.6845435146428,
+     "mobility_lines_thermal_cm2Vs": 8218543.295197335,
+     "mobility_lines_EF_cm2Vs": 3637983.2664035074
+    },
+    {
+     "Lambda_e_per_nm": 1.0,
+     "iterations": 57,
+     "peak_U_over_EF": 7.377178985231429,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 1402.868306970501,
+     "tau_lines_EF_ps": 1037.7742239658767,
+     "mobility_lines_thermal_cm2Vs": 12336964.253888912,
+     "mobility_lines_EF_cm2Vs": 9126290.358873682
+    },
+    {
+     "Lambda_e_per_nm": 2.0,
+     "iterations": 59,
+     "peak_U_over_EF": 14.163583384896103,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 2982.803567261651,
+     "tau_lines_EF_ps": 3039.9666249982038,
+     "mobility_lines_thermal_cm2Vs": 26231073.01151191,
+     "mobility_lines_EF_cm2Vs": 26733770.660631787
+    },
+    {
+     "Lambda_e_per_nm": 2.64,
+     "iterations": 60,
+     "peak_U_over_EF": 18.48084498843437,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 4433.439714173441,
+     "tau_lines_EF_ps": 4793.876651910925,
+     "mobility_lines_thermal_cm2Vs": 38988112.429201335,
+     "mobility_lines_EF_cm2Vs": 42157830.922771975
+    }
+   ],
+   "Lambda_strict_e_per_nm": null,
+   "Lambda_estimate_e_per_nm": [
+    null
+   ],
+   "mobility_bare_lines_only_cm2Vs": 38988112.429201335,
+   "Lambda_used_for_bare_e_per_nm": 2.64,
+   "mobility_bare_with_reference_cm2Vs": [
+    459.99457276871624
+   ]
+  },
+  "R_bar_0.25": {
+   "label": "Elwaradi R_bar_0.25",
+   "sign": "attracts electrons (well)",
+   "T_K": 300.0,
+   "n_s_cm2": 2200000000000.0,
+   "mu_cm2Vs": 310.0,
+   "mu_ref_cm2Vs": [
+    460.0
+   ],
+   "L_A_per_cm": 238154.08391835995,
+   "Lambda_bare_e_per_nm": 2.6393344383276034,
+   "rows": [
+    {
+     "Lambda_e_per_nm": 0.5,
+     "iterations": 55,
+     "peak_U_over_EF": 3.8901899925200967,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 747.6415546661154,
+     "tau_lines_EF_ps": 330.9476348117143,
+     "mobility_lines_thermal_cm2Vs": 6574834.636157869,
+     "mobility_lines_EF_cm2Vs": 2910386.6131228064
+    },
+    {
+     "Lambda_e_per_nm": 1.0,
+     "iterations": 57,
+     "peak_U_over_EF": 7.377178985231429,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 1122.2946455764006,
+     "tau_lines_EF_ps": 830.2193791727013,
+     "mobility_lines_thermal_cm2Vs": 9869571.40311113,
+     "mobility_lines_EF_cm2Vs": 7301032.287098945
+    },
+    {
+     "Lambda_e_per_nm": 2.0,
+     "iterations": 59,
+     "peak_U_over_EF": 14.163583384896103,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 2386.242853809321,
+     "tau_lines_EF_ps": 2431.9732999985627,
+     "mobility_lines_thermal_cm2Vs": 20984858.40920954,
+     "mobility_lines_EF_cm2Vs": 21387016.52850543
+    },
+    {
+     "Lambda_e_per_nm": 2.64,
+     "iterations": 60,
+     "peak_U_over_EF": 18.48084498843437,
+     "strip_below_half_density_nm": 0.0,
+     "tau_lines_thermal_ps": 3546.751771338753,
+     "tau_lines_EF_ps": 3835.1013215287403,
+     "mobility_lines_thermal_cm2Vs": 31190489.943361066,
+     "mobility_lines_EF_cm2Vs": 33726264.73821758
+    }
+   ],
+   "Lambda_strict_e_per_nm": null,
+   "Lambda_estimate_e_per_nm": [
+    null
+   ],
+   "mobility_bare_lines_only_cm2Vs": 31190489.943361066,
+   "Lambda_used_for_bare_e_per_nm": 2.64,
+   "mobility_bare_with_reference_cm2Vs": [
+    459.9932159809052
+   ]
+  }
+ }
+}
