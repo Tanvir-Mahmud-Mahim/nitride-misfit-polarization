@@ -112,3 +112,58 @@ def test_gate_share_is_an_upper_limit_for_spread_levels():
         assert all(b <= a + 1e-9 for a, b in zip(sh, sh[1:]))
         assert sh[0] <= row["gate_share_on_lines"] + 1e-3
 
+
+
+def test_parallel_channel_at_77K_keeps_lambda_below_bare_ends():
+    # a 300 K parallel channel that also conducts at 77 K raises |Lambda|, but not to bare ends;
+    # a channel with one fixed mobility at both temperatures explains the 300 K excess poorly
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "shen_parallel77.json")))
+    lo, hi = d["Lambda_over_bare_range"]
+    assert 0.3 < lo <= hi < 0.7
+    assert d["same_mobility_best"]["rms_log"] > 2 * d["frozen_channel_rms_log"]
+    for r in d["refits"]:
+        assert r["rms_log"] <= d["frozen_channel_rms_log"] + 1e-12
+
+
+def test_two_channel_hall_split_matches_kpenvelope():
+    # the Hall split of run_shen.py against kpenvelope.two_band_hall_ratio (kpenvelope >= 0.39)
+    import os
+    import sys
+    import numpy as np
+    import pytest
+    kd = pytest.importorskip("kpenvelope.disorder")
+    if not hasattr(kd, "two_band_hall_ratio"):
+        pytest.skip("kpenvelope < 0.39")
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "scripts"))
+    sys.path.insert(0, os.path.join(here, "..", "src"))
+    import run_shen as S
+    rng = np.random.default_rng(1)
+    for _ in range(200):
+        n1, n2 = 10 ** rng.uniform(11.5, 13.5, 2)
+        m1, m2 = 10 ** rng.uniform(1, 3.7, 2)
+        nH = (n1 * m1 + n2 * m2) ** 2 / (n1 * m1 ** 2 + n2 * m2 ** 2)
+        mH = (n1 * m1 ** 2 + n2 * m2 ** 2) / (n1 * m1 + n2 * m2)
+        assert abs(kd.two_band_hall_ratio(n2 / (n1 + n2), m2 / m1) * (n1 + n2) / nH - 1) < 1e-9
+        a, b = S.split(nH, mH, n2, m2)
+        assert abs(a / n1 - 1) < 1e-9 and abs(b / m1 - 1) < 1e-9
+
+
+def test_rejection_chances_cross_checked():
+    # chances from labplan's noncentral chi-squared agree with SciPy; labplan's own fit, where it
+    # converges, finds the same noncentrality as the direct minimisation
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "plan_rejection.json")))
+    for row in d["rows"]:
+        for k in ("bare ends", "neutral"):
+            e = row[k]
+            assert abs(e["chance"] - e["chance_scipy"]) < 1e-8
+            assert abs(e["threshold"] - e["threshold_scipy"]) < 1e-8
+            if e.get("labplan_noncentrality") is not None:
+                assert abs(e["labplan_noncentrality"] / e["noncentrality"] - 1) < 1e-3
+        assert row["bare ends"]["noncentrality"] > row["neutral"]["noncentrality"]
