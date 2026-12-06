@@ -218,3 +218,27 @@ def test_nonlinear_screening_and_sign():
         assert r["mobility_attracting_cm2Vs"] > 100 * r["mobility_repelling_cm2Vs"]
     for c in d["elwaradi_300K"].values():
         assert c["Lambda_strict_e_per_nm"] is None
+
+
+def test_strain_field_of_the_lines():
+    # the strain field of each dislocation: analytic transforms and the piezoelectric potential are
+    # checked; with the strain the mobility still excludes bare ends in the Shen sample, the strict
+    # bound stays below the bare-end charge, and under a compressed film bound (attracting) charge
+    # scatters far less than trapped (repelling) electrons
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "line_strain.json")))
+    assert abs(d["check_core_charge"]["formula_e_per_nm"] - d["check_core_charge"]["numeric_e_per_nm"]) < 1e-9
+    assert d["check_integration_by_parts"] < 1e-3
+    assert abs(d["check_line_charge"]) < 1e-4
+    assert d["check_strain_fourier_transforms"] < 2e-3
+    bare = 2.645
+    for c in d["shen_77K"]:
+        assert max(c["mobility_bare_with_reference_cm2Vs"]) < 0.75 * d["mu_cm2Vs"]
+        assert c["Lambda_strict_e_per_nm"] < 0.7 * bare
+    att = [c for c in d["compressed_sign_test"] if "attract" in c["label"]][0]["rows"]
+    rep = [c for c in d["compressed_sign_test"] if "repel" in c["label"]][0]["rows"]
+    for a, r in zip(att, rep):
+        if a["Lambda_abs_e_per_nm"] >= 0.6:
+            assert a["mobility_lines_cm2Vs"] > 100 * r["mobility_lines_cm2Vs"]
