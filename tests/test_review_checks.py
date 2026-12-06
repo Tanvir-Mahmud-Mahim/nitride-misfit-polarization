@@ -51,3 +51,23 @@ def test_slab_thickness_check():
     assert abs(thick["runs"]["8"]["sigma_Cm2"] - six) < 1e-3            # converged in thickness
     assert abs(thick["runs"]["8"]["sigma_Cm2"] - thick["P_ZB"]) < 2e-3
     assert thick["runs"]["8"]["gap_eV"] > 0.5                           # still insulating
+
+
+def test_trapped_limit_two_pictures_agree():
+    # electrostatic energy of a trapped electron on a misfit line next to the electron gas:
+    # linear screening and the emptied-strip picture agree; the gate share is a few percent
+    import importlib.util
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location("tl", os.path.join(here, "..", "scripts", "run_trapped_limit.py"))
+    tl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tl)
+    import numpy as np
+    n, r0, q = 0.645e17, 0.25e-9, 0.845
+    u = tl.u_per_charge(n, r0)
+    u_depl = tl.QE / 1e-9 / (2 * np.pi * tl.EPS_R * tl.EPS0) * np.log(q * 1e9 / n / r0)
+    assert abs(u / u_depl - 1) < 0.03
+    d = json.load(open(os.path.join(here, "..", "results", "trapped_limit.json")))
+    lo, hi = d["summary"]["gate_share"]
+    assert 0.03 < lo < hi < 0.15
