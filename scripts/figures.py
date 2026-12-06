@@ -123,7 +123,7 @@ def fig1():
     assert "%.2f" % abs(lam["electron counting"]) == N["LamECRAlGaN"]
     f = lambda k: float(N[k])  # noqa: E731
 
-    fig = plt.figure(figsize=(3.4, 3.35))
+    fig = plt.figure(figsize=(3.4, 3.1))
     # ------------------------------------------------------------ (a) sketch
     ax = fig.add_axes([0.0, 0.50, 1.0, 0.50])
     ax.set_xlim(0, 34)
@@ -179,9 +179,9 @@ def fig1():
                              (f("LamECRAlGaN"), C["ecr"], "electron\ncounting", "--"),
                              (0.0, C["neutral"], "neutral\n(ZB recipe)", ":")):
         ax.axvline(xv, color=col, lw=0.9, ls=ls, zorder=1)
-    ax.text(f("LamBulkAlGaN") - 0.06, 2.75, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.3,
+    ax.text(f("LamBulkAlGaN") - 0.06, 2.75, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.5,
             ha="right", va="top")
-    ax.text(0.17, 2.75, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.3,
+    ax.text(0.17, 2.75, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
             ha="left", va="top")
     lp, sg = abs(f("LamLP")), f("LamLPsig")
     ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
@@ -190,10 +190,10 @@ def fig1():
                          (y[2], f("ElwMobStrictHi"), f("ElwMobNetHi"))):
         ax.barh(yy, rnd, height=0.34, color=C["fit"], zorder=2)
         ax.barh(yy, net - rnd, left=rnd, height=0.34, color=C["fit"], alpha=0.30, zorder=2)
-    ax.text(f("LamMobStrict") / 2, y[1] - 0.33, "lines in all\ndirections", fontsize=5.6, ha="center",
+    ax.text(f("LamMobStrict") / 2, y[1] - 0.33, "lines in all\ndirections", fontsize=6.5, ha="center",
             va="top", color="0.25")
-    ax.text((f("LamMobStrict") + f("LamMobNetHi")) / 2, y[1] - 0.33, "straight lines,\nthree directions",
-            fontsize=5.6, ha="center", va="top", color="0.25")
+    ax.text(1.98, y[1] - 0.33, "straight lines,\nthree directions",
+            fontsize=6.5, ha="center", va="top", color="0.25")
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)
@@ -240,9 +240,9 @@ def figS1():
 def fig2():
     pol = load("dft_polarization.json")
     slab = load("dft_slab.json")
-    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.1), gridspec_kw={"wspace": 0.42})
+    fig, axs = plt.subplots(1, 2, figsize=(5.25, 2.05), gridspec_kw={"wspace": 0.45})
     ax = axs[0]
-    FS.label(ax, "(a)", x=-0.2)
+    FS.label(ax, "(a)", x=-0.27)
     for name, col in (("AlN", C["ecr"]), ("GaN", C["bulk"])):
         p = pol[name]["path"]
         u = [x["u"] for x in p]
@@ -253,7 +253,7 @@ def fig2():
     ax.set_ylabel(r"$P - P(u=1/2)$ (C m$^{-2}$)")
     ax.legend(frameon=False, loc="upper right")
     ax = axs[1]
-    FS.label(ax, "(b)", x=-0.2)
+    FS.label(ax, "(b)", x=-0.27)
     txt = []
     for name, col in (("AlN", C["ecr"]), ("GaN", C["bulk"])):
         s = slab[name]["slabs"][-1]
@@ -268,96 +268,120 @@ def fig2():
         m0, m1 = s["central_region_A"]
         zz = np.linspace(m0, m1, 2)
         ax.plot(zz - zm, s["slope_eV_per_A"] * (zz - zm), color="black", lw=0.6, ls="--")
-        txt.append(r"%s   $\sigma=%.3f$, $P_\mathrm{ZB}=%.3f$" % (
+        txt.append(r"%s: $\sigma=%.3f$, $P_\mathrm{ZB}=%.3f$" % (
             name, slab[name]["sigma_from_field_Cm2"][-1],
             pol[name]["P_H"] - 0.75 * pol[name]["quantum_Cm2"]))
-    ax.text(0.04, 0.96, "\n".join(txt) + "\n" + r"(C m$^{-2}$)", transform=ax.transAxes, va="top", fontsize=6.3)
+    ax.text(0.04, 0.96, "\n".join(txt) + "\n" + r"(C m$^{-2}$)", transform=ax.transAxes, va="top", fontsize=6.5)
     ax.set_xlabel(r"position along [0001] ($\mathrm{\AA}$)")
-    ax.set_ylabel("averaged potential energy (eV)")
+    ax.set_ylabel("potential energy (eV)")
     ax.legend(frameon=False, loc="lower right")
     FS.save(fig, "fig2")
 
 
 # --------------------------------------------------------------------- Fig. 3
 def fig3():
+    """(a) Shen series; (b) Hiroki series; (c) relaxation that the AlN/GaN densities of Mondal et al.
+    imply for each dislocation charge; (d) prediction for a compressed layer."""
     sh = load("shen_analysis.json")
     hk = load("hiroki_analysis.json")
-    fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.25), gridspec_kw={"wspace": 0.42})
+    fs = 7.0
+    fig, axs = plt.subplots(2, 2, figsize=(7.0, 4.3), gridspec_kw={"wspace": 0.30, "hspace": 0.55})
+    axs = axs.ravel()
     b = sh["baseline"]["77K_mu2_0"]
+    # (a) Shen et al.
     ax = axs[0]
-    FS.label(ax, "(a)", x=-0.2)
-    t = [s["t_nm"] for s in b["samples"]]
-    ax.plot(t, [s["nH_measured"] / 1e13 for s in b["samples"]], "o", mfc="white", mec="black", ms=3.5,
+    FS.label(ax, "(a)", x=-0.15)
+    t = [s_["t_nm"] for s_ in b["samples"]]
+    ax.plot(t, [s_["nH_measured"] / 1e13 for s_ in b["samples"]], "o", mfc="white", mec="black", ms=4,
             label="measured, 77 K")
-    ax.plot(t[:4], [s["n2DEG_model"] / 1e13 for s in b["samples"][:4]], "-", color="0.4", label="model, strained")
+    ax.plot(t[:4], [s_["n2DEG_model"] / 1e13 for s_ in b["samples"][:4]], "-", color="0.4",
+            label="model, strained")
     for name, col, mk in (("bulk-terminated (H, improper)", C["bulk"], "v"),
                           ("electron counting", C["ecr"], "^"), ("neutral lines", C["neutral"], "s")):
-        ax.plot(100, b["predictions_t100"][name]["n2DEG_model"] / 1e13, mk, color=col, ms=4)
-    ax.annotate("bare ends", (100, b["predictions_t100"]["bulk-terminated (H, improper)"]["n2DEG_model"] / 1e13),
-                xytext=(70, 0.15), fontsize=6, color=C["bulk"], arrowprops=dict(arrowstyle="-", lw=0.4, color=C["bulk"]))
-    ax.annotate("neutral or\nelectron counting",
-                (100, b["predictions_t100"]["neutral lines"]["n2DEG_model"] / 1e13),
-                xytext=(78, 1.0), fontsize=6, color=C["neutral"],
-                arrowprops=dict(arrowstyle="-", lw=0.4, color=C["neutral"]))
+        ax.plot(100, b["predictions_t100"][name]["n2DEG_model"] / 1e13, mk, color=col, ms=4.5)
+    ax.text(105, b["predictions_t100"]["bulk-terminated (H, improper)"]["n2DEG_model"] / 1e13, "bare ends",
+            fontsize=fs, color=C["bulk"], va="center")
+    ax.text(105, b["predictions_t100"]["neutral lines"]["n2DEG_model"] / 1e13 + 0.04, "neutral or\nelectron\ncounting",
+            fontsize=fs, color=C["neutral"], va="center")
     ax.axvspan(65, 75, color="0.92", lw=0)
     ax.set_xlabel("doped AlGaN thickness (nm)")
     ax.set_ylabel(r"electron density ($10^{13}$ cm$^{-2}$)")
     ax.set_ylim(0, 1.5)
-    ax.set_xlim(15, 108)
-    # legend in the empty lower-left corner, so that its marker is not read as a seventh sample
-    ax.legend(frameon=False, loc="lower left", fontsize=6)
+    ax.set_xlim(15, 132)
+    ax.set_xticks([20, 40, 60, 80, 100])
+    ax.legend(frameon=False, loc="lower left", fontsize=fs)
     # (b) Hiroki et al.: relaxation each line charge needs
     ax = axs[1]
-    FS.label(ax, "(b)", x=-0.2)
-    sets = (("0.25", "90", "$x=0.25$\n90 nm"), ("0.35", "85", "$x=0.35$\n85 nm"), ("0.45", "30", "$x=0.45$\n30 nm"))
+    FS.label(ax, "(b)", x=-0.15)
+    sets = (("0.25", "90", "$x=0.25$, 90 nm"), ("0.35", "85", "$x=0.35$, 85 nm"), ("0.45", "30", "$x=0.45$, 30 nm"))
     best = [k for k in hk["as_measured"]["0.35"]["phi"]["0.5"]["relaxed"]["85"]["R_needed"]
             if k.startswith("Shen fraction best")][0]
-    kinds = (("bulk-terminated", C["bulk"], "bare ends", -0.2),
+    kinds = (("bulk-terminated", C["bulk"], "bare ends", -0.22),
              (best, C["fit"], "Shen charge", 0.0),
-             ("neutral", C["neutral"], "neutral", 0.2))
-    ax.axhspan(0, 1, color="white")
+             ("neutral", C["neutral"], "neutral", 0.22))
     ax.fill_between([0.6, 1.4], 0, 0.20, color="0.88", lw=0)
-    ax.text(0.63, 0.205, "map", fontsize=5.5, ha="left", va="bottom", color="0.35")
-    for i, (xs, t, lab) in enumerate(sets):
+    ax.text(1.43, 0.10, "X-ray map", fontsize=fs, ha="left", va="center", color="0.3")
+    for i, (xs, t_, lab) in enumerate(sets):
         for name, col, kl, dx in kinds:
-            v = [hk[tr][xs]["phi"][p]["relaxed"][t]["R_needed"][name] for tr in ("as_measured", "scaled_to_77K")
+            v = [hk[tr][xs]["phi"][p]["relaxed"][t_]["R_needed"][name] for tr in ("as_measured", "scaled_to_77K")
                  for p in hk[tr][xs]["phi"]]
             ok = [x for x in v if x is not None]
             xx = i + dx
             if ok:
-                ax.plot([xx, xx], [min(ok), max(ok)], color=col, lw=3, solid_capstyle="butt")
+                ax.plot([xx, xx], [min(ok), max(ok)], color=col, lw=3.5, solid_capstyle="butt")
             if len(ok) < len(v):
                 ax.annotate("", (xx, 1.08), (xx, 0.95 if not ok else max(ok)),
-                            arrowprops=dict(arrowstyle="->", lw=0.8, color=col))
-        ax.text(i, -0.2, lab, fontsize=6, ha="center", va="top")
+                            arrowprops=dict(arrowstyle="->", lw=0.9, color=col))
+    ax.set_xticks(range(3))
+    ax.set_xticklabels([x[2] for x in sets], fontsize=fs)
+    ax.tick_params(axis="x", length=0)
     ax.axhline(1.0, color="0.6", lw=0.6, ls=":")
-    ax.text(-0.55, 1.015, "full relaxation", fontsize=5.5, color="0.4", va="bottom", ha="left")
+    ax.text(1.0, 1.015, "full relaxation", fontsize=fs, color="0.4", va="bottom", ha="center")
     for name, col, kl, dx in kinds:
-        ax.plot([], [], color=col, lw=3, label=kl)
-    ax.legend(frameon=False, fontsize=5.8, loc="upper left", ncol=1, bbox_to_anchor=(0.0, 0.93))
+        ax.plot([], [], color=col, lw=3.5, label=kl)
+    ax.legend(frameon=False, fontsize=fs, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0),
+              columnspacing=1.0, handlelength=1.2)
     ax.set_xlim(-0.6, 2.6)
-    ax.set_ylim(0, 1.12)
-    ax.set_xticks([])
+    ax.set_ylim(0, 1.35)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("relaxation needed, $r$")
-    # (c) prediction: change of the interface charge as the compressed AlGaN relaxes
+    # (c) Mondal et al.: relaxation inferred from the AlN/GaN densities, for each dislocation charge
     ax = axs[2]
-    FS.label(ax, "(c)", x=-0.27)
+    FS.label(ax, "(c)", x=-0.15)
+    mr = load("mondal_relaxation.json")
+    tt = np.array(mr["t_nm"])
+    hse = mr["cases"]["HSE"]["as_reported"]
+    for k, col, mk, lab in (("bare ends", C["bulk"], "v", "bare ends (as reported)"),
+                            ("Shen fraction", C["fit"], "o", "Shen charge"),
+                            ("neutral", C["neutral"], "s", "neutral")):
+        ax.plot(tt, hse[k], mk + "-", color=col, ms=4, lw=0.8, label=lab)
+    ax.axhline(1.0, color="0.6", lw=0.6, ls=":")
+    ax.axvline(6.5, color="0.6", lw=0.6, ls="--")
+    ax.text(6.7, 0.04, "critical\nthickness", fontsize=fs, color="0.4", va="bottom")
+    ax.set_xlim(0, 19)
+    ax.set_ylim(0, 1.05)
+    ax.set_xlabel("AlN thickness on GaN (nm)")
+    ax.set_ylabel("relaxation needed, $r$")
+    ax.legend(frameon=False, loc="upper left", fontsize=fs)
+    # (d) prediction: change of the interface charge as the compressed AlGaN relaxes
+    ax = axs[3]
+    FS.label(ax, "(d)", x=-0.15)
     pr = load("prediction.json")["cases"]["Al0.30Ga0.70N on GaN strained to AlN"]
     rr = np.linspace(0, 0.5, 2)
-    kinds = (("bare ends", C["bulk"], "bare ends (H recipe)"),
-             ("Shen fraction", C["fit"], "bound, as in Shen"),
-             ("neutral", C["neutral"], "neutral (ZB recipe)"),
-             ("trapped (Shen)", C["ecr"], "trapped, as in Shen"))
+    kinds = (("bare ends", C["bulk"], "bare ends"),
+             ("Shen fraction", C["fit"], "bound, as Shen"),
+             ("neutral", C["neutral"], "neutral"),
+             ("trapped (Shen)", C["ecr"], "trapped, as Shen"))
     for k, col, lab in kinds:
         sl = sorted(pr[c][k]["slope_cm2_per_unit_R"] / 1e13 for c in ("PBEsol", "HSE"))
         ax.fill_between(rr, sl[0] * rr, sl[1] * rr, color=col, alpha=0.35, lw=0)
         ax.plot(rr, sl[0] * rr, color=col, lw=0.7)
         ax.plot(rr, sl[1] * rr, color=col, lw=0.7)
-        ax.text(0.505, 0.5 * (sl[0] + sl[1]) / 2, lab, color=col, fontsize=5.8, va="center", ha="left")
+        ax.text(0.51, 0.5 * (sl[0] + sl[1]) / 2, lab, color=col, fontsize=fs, va="center", ha="left")
     ax.set_xlim(0, 0.5)
     ax.set_ylim(0, 2.6)
-    ax.set_xlabel(r"relaxed fraction $r$ of the compressed AlGaN")
-    ax.set_ylabel(r"change of charge ($10^{13}\,e\,\mathrm{cm}^{-2}$)")
+    ax.set_xlabel(r"relaxed fraction $r$ of compressed Al$_{0.3}$Ga$_{0.7}$N")
+    ax.set_ylabel(r"charge change ($10^{13}\,e\,\mathrm{cm}^{-2}$)")
     FS.save(fig, "fig3")
 
 
