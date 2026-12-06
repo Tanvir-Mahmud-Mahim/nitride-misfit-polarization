@@ -1,0 +1,62 @@
+{
+ "description": "How many electrons can a misfit line trap next to an electron gas, and how a gate would show it.",
+ "Lambda_e_per_nm": 0.845,
+ "sigma_e_per_nm": 0.532,
+ "n_s_cm2": 6450000000000.0,
+ "L_A_per_cm": 263000.0,
+ "m_rel": 0.2,
+ "eps_r": 10.4,
+ "rows": {
+  "r0=0.15nm": {
+   "u_eV_per_e_per_nm": 1.23,
+   "u_depletion_check": 1.24,
+   "unscreened_at_1um_eV_per_e_per_nm": 2.44,
+   "depth_below_EF_eV_central": 1.03,
+   "depth_below_EF_eV_minus_1sd": 0.37,
+   "depth_below_EF_eV_plus_1sd": 1.69,
+   "site_share_central": 0.268,
+   "dEF_per_1e12cm2_meV": 32.2,
+   "dq_per_1e12cm2_e_per_nm": 0.0262,
+   "gate_share_on_lines": 0.0643
+  },
+  "r0=0.25nm": {
+   "u_eV_per_e_per_nm": 1.09,
+   "u_depletion_check": 1.1,
+   "unscreened_at_1um_eV_per_e_per_nm": 2.3,
+   "depth_below_EF_eV_central": 0.913,
+   "depth_below_EF_eV_minus_1sd": 0.326,
+   "depth_below_EF_eV_plus_1sd": 1.5,
+   "site_share_central": 0.268,
+   "dEF_per_1e12cm2_meV": 32.2,
+   "dq_per_1e12cm2_e_per_nm": 0.0296,
+   "gate_share_on_lines": 0.0721
+  },
+  "r0=0.50nm": {
+   "u_eV_per_e_per_nm": 0.898,
+   "u_depletion_check": 0.904,
+   "unscreened_at_1um_eV_per_e_per_nm": 2.1,
+   "depth_below_EF_eV_central": 0.752,
+   "depth_below_EF_eV_minus_1sd": 0.266,
+   "depth_below_EF_eV_plus_1sd": 1.23,
+   "site_share_central": 0.268,
+   "dEF_per_1e12cm2_meV": 32.2,
+   "dq_per_1e12cm2_e_per_nm": 0.0359,
+   "gate_share_on_lines": 0.0861
+  }
+ },
+ "E_F_minus_Ec_eV": 0.273,
+ "summary": {
+  "depth_central_eV": [
+   0.752,
+   1.03
+  ],
+  "depth_1sd_eV": [
+   0.266,
+   1.69
+  ],
+  "gate_share": [
+   0.0643,
+   0.0861
+  ]
+ }
+}
