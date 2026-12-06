@@ -1,0 +1,38 @@
+{
+ "source": "S. Mondal et al., Appl. Phys. Lett. 127, 243505 (2025), doi:10.1063/5.0294027, Fig. 4(b): 'applied-strain relaxation' r_app versus AlN barrier thickness, obtained by the authors from the measured 2DEG density with the layered-hexagonal (H) reference and the constants of Dreyer et al. (their Eq. (5), no dislocation term).",
+ "method": "Marker centres located by colour in the embedded figure image (1500 x 1446 px, 300 ppi) and converted with the axis frame (x 0 to 20 nm, y 0 to 100 percent). The markers are half filled; the centre is the middle of the marker outline. Reading error about 0.1 nm and 0.5 percent.",
+ "note": "The figure places the samples at 3, 4, 6, 8, 12 and 18 nm; the text lists barriers of 3, 4.5, 6, 7.5, 9, 12 and 18 nm. The text calls the 6 nm barrier fully strained and estimates the critical thickness at 6.5 nm; the 9 nm sample cracked.",
+ "t_nm": [
+  3.0,
+  4.0,
+  6.0,
+  8.0,
+  12.0,
+  18.0
+ ],
+ "r_app": [
+  0.14,
+  0.198,
+  0.24,
+  0.24,
+  0.301,
+  0.428
+ ],
+ "fig4c_check": {
+  "note": "Their Fig. 4(c): piezoelectric sheet charge versus r_app, read at five clean columns (r = 0.08, 0.32, 0.56, 0.68, 0.92); a straight-line fit gives the change per unit relaxation. It equals the bare-end slope of Eq. (2), confirming that their recipe has no dislocation term.",
+  "r": [
+   0.08,
+   0.32,
+   0.56,
+   0.68,
+   0.92
+  ],
+  "P_PZ_1e13cm2": [
+   7.07,
+   5.23,
+   3.37,
+   2.46,
+   0.62
+  ]
+ }
+}
