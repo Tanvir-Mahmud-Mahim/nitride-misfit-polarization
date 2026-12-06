@@ -186,11 +186,12 @@ def fig1():
     lp, sg = abs(f("LamLP")), f("LamLPsig")
     ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
                 zorder=4)
-    # mobility, with each line treated exactly as a barrier (scripts/run_line_exact.py): the range
-    # from the extra scattering of the relaxed sample, and the most the lines may carry
-    lo, hi = f("ExEstLo"), f("ExEstHi")
+    # mobility, with each line treated exactly and with the strain field around it
+    # (scripts/run_line_strain.py): the range from the extra scattering of the relaxed sample, and the
+    # most the lines may carry, over the spread of the strain constants
+    lo, hi = f("StrEstLo"), f("StrEstHi")
     ax.barh(y[1], hi - lo, left=lo, height=0.34, color=C["fit"], zorder=2)
-    ax.barh(y[2], f("ExStrictHi"), height=0.34, color=C["fit"], alpha=0.45, zorder=2)
+    ax.barh(y[2], f("StrStrictHi"), height=0.34, color=C["fit"], alpha=0.45, zorder=2)
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)
@@ -206,7 +207,7 @@ def fig1():
 def figS1():
     """Former Fig. 1(b): interface charge of AlN on relaxed GaN versus relaxation."""
     d = M.dft()
-    fig, ax2 = plt.subplots(figsize=(2.6, 1.7))
+    fig, ax2 = plt.subplots(figsize=(2.6, 1.5))
     aln = M.algan(1.0, 300.0, d)
     gan = M.algan(0.0, 300.0, d)
     eps_c = (gan["a"] - aln["a"]) / aln["a"]

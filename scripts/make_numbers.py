@@ -287,6 +287,36 @@ def extra(out):
                                                           for r in NL["sign_test_shen_sheet"]) / 10))
         ew = [c for c in NL["elwaradi_300K"].values()]
         out["NlElwMuLinesMillion"] = "%d" % math.floor(min(c["mobility_bare_lines_only_cm2Vs"] for c in ew) / 1e6)
+    if os.path.exists(os.path.join(R, "line_strain.json")):             # strain field of each dislocation
+        ST = J("line_strain.json")
+        cs = [c for c in ST["shen_77K"] if c["label"] != "no strain field"]
+        base = [c for c in ST["shen_77K"] if c["label"] == "baseline"][0]
+        ests = [e for c in cs for e in c["Lambda_estimate_e_per_nm"]]
+        out["StrEstLo"], out["StrEstHi"] = f(min(ests), 2), f(max(ests), 2)
+        out["StrBaseEstLo"] = f(min(base["Lambda_estimate_e_per_nm"]), 2)
+        out["StrBaseEstHi"] = f(max(base["Lambda_estimate_e_per_nm"]), 2)
+        out["StrStrictLo"] = f(min(c["Lambda_strict_e_per_nm"] for c in cs), 2)
+        out["StrStrictHi"] = f(max(c["Lambda_strict_e_per_nm"] for c in cs), 2)
+        so = [c["mobility_strain_only_cm2Vs"] for c in cs]
+        out["StrOnlyLoK"] = "%d" % (math.floor(min(so) / 1000))
+        out["StrOnlyHiK"] = "%d" % (10 * round(max(so) / 10000))
+        out["StrOnlyBaseK"] = "%d" % round(base["mobility_strain_only_cm2Vs"] / 1000)
+        cc = [c["core_charge_e_per_nm"] for c in cs]
+        out["StrCoreLo"], out["StrCoreHi"] = f(min(cc), 2), f(max(cc), 2)
+        mb = [x for c in cs for x in c["mobility_bare_with_reference_cm2Vs"]]
+        out["StrMuBareLo"] = "%d" % (10 * round(min(mb) / 10))
+        out["StrMuBareHi"] = "%d" % (10 * round(max(mb) / 10))
+        out["StrFracLo"] = f(min(ests) / LX["shen_77K"]["Lambda_bare_e_per_nm"], 2)
+        out["StrFracHi"] = f(max(ests) / LX["shen_77K"]["Lambda_bare_e_per_nm"], 2)
+        out["StrCheckFT"] = "%.0e" % ST["check_strain_fourier_transforms"]
+        out["StrCheckParts"] = "%.0e" % ST["check_integration_by_parts"]
+        att = [c for c in ST["compressed_sign_test"] if "attract" in c["label"]][0]["rows"]
+        rep = [c for c in ST["compressed_sign_test"] if "repel" in c["label"]][0]["rows"]
+        out["CompNeutral"] = "%d" % (10 * round(att[0]["mobility_lines_cm2Vs"] / 10))
+        r064 = [r for r in att if abs(r["Lambda_abs_e_per_nm"] - 0.64) < 1e-9][0]
+        out["CompAttrHundredK"] = "%d" % math.floor(r064["mobility_lines_cm2Vs"] / 1e5)
+        r084 = [r for r in rep if abs(r["Lambda_abs_e_per_nm"] - 0.84) < 1e-9][0]
+        out["CompRep"] = "%d" % (10 * round(r084["mobility_lines_cm2Vs"] / 10))
     if os.path.exists(os.path.join(R, "plan_rejection.json")):          # chance to rule out a line charge
         PR = {(r["design"], r["sigma_R"]): r for r in J("plan_rejection.json")["rows"]}
         pc = lambda d, k, sR=0.05: "%d" % round(100 * PR[(d, sR)][k]["chance"])  # noqa: E731
