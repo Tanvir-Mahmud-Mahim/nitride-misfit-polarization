@@ -8,7 +8,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization"
 doi: 10.5281/zenodo.24297966
-version: "1.11.0"
+version: "1.12.0"
 date-released: "2026-12-06"
 keywords:
   - GaN
@@ -25,15 +25,15 @@ references:
     authors:
       - family-names: Mahim
         given-names: Tanvir M.
-    version: "0.38.0"
-    doi: 10.5281/zenodo.24526888
+    version: "0.41.0"
+    doi: 10.5281/zenodo.24889734
   - type: software
     title: "labplan: exact measurement planning, calibration and audit trails for any lab model"
     authors:
       - family-names: Mahim
         given-names: Tanvir M.
-    version: "0.6.0"
-    doi: 10.5281/zenodo.24110763
+    version: "0.10.0"
+    doi: 10.5281/zenodo.24886296
   - type: article
     title: "Origin of the conflicting hole masses in the GaN/AlN two-dimensional hole gas"
     authors:

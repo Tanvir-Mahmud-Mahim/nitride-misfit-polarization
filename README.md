@@ -104,6 +104,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_shen.py` | Analysis of the AlGaN/GaN series of Shen et al. (2000): line charge from density and from mobility, with sensitivity tests |
 | `scripts/run_shen_uncertainty.py` | Joint fit of the calibration and the line charge with error bars, using [labplan](https://doi.org/10.5281/zenodo.22826765) |
 | `scripts/run_shen_300K.py` | Tests whether one parallel channel explains the extra 300 K electrons of the Shen series |
+| `scripts/run_shen_parallel77.py` | The same channel kept at 77 K: a channel with one mobility at both temperatures fits poorly; one whose mobility falls on cooling fits as well and raises the line charge to at most 0.59 of the bare-end value |
 | `scripts/run_shen_rsigma.py` | Error bar of the line charge for relaxation errors of 0, 0.05 and 0.10 (needs labplan) |
 | `scripts/run_shen_t75.py` | Lower limit on the line charge from the t = 75 nm Shen sample alone, assuming it is relaxed no more than the t = 100 nm one |
 | `scripts/run_shen_donors.py` | Tests the assumption of fully ionized barrier donors in the Shen series (trial donor depths of 20 and 60 meV at 77 K) |
@@ -120,8 +121,9 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_prediction.py` | The relaxed AlGaN/GaN interface, and the change of interface charge with relaxation for bound and for trapped line charge (GaN on AlN, AlN on GaN, AlGaN on GaN) |
 | `scripts/wordcount.py` | Length of the Letter by the APS rules |
 | `scripts/run_prb_link.py` | What the line charge would mean for the GaN/AlN hole gas of the PRB paper, for randomly oriented lines (kept for reference; no longer used in the paper) |
-| `scripts/run_kp_shen_crosscheck.py` | Repeats the main 77 K Shen analysis with the separately written electron solver and interface-charge code of [kpenvelope](https://doi.org/10.5281/zenodo.24526888) 0.38.0 |
+| `scripts/run_kp_shen_crosscheck.py` | Repeats the main 77 K Shen analysis with the separately written electron solver and interface-charge code of [kpenvelope](https://doi.org/10.5281/zenodo.24889734) 0.41.0 |
 | `scripts/run_plan_series.py` | Plans a new thickness series with labplan: the error bar of the line charge for several designs and sample scatters |
+| `scripts/run_plan_rejection.py` | The chance that such a series rules out bare ends or neutral lines (labplan noncentral chi-squared, checked against SciPy and against labplan's own fit) |
 | `scripts/run_kp_check.py` | Recomputes the hole gas of the PRB paper with [kpenvelope](https://doi.org/10.5281/zenodo.22015269), an independent six-band solver |
 | `scripts/make_numbers.py` | Writes every number used in the paper into `paper/numbers.tex` |
 | `scripts/figures.py` | The three figures of the Letter (Fig. 1: a sketch of one misfit dislocation and the line charge allowed by each test) and Fig. S1 (Fig. S2, the hole-gas link, is still drawn but no longer used), 1000 dpi, Times-metric font |
@@ -176,8 +178,10 @@ python3 scripts/run_mondal_relaxation.py
 python3 scripts/run_hole_gas.py
 python3 scripts/run_prb_link.py
 python3 scripts/run_kp_check.py    # about 10 minutes (needs kpenvelope)
-python3 scripts/run_kp_shen_crosscheck.py   # about 2 minutes (needs kpenvelope 0.38.0)
+python3 scripts/run_kp_shen_crosscheck.py   # about 1 minute (needs kpenvelope)
 python3 scripts/run_plan_series.py   # about 15 minutes (needs labplan)
+python3 scripts/run_plan_rejection.py   # about 40 minutes (needs labplan >= 0.8)
+python3 scripts/run_shen_parallel77.py   # about 25 minutes
 python3 scripts/make_numbers.py
 python3 scripts/figures.py
 ```
@@ -185,7 +189,8 @@ python3 scripts/figures.py
 All results are already in `results/`, so `make_numbers.py` and
 `figures.py` run in seconds without redoing anything. `labplan` and
 `kpenvelope` are installed with `pip install labplan kpenvelope` (versions
-0.6.0 and 0.38.0 were used). `scripts/make_numbers.py` writes `paper/numbers.tex`
+0.10.0 and 0.41.0 were used; with 0.6.0 and 0.38.0 every earlier result is the
+same to the last digit). `scripts/make_numbers.py` writes `paper/numbers.tex`
 and `paper/supp_tables.tex` (the numbers and tables quoted in the paper), and
 `scripts/figures.py` writes `figures/`; Fig. 2 needs the slab potential
 profiles, so unpack `dft/dft_runs.tar.gz` first.

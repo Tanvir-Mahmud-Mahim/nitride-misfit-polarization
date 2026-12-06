@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.12.0 (2026-12)
+
+The two remaining limitations narrowed, with the upgraded labplan 0.10.0 and kpenvelope 0.41.0.
+No earlier number changes: every result recomputed with the new versions equals the old one to the
+last stored digit (only the version strings in the result files change).
+
+- `scripts/run_shen_parallel77.py` (new, `results/shen_parallel77.json`): could the parallel channel
+  behind the extra 300 K electrons of the Shen series also conduct at 77 K? One sheet density and one
+  mobility at both temperatures (as for a degenerate GaN/sapphire interface layer, Look and Molnar,
+  Appl. Phys. Lett. 70, 3377 (1997)) fits poorly (rms 0.17 against 0.07 for a channel frozen out at
+  77 K). A fixed density whose mobility falls on cooling to 100 to 450 cm^2/Vs fits as well as the
+  frozen channel; removing it from the 77 K data and redoing the full analysis gives |Lambda| = 0.38
+  to 0.59 of the bare-end charge (0.32 without it), still below bare ends.
+- `scripts/run_plan_rejection.py` (new, `results/plan_rejection.json`): the chance that a planned
+  series rules out bare ends or neutral lines if the Shen value holds (chi-squared test at the 1
+  percent level): bare ends 57 percent for the Shen design, 70 for four strained plus four relaxed
+  samples, 93 for eight plus eight; neutral lines 7 to 14 percent, 79 with half the scatter. The
+  noncentrality comes from a direct one-parameter minimisation; labplan.rejection_chance (where its
+  own fit converges) and SciPy's noncentral chi-squared agree with it.
+- `tests/test_review_checks.py`: three new tests, among them the two-channel Hall split of
+  `run_shen.py` against `kpenvelope.disorder.two_band_hall_ratio` (agreement 1e-9); 42 tests.
+- `requirements.txt`, README and citation: labplan 0.10.0 and kpenvelope 0.41.0 with their version DOIs.
+
 ## 1.11.0 (2026-12)
 
 The gate test is an upper limit; simpler figure labels. No earlier number changes.
