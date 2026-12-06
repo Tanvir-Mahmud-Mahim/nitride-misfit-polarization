@@ -39,10 +39,14 @@ nearly neutral. Published AlGaN/GaN data (Shen et al. 2000, with the
 relaxation measured) show lines carrying about a third of the bare-end
 charge, with an error of about 60 percent, and a second, independent series
 (Hiroki et al. 2002) loses more electrons on relaxation than neutral lines
-could remove. The mobility of the relaxed samples points the same way: for
-lines in random directions it excludes bare ends, and for the straight
-three-direction networks seen in AlGaN/GaN it still favors less than a bare
-end, but no longer excludes it (`scripts/run_line_network_check.py`).
+could remove. The mobility of the relaxed samples points the same way once each line is
+treated exactly as a barrier for the electrons rather than in the Born
+approximation (`scripts/run_line_exact.py`): no line can scatter more than a
+wall that reflects every electron, bare ends would make the lines almost such
+walls, and the 77 K mobility would then fall to 770 to 860 cm^2/Vs instead of
+the measured 1108 to 1226, whatever the directions of the lines. The Born
+treatment (`scripts/run_line_network_check.py`) overestimates the scattering of
+strong lines and made the result depend on the line directions.
 
 The measured charge may be bound to the line cores or carried by electrons
 trapped on them. In a layer under tension (AlGaN on GaN) both are negative and
@@ -52,8 +56,9 @@ charge of GaN on AlN changes as the GaN relaxes separates the two. The code
 gives the expected rates for each case (`scripts/run_prediction.py`). The
 test can be made at the same kind of interface as the Shen data: an AlGaN
 barrier on a GaN channel thin enough to keep the lattice of AlN is compressed,
-as in the series of Elwaradi et al. (2023), whose mobility already disfavors
-bare line ends for misfit lines of this opposite sign.
+as in the series of Elwaradi et al. (2023). In that series the drop of the
+mobility is larger than even fully reflecting lines could cause, so it says
+nothing about the line charge.
 
 A simpler form of the test needs no polarization constant at all. Every
 contribution from polarization, the piezoelectric response and the charge bound
@@ -112,6 +117,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_hiroki.py`, `scripts/run_hiroki_map.py` | The independent series of Hiroki et al. (2002): relaxation each line charge needs, and the line charge allowed by their X-ray map |
 | `scripts/run_elwaradi.py` | The series of Elwaradi et al. (2023): AlGaN/GaN/AlN on bulk AlN with measured relaxation; the barrier on the 20 nm channel relaxed under compression (misfit lines of the opposite sign); density and mobility tests |
 | `scripts/run_jiang.py` | The Shubnikov-de Haas series of Jiang et al. (2001), same design as Shen et al., used as a control |
+| `scripts/run_line_exact.py` | Line scattering beyond the Born approximation: each line as a barrier, exact reflection by transfer matrices, random and straight networks; the mobility that bare ends would give and the line charge the mobility allows, for the Shen and Elwaradi samples |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
@@ -165,6 +171,7 @@ python3 scripts/run_shen_spacer.py  # about 20 minutes
 python3 scripts/run_shen_spacer_local.py   # about 20 minutes
 python3 scripts/run_line_network_check.py && python3 scripts/run_line_network_check.py --shen
 python3 scripts/run_line_network_check.py --mix   # about 30 minutes
+python3 scripts/run_line_exact.py   # about 10 minutes
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
 python3 scripts/run_shen_rsigma.py   # about 10 minutes (needs labplan)

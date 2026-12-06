@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.13.0 (2026-12)
+
+Line scattering beyond the Born approximation. This changes the mobility results; the density
+results do not change.
+
+- `scripts/run_line_exact.py` (new, `results/line_exact.json`): for an electron a straight misfit line
+  is a barrier across its path, which it crosses or is reflected from. The transport rate written
+  with the reflection probability reproduces the Born kernel of `src/nmp/lines.py` to 3e-7 when the
+  Born reflection is used; the exact reflection comes from the same screened potential by transfer
+  matrices (checked against the square barrier and, for weak potentials, against Born within 1
+  percent), and for straight or mixed networks the Boltzmann equation is solved with it. No line can
+  scatter more than a wall that reflects every electron, (8 / 3 pi) v_F L_A for random lines.
+- Shen relaxed sample, 77 K: the exact rate is 2.3 times the Born rate at 0.5 e/nm and saturates above
+  about 1.25 e/nm; Born overestimates bare ends fourfold. Bare ends would give 1070 to 1190 cm^2/Vs
+  from the lines alone and 770 to 860 with the scattering of the strained samples, against 1108 to
+  1226 measured; the mobility drop gives |Lambda| = 0.52 to 0.66 e/nm, at most 0.85 to 0.99, for
+  random, straight or mixed lines alike (the Born result depended strongly on the line directions).
+- Elwaradi, 300 K: even fully reflecting lines cannot lower the mobility from 460 to 310 cm^2/Vs
+  (they give 370 to 390), so this series no longer constrains the line charge through its mobility.
+  The earlier statement that its mobility disfavors bare ends in compressed layers is withdrawn.
+- `scripts/figures.py`: Fig. 1(b) shows the Shen sample only (density estimate, mobility range,
+  largest allowed by the mobility, all exact).
+- `scripts/make_numbers.py`: new numbers; tables label the Born bounds and use r for the relaxation.
+- `tests/test_review_checks.py`: test of the exact line scattering; 43 tests.
+
 ## 1.12.0 (2026-12)
 
 The two remaining limitations narrowed, with the upgraded labplan 0.10.0 and kpenvelope 0.41.0.
