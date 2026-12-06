@@ -71,3 +71,30 @@ def test_trapped_limit_two_pictures_agree():
     d = json.load(open(os.path.join(here, "..", "results", "trapped_limit.json")))
     lo, hi = d["summary"]["gate_share"]
     assert 0.03 < lo < hi < 0.15
+
+
+def test_mondal_relaxation_scales_with_line_charge():
+    # the relaxation inferred from AlN/GaN densities with the H recipe (bare ends) grows by
+    # s_bare / s for lines of slope s; neutral lines need about twice as much
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "mondal_relaxation.json")))
+    P = json.load(open(os.path.join(here, "..", "results", "prediction.json")))["cases"]["AlN on GaN"]
+    for c in ("PBEsol", "HSE"):
+        row = d["cases"][c]
+        assert row["as_reported"]["bare ends"] == [float("%.3g" % r) for r in d["r_app"]]
+        fac = P[c]["bare ends"]["slope_cm2_per_unit_R"] / P[c]["neutral"]["slope_cm2_per_unit_R"]
+        assert abs(row["factor"]["neutral"] - fac) < 0.01
+        assert 2.0 < fac < 2.3
+        assert max(row["as_reported"]["neutral"]) < 1.0
+
+
+def test_mondal_recipe_is_bare_ends():
+    # the piezoelectric sheet charge of Mondal et al. (Fig. 4(c)) falls with relaxation at the
+    # bare-end slope of Eq. (2), so their H recipe has no dislocation term
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "mondal_relaxation.json")))
+    assert abs(d["fig4c_slope_1e13cm2_per_unit_r"] / d["bare_end_slope_HSE_1e13cm2"] - 1) < 0.03
