@@ -194,6 +194,7 @@ def fig1():
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", top=False)   # no ticks running through the labels at the top
     ax.set_ylim(-0.4, 3.45)
     ax.set_xlim(0, 3.45)
     ax.set_xlabel(r"charge per length of the dislocation, $|\Lambda|$ (e nm$^{-1}$)", fontsize=7)
