@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or its data, please cite the paper and the archived code."
-title: "nitride-misfit-polarization: code and data for \"The charge of misfit dislocations decides the polarization charge at relaxed nitride interfaces\""
+title: "nitride-misfit-polarization: code and data for \"Relaxed nitride interfaces measure the charge of misfit dislocations, not the polarization reference\""
 authors:
   - family-names: Mahim
     given-names: Tanvir M.
@@ -8,7 +8,7 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization"
 doi: 10.5281/zenodo.24297966
-version: "1.9.0"
+version: "1.10.0"
 date-released: "2026-12-06"
 keywords:
   - GaN

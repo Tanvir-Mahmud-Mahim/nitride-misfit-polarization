@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.10.0 (2026-12)
+
+Figures only; no number changes.
+
+- `scripts/figures.py`: Fig. 1(b) rows spaced so that the labels of the two bar shades sit in the
+  empty band between the bar rows instead of on the bars; Fig. 3(a) symbols for neutral and
+  electron-counting lines placed side by side (they overlapped) and the grey band labelled
+  "critical thickness"; Fig. 3(c) dashed critical-thickness line stopped below the key and its
+  label put on one line.
+- README and citation: new paper title.
+
 ## 1.9.0 (2026-12)
 
 The AlN/GaN series of Mondal et al. (2025), and figures redrawn at print size. No earlier result
