@@ -32,6 +32,14 @@ eta = L_A dq / (dn + L_A dq) goes onto the lines. Lines and electron sheet lie i
 so the capacitance hardly changes, but the Hall density of a relaxed sample would follow the gate more
 slowly, by eta, than the charge from capacitance-voltage data; bound charge gives no such deficit.
 
+States spread in energy. For any spread of trap levels, with g the number of levels per energy and
+length at the point where they are being filled, dq/dE = 1/(u + 1/g) <= 1/u: the repulsion u caps the
+response, and a spread (smaller g) only lowers it. The single sharp level, partly filled, is the
+largest response; the gate share above is therefore an upper limit for trapped charge. For levels
+filled below the Fermi level and empty above it with a gap (g -> 0), trapped charge would not respond
+either. The script checks this with Gaussian spreads of width s of the levels (one site per lattice
+spacing), each centred so that the trapped charge equals the estimated |Lambda|.
+
 usage: python3 scripts/run_trapped_limit.py -> results/trapped_limit.json
 """
 
@@ -85,6 +93,38 @@ def e_fermi_minus_ec(n):
     return e0 + np.pi * HBAR ** 2 * n / m / QE
 
 
+def spread_response(u, lam, s, kT, a_nm):
+    """Trapped charge response dq/dE (e/nm per eV) for levels with a Gaussian spread s (eV), one site
+    per lattice spacing a_nm, centred so that the trapped charge is lam (e/nm) at E = 0."""
+    N = 1.0 / a_nm
+    if s == 0:
+        x = np.array([0.0]); w = np.array([1.0])
+    else:
+        x = np.linspace(-6 * s, 6 * s, 4001); w = np.exp(-x ** 2 / (2 * s * s)); w /= w.sum()
+
+    def q_of(d0, shift):
+        # self-consistent trapped charge: level at depth d0 + x below E_F, raised by q u
+        lo, hi = 0.0, N
+        for _ in range(80):
+            q = 0.5 * (lo + hi)
+            occ = 1.0 / (1.0 + np.exp(np.clip((-(d0 + x + shift) + q * u) / kT, -700, 700)))
+            if N * np.dot(w, occ) > q:
+                lo = q
+            else:
+                hi = q
+        return 0.5 * (lo + hi)
+    lo, hi = -5.0, 10.0
+    for _ in range(80):
+        d0 = 0.5 * (lo + hi)
+        if q_of(d0, 0.0) < lam:
+            lo = d0
+        else:
+            hi = d0
+    d0 = 0.5 * (lo + hi)
+    h = 1e-3
+    return (q_of(d0, h) - q_of(d0, -h)) / (2 * h), d0
+
+
 def main():
     sa = json.load(open(os.path.join(ROOT, "results", "shen_uncertainty.json")))["phi"]["0.5"]["fit_B"]
     lam, sig = abs(sa["values"]["Lambda_e_per_nm"]), sa["sigma"]["Lambda_e_per_nm"]
@@ -120,6 +160,15 @@ def main():
         row["dEF_per_1e12cm2_meV"] = r3(dE / (2 * dn) * 1e16 * 1e3)
         row["dq_per_1e12cm2_e_per_nm"] = r3(dq_dn * 1e16)
         row["gate_share_on_lines"] = r3(share)
+        # the same with the trap levels spread in energy: the response can only fall
+        sp = {}
+        for s_ in (0.0, 0.05, 0.1, 0.2, 0.4):
+            dqdE, d0 = spread_response(u, lam, s_, kT, A_ALGAN * 1e9)
+            dq_dn_s = dqdE * dE / (2 * dn)
+            sh_s = L_A * dq_dn_s * 1e9 / (1 + L_A * dq_dn_s * 1e9)
+            sp["s=%.2feV" % s_] = {"dq_dE_over_1_over_u": r3(dqdE * u), "gate_share": r3(sh_s),
+                                   "centre_depth_eV": r3(d0)}
+        row["spread_levels"] = sp
         rows["r0=%.2fnm" % (r0 * 1e9)] = row
         print(r0, row, flush=True)
     out["rows"] = rows
@@ -129,7 +178,13 @@ def main():
     out["summary"] = {"depth_central_eV": [min(depths), max(depths)],
                       "depth_1sd_eV": [min(v["depth_below_EF_eV_minus_1sd"] for v in rows.values()),
                                        max(v["depth_below_EF_eV_plus_1sd"] for v in rows.values())],
-                      "gate_share": [min(shares), max(shares)]}
+                      "gate_share": [min(shares), max(shares)],
+                      "gate_share_spread_0.2eV": [min(v["spread_levels"]["s=0.20eV"]["gate_share"] for v in rows.values()),
+                                                  max(v["spread_levels"]["s=0.20eV"]["gate_share"] for v in rows.values())],
+                      "gate_share_spread_0.4eV": [min(v["spread_levels"]["s=0.40eV"]["gate_share"] for v in rows.values()),
+                                                  max(v["spread_levels"]["s=0.40eV"]["gate_share"] for v in rows.values())],
+                      "response_never_above_1_over_u": all(x["dq_dE_over_1_over_u"] <= 1.0 + 1e-9
+                                                           for v in rows.values() for x in v["spread_levels"].values())}
     print(json.dumps(out["summary"]))
     json.dump(out, open(os.path.join(ROOT, "results", "trapped_limit.json"), "w"), indent=1)
 

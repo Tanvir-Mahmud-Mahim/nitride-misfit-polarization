@@ -250,8 +250,8 @@ def fig2():
         P = np.array([x["P_unwrapped"] for x in p]) - p[-1]["P_unwrapped"]
         ax.plot(u, P, "o-", color=col, ms=2.5, label=name)
     ax.axhline(0, color="0.6", lw=0.5)
-    ax.set_xlabel(r"internal parameter $u$")
-    ax.set_ylabel(r"$P - P(u=1/2)$ (C m$^{-2}$)")
+    ax.set_xlabel(r"N position in the cell, $u$")
+    ax.set_ylabel(r"polarization change (C m$^{-2}$)")
     ax.legend(frameon=False, loc="upper right")
     ax = axs[1]
     FS.label(ax, "(b)", x=-0.27)
@@ -269,11 +269,11 @@ def fig2():
         m0, m1 = s["central_region_A"]
         zz = np.linspace(m0, m1, 2)
         ax.plot(zz - zm, s["slope_eV_per_A"] * (zz - zm), color="black", lw=0.6, ls="--")
-        txt.append(r"%s: $\sigma=%.3f$, $P_\mathrm{ZB}=%.3f$" % (
+        txt.append(r"%s face charge $%.3f$, ZB $%.3f$" % (
             name, slab[name]["sigma_from_field_Cm2"][-1],
             pol[name]["P_H"] - 0.75 * pol[name]["quantum_Cm2"]))
     ax.text(0.04, 0.96, "\n".join(txt) + "\n" + r"(C m$^{-2}$)", transform=ax.transAxes, va="top", fontsize=6.5)
-    ax.set_xlabel(r"position along [0001] ($\mathrm{\AA}$)")
+    ax.set_xlabel(r"position across the slab ($\mathrm{\AA}$)")
     ax.set_ylabel("potential energy (eV)")
     ax.legend(frameon=False, loc="lower right")
     FS.save(fig, "fig2")
@@ -319,7 +319,7 @@ def fig3():
     # (b) Hiroki et al.: relaxation each line charge needs
     ax = axs[1]
     FS.label(ax, "(b)", x=-0.15)
-    sets = (("0.25", "90", "$x=0.25$, 90 nm"), ("0.35", "85", "$x=0.35$, 85 nm"), ("0.45", "30", "$x=0.45$, 30 nm"))
+    sets = (("0.25", "90", "25% Al, 90 nm"), ("0.35", "85", "35% Al, 85 nm"), ("0.45", "30", "45% Al, 30 nm"))
     best = [k for k in hk["as_measured"]["0.35"]["phi"]["0.5"]["relaxed"]["85"]["R_needed"]
             if k.startswith("Shen fraction best")][0]
     kinds = (("bulk-terminated", C["bulk"], "bare ends", -0.22),
@@ -376,9 +376,9 @@ def fig3():
     pr = load("prediction.json")["cases"]["Al0.30Ga0.70N on GaN strained to AlN"]
     rr = np.linspace(0, 0.5, 2)
     kinds = (("bare ends", C["bulk"], "bare ends"),
-             ("Shen fraction", C["fit"], "bound, as Shen"),
+             ("Shen fraction", C["fit"], "Shen, fixed"),
              ("neutral", C["neutral"], "neutral"),
-             ("trapped (Shen)", C["ecr"], "trapped, as Shen"))
+             ("trapped (Shen)", C["ecr"], "Shen, trapped"))
     for k, col, lab in kinds:
         sl = sorted(pr[c][k]["slope_cm2_per_unit_R"] / 1e13 for c in ("PBEsol", "HSE"))
         ax.fill_between(rr, sl[0] * rr, sl[1] * rr, color=col, alpha=0.35, lw=0)

@@ -39,7 +39,7 @@ def main(tex):
     for env in re.finditer(r"\\begin\{(figure\*?|table\*?)\}(.*?)\\end\{\1\}", body, re.S):
         kind, content = env.group(1), env.group(2)
         if kind.startswith("figure"):
-            g = re.search(r"\\includegraphics\[width=([\d.]*)\\(textwidth|columnwidth)\]\{([^}]*)\}", content)
+            g = re.search(r"\\includegraphics(\[[^\]]*\])?()\{([^}]*)\}", content)
             asp = pdf_aspect(os.path.join(base, g.group(3)))
             words = 300 / (0.5 * asp) + 40 if kind == "figure*" else 150 / asp + 20
             items.append((g.group(3), round(words)))

@@ -161,6 +161,7 @@ def main():
         U = [v["u_eV_per_e_per_nm"] for v in J("trapped_limit.json")["rows"].values()]
         out["TrapULo"], out["TrapUHi"] = f(min(U), 1), f(max(U), 1)
         out["GateShareLo"], out["GateShareHi"] = "%d" % round(100 * T["gate_share"][0]), "%d" % round(100 * T["gate_share"][1])
+        out["GateShareSpreadLo"] = "%d" % round(100 * T["gate_share_spread_0.4eV"][0])
     if os.path.exists(os.path.join(R, "mondal_relaxation.json")):   # AlN/GaN series of Mondal et al.
         Mo = J("mondal_relaxation.json")
         fac = lambda k: [Mo["cases"][c]["factor"][k] for c in ("PBEsol", "HSE")]  # noqa: E731
