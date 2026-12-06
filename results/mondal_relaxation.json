@@ -1,0 +1,203 @@
+{
+ "description": "What relaxation the AlN/GaN densities of Mondal et al. (2025) imply for each dislocation charge.",
+ "t_nm": [
+  3.0,
+  4.0,
+  6.0,
+  8.0,
+  12.0,
+  18.0
+ ],
+ "r_app": [
+  0.14,
+  0.198,
+  0.24,
+  0.24,
+  0.301,
+  0.428
+ ],
+ "cases": {
+  "PBEsol": {
+   "factor": {
+    "bare ends": 1.0,
+    "Shen fraction": 1.58,
+    "neutral": 2.15,
+    "electron counting": 2.35
+   },
+   "as_reported": {
+    "bare ends": [
+     0.14,
+     0.198,
+     0.24,
+     0.24,
+     0.301,
+     0.428
+    ],
+    "Shen fraction": [
+     0.221,
+     0.313,
+     0.379,
+     0.379,
+     0.476,
+     0.676
+    ],
+    "neutral": [
+     0.301,
+     0.425,
+     0.516,
+     0.516,
+     0.647,
+     0.919
+    ],
+    "electron counting": [
+     0.329,
+     0.465,
+     0.564,
+     0.564,
+     0.707,
+     1.01
+    ]
+   },
+   "offset_3nm_removed": {
+    "bare ends": [
+     0.0,
+     0.058,
+     0.1,
+     0.1,
+     0.161,
+     0.288
+    ],
+    "Shen fraction": [
+     0.0,
+     0.0916,
+     0.158,
+     0.158,
+     0.254,
+     0.455
+    ],
+    "neutral": [
+     0.0,
+     0.125,
+     0.215,
+     0.215,
+     0.346,
+     0.619
+    ],
+    "electron counting": [
+     0.0,
+     0.136,
+     0.235,
+     0.235,
+     0.378,
+     0.677
+    ]
+   },
+   "xray_test_18nm_offset_removed": {
+    "r=0.4": {
+     "f": 0.476,
+     "f_err_from_r_0.05": 0.168
+    },
+    "r=0.6": {
+     "f": 0.0271,
+     "f_err_from_r_0.05": 0.0748
+    },
+    "r=0.8": {
+     "f": -0.197,
+     "f_err_from_r_0.05": 0.0421
+    }
+   }
+  },
+  "HSE": {
+   "factor": {
+    "bare ends": 1.0,
+    "Shen fraction": 1.74,
+    "neutral": 2.17,
+    "electron counting": 2.34
+   },
+   "as_reported": {
+    "bare ends": [
+     0.14,
+     0.198,
+     0.24,
+     0.24,
+     0.301,
+     0.428
+    ],
+    "Shen fraction": [
+     0.244,
+     0.345,
+     0.418,
+     0.418,
+     0.525,
+     0.746
+    ],
+    "neutral": [
+     0.304,
+     0.43,
+     0.522,
+     0.522,
+     0.654,
+     0.93
+    ],
+    "electron counting": [
+     0.328,
+     0.463,
+     0.562,
+     0.562,
+     0.704,
+     1.0
+    ]
+   },
+   "offset_3nm_removed": {
+    "bare ends": [
+     0.0,
+     0.058,
+     0.1,
+     0.1,
+     0.161,
+     0.288
+    ],
+    "Shen fraction": [
+     0.0,
+     0.101,
+     0.174,
+     0.174,
+     0.281,
+     0.502
+    ],
+    "neutral": [
+     0.0,
+     0.126,
+     0.217,
+     0.217,
+     0.35,
+     0.626
+    ],
+    "electron counting": [
+     0.0,
+     0.136,
+     0.234,
+     0.234,
+     0.377,
+     0.674
+    ]
+   },
+   "xray_test_18nm_offset_removed": {
+    "r=0.4": {
+     "f": 0.482,
+     "f_err_from_r_0.05": 0.167
+    },
+    "r=0.6": {
+     "f": 0.0371,
+     "f_err_from_r_0.05": 0.0741
+    },
+    "r=0.8": {
+     "f": -0.185,
+     "f_err_from_r_0.05": 0.0417
+    }
+   }
+  }
+ },
+ "fig4c_slope_1e13cm2_per_unit_r": -7.68,
+ "bare_end_slope_HSE_1e13cm2": -7.73
+}
