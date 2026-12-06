@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.1 (2026-12)
+
+- `scripts/figures.py`: Fig. 1(b) without ticks along the top edge, which ran through the labels
+  there. No number changes.
+
 ## 1.13.0 (2026-12)
 
 Line scattering beyond the Born approximation. This changes the mobility results; the density
