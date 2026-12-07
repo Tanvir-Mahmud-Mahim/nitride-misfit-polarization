@@ -1,0 +1,94 @@
+{
+ "description": "Lines made of separate charges: an upper limit on the extra scattering.",
+ "n_s_cm2": 6449999999999.999,
+ "L_A_per_cm": 262636.5817813589,
+ "check_remote_limit": -0.0005792488318669964,
+ "cases": [
+  {
+   "sites": "lines along <1-100>, s = 0.55 nm",
+   "s_nm": 0.5523510025337149,
+   "rows": [
+    {
+     "Lambda_e_per_nm": 0.3,
+     "filled_fraction": 0.1657053007601145,
+     "N_cm2": 657348924020.0114,
+     "mobility_random_filling_cm2Vs": 41411.35691320045
+    },
+    {
+     "Lambda_e_per_nm": 0.5,
+     "filled_fraction": 0.27617550126685747,
+     "N_cm2": 950513960784.3906,
+     "mobility_random_filling_cm2Vs": 28638.938545033958
+    },
+    {
+     "Lambda_e_per_nm": 0.84,
+     "filled_fraction": 0.4639748421283206,
+     "N_cm2": 1182550447782.742,
+     "mobility_random_filling_cm2Vs": 23019.492284782547
+    },
+    {
+     "Lambda_e_per_nm": 1.0,
+     "filled_fraction": 0.5523510025337149,
+     "N_cm2": 1175690025323.973,
+     "mobility_random_filling_cm2Vs": 23153.816331477137
+    },
+    {
+     "Lambda_e_per_nm": 1.17,
+     "filled_fraction": 0.6462506729644465,
+     "N_cm2": 1087017914502.8638,
+     "mobility_random_filling_cm2Vs": 25042.55959898374
+    },
+    {
+     "Lambda_e_per_nm": 1.5,
+     "filled_fraction": 0.8285265038005725,
+     "N_cm2": 675528193618.7473,
+     "mobility_random_filling_cm2Vs": 40296.927894713874
+    }
+   ]
+  },
+  {
+   "sites": "lines along <11-20>, s = 0.32 nm",
+   "s_nm": 0.3189,
+   "rows": [
+    {
+     "Lambda_e_per_nm": 0.3,
+     "filled_fraction": 0.09567,
+     "N_cm2": 712530420007.0092,
+     "mobility_random_filling_cm2Vs": 38204.278925850216
+    },
+    {
+     "Lambda_e_per_nm": 0.5,
+     "filled_fraction": 0.15945,
+     "N_cm2": 1103795894081.6064,
+     "mobility_random_filling_cm2Vs": 24661.906295411896
+    },
+    {
+     "Lambda_e_per_nm": 0.84,
+     "filled_fraction": 0.267876,
+     "N_cm2": 1615173376320.8035,
+     "mobility_random_filling_cm2Vs": 16853.739238266295
+    },
+    {
+     "Lambda_e_per_nm": 1.0,
+     "filled_fraction": 0.3189,
+     "N_cm2": 1788817758512.836,
+     "mobility_random_filling_cm2Vs": 15217.710568645183
+    },
+    {
+     "Lambda_e_per_nm": 1.17,
+     "filled_fraction": 0.37311300000000003,
+     "N_cm2": 1926328468465.098,
+     "mobility_random_filling_cm2Vs": 14131.396257041917
+    },
+    {
+     "Lambda_e_per_nm": 1.5,
+     "filled_fraction": 0.47835,
+     "N_cm2": 2055065593293.6885,
+     "mobility_random_filling_cm2Vs": 13246.151849329675
+    }
+   ]
+  }
+ ],
+ "estimate_shift_fraction_of_bare_max": 0.018145619219623377,
+ "estimate_shift_fraction_of_bare_min": -2.1989548276701854e-07
+}
