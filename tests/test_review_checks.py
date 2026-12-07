@@ -312,3 +312,23 @@ def test_kinds_of_dislocation_and_separate_charges():
     s = json.load(open(os.path.join(here, "..", "results", "line_discrete.json")))
     assert abs(s["check_remote_limit"]) < 2e-3
     assert s["estimate_shift_fraction_of_bare_max"] < 0.05
+
+
+def test_conduction_band_deformation_potentials():
+    # absolute deformation potentials of the GaN conduction band (scripts/dft_defpot.py): the in-plane
+    # superlattice carries no field; along c the two regions carry opposite fields of equal size; the
+    # gap change along c agrees with PBE values of Yan et al. (2014), -10.3 eV, within 1 eV; the
+    # conduction band moves down under tension (negative deformation potentials)
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "dft_defpot.json")))
+    xx = d["a_ct"]["+0.020"]["superlattice"]
+    assert abs(xx["field_A_eV_per_A"]) < 2e-3 and abs(xx["field_B_eV_per_A"]) < 2e-3
+    for k in ("+0.020", "-0.020"):
+        sl = d["a_cz"][k]["superlattice"]
+        assert abs(sl["field_A_eV_per_A"] + sl["field_B_eV_per_A"]) < 0.1 * abs(sl["field_A_eV_per_A"])
+    assert abs(d["a_cz"]["+0.020"]["gap_change"] / 0.02 + 10.3) < 1.0
+    assert -4.0 < d["a_cz"]["a_c_eV"] < 0 and -7.0 < d["a_ct"]["a_c_eV"] < -3.0
+    if "a_ct_check_n3" in d:
+        assert abs(d["a_ct_check_n3"]["a_c_eV"] - d["a_ct"]["a_c_eV"]) < 0.5
