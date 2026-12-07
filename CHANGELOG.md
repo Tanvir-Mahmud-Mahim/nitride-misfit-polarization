@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.18.0 (2026-12)
+
+The deformation potentials of the GaN conduction band from DFT. Published values are for the band gap
+and include the valence band; the electrons feel the conduction band alone. With the computed values
+the strain of the a + c misfit dislocations of AlGaN/GaN explains much of the mobility drop of the relaxed
+Shen sample, so the mobility bounds their charge instead of fixing it. Density results do not change.
+
+- `scripts/dft_defpot.py` (new, `results/dft_defpot.json`, runs in `dft/runs/defpot`): superlattices of
+  GaN strained by +-2 percent and unstrained GaN (Van de Walle and Martin, PRB 39, 1871 (1989)) align
+  the average electrostatic potential; bulk cells give the band edge against it. In-plane (no field):
+  a_ct = -4.9 eV (2 cells per layer; averaging only the central fifth of each layer changes it by 0.07 eV). Along c (the layers carry opposite fields from the
+  piezoelectric change): a_cz = -1.9 eV with the interface midway between cation planes, -1.0 to -2.9 eV
+  for a quarter bilayer either side. Check: the gap moves by -10.5 eV per unit strain along c, against
+  -10.3 eV from PBE in Yan et al. (2014).
+- `scripts/run_line_aniso.py`: these deformation potentials are the baseline; the ends of the a_cz range
+  and a set with the hybrid-functional gap correction put on the conduction band (-3.6, -5.7 eV) are
+  cases; -8 eV for both (earlier baseline), band-gap values and none are kept as checks. a + c lines alone
+  (no charge) limit the 77 K mobility to 2300 to 4300 cm^2/Vs; their charge is at most 0.32 of the
+  bare-end charge (estimate 0.04 to 0.15). Pure edge 0.37 to 0.40, split a + c 0.20 to 0.21, 60 and 30
+  degree basal 0.39 to 0.40 and 0.49 to 0.50; over all kinds 0.04 to 0.50 (strict at most 0.57). Bare ends
+  give 450 to 790 cm^2/Vs against 1108 measured for every kind. Compressed film: neutral a + c lines 1110,
+  bound charge 0.64 e/nm 2000, trapped 0.84 e/nm 1070 cm^2/Vs (pure edge: 7720, 79000, 1070).
+- `scripts/make_release.sh`: potential cube files left out of the DFT archive.
+- `tests/test_review_checks.py`: test of the deformation potentials; 49 tests.
+
 ## 1.17.0 (2026-12)
 
 The strain of each dislocation in hexagonal elasticity, for each kind of misfit dislocation reported in
