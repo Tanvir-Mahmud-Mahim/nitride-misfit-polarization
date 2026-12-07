@@ -1,0 +1,110 @@
+{
+ "description": "Absolute deformation potentials of the conduction band of GaN from DFT (pw.x, PBEsol).",
+ "delta": 0.02,
+ "a": 3.180387782,
+ "c": 5.182091615,
+ "u": 0.3765823172,
+ "settings": {
+  "ecutwfc": 40.0,
+  "ecutrho": 320.0,
+  "conv_thr": 1e-08
+ },
+ "a_cz": {
+  "+0.020": {
+   "bulk_dEc_minus_dV": -0.3809161971510191,
+   "bulk_dEv_minus_dV": -0.20901619715101827,
+   "gap_change": -0.21090000000000053,
+   "superlattice": {
+    "dV_strained_minus_ref_eV": 0.32672054914591175,
+    "dV_shifted_eV": [
+     0.3400220895355801,
+     0.3134190087562434
+    ],
+    "field_A_eV_per_A": -0.010237162196414587,
+    "field_B_eV_per_A": 0.010297465715088746,
+    "fit_residual_eV": [
+     8.166195845601257e-05,
+     0.00024598908513329923
+    ],
+    "offset_from_layer_centres_eV": 0.3001799697831977,
+    "n_atoms": 24
+   },
+   "dE_c_eV": -0.054195648005107344,
+   "dE_v_mean_eV": 0.11770435199489349,
+   "dE_c_shifted_eV": [
+    -0.04089410761543899,
+    -0.0674971883947757
+   ]
+  },
+  "-0.020": {
+   "bulk_dEc_minus_dV": 0.37964473672693444,
+   "bulk_dEv_minus_dV": 0.21867807006026752,
+   "gap_change": 0.1255000000000006,
+   "superlattice": {
+    "dV_strained_minus_ref_eV": -0.35587269359331364,
+    "dV_shifted_eV": [
+     -0.3808917865015231,
+     -0.3308536006851037
+    ],
+    "field_A_eV_per_A": 0.019506906259934655,
+    "field_B_eV_per_A": -0.019117023638625753,
+    "fit_residual_eV": [
+     0.0001076875318205675,
+     0.00023690942671079391
+    ],
+    "offset_from_layer_centres_eV": -0.3063946724040987,
+    "n_atoms": 24
+   },
+   "dE_c_eV": 0.0237720431336208,
+   "dE_v_mean_eV": -0.13719462353304612,
+   "dE_c_shifted_eV": [
+    -0.001247049774588671,
+    0.04879113604183072
+   ]
+  },
+  "a_c_eV": -1.9491922784682036,
+  "a_c_interface_shifted_eV": [
+   -0.991176446021258,
+   -2.9072081109151604
+  ],
+  "a_v_mean_eV": 6.37247438819849,
+  "gap_deformation_eV": -8.410000000000029,
+  "reference_gap_eV": 1.9026999999999994
+ },
+ "a_ct": {
+  "+0.020": {
+   "bulk_dEc_minus_dV": -0.33052032127267506,
+   "bulk_dEv_minus_dV": -0.20782032127267502,
+   "gap_change": -0.15629999999999988,
+   "superlattice": {
+    "dV_strained_minus_ref_eV": 0.23160943730118744,
+    "dV_shifted_eV": [
+     0.23185817250696372,
+     0.23136070209541026
+    ],
+    "field_A_eV_per_A": -0.00015858738730121377,
+    "field_B_eV_per_A": 0.0004670852610073037,
+    "fit_residual_eV": [
+     0.001296560196783724,
+     0.0012355742100265642
+    ],
+    "offset_from_layer_centres_eV": 0.2330994604923733,
+    "n_atoms": 32
+   },
+   "dE_c_eV": -0.09891088397148762,
+   "dE_v_mean_eV": 0.023789116028512414,
+   "dE_c_shifted_eV": [
+    -0.09866214876571133,
+    -0.09915961917726479
+   ]
+  },
+  "a_c_eV": -4.945544198574381,
+  "a_c_interface_shifted_eV": [
+   -4.933107438285567,
+   -4.9579809588632395
+  ],
+  "a_v_mean_eV": 1.1894558014256207,
+  "gap_deformation_eV": -7.814999999999994,
+  "reference_gap_eV": 1.9026999999999994
+ }
+}
