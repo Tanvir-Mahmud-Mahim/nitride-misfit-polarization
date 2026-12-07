@@ -323,6 +323,77 @@ def extra(out):
         out["CompAttrHundredK"] = "%d" % math.floor(r064["mobility_lines_cm2Vs"] / 1e5)
         r084 = [r for r in rep if abs(r["Lambda_abs_e_per_nm"] - 0.84) < 1e-9][0]
         out["CompRep"] = "%d" % (10 * round(r084["mobility_lines_cm2Vs"] / 10))
+    if os.path.exists(os.path.join(R, "line_aniso.json")):              # hexagonal elasticity, kinds of line
+        AN = J("line_aniso.json")
+        LB = AN["bare_end_e_per_nm_edge_a"]
+        by = {c["label"]: c for c in AN["shen_77K"]}
+        # quoted ranges: published constants only; without any deformation potential is a separate test,
+        # and one sign of the c parts gives the same result as random signs (mirror-image lines)
+        cs = [c for c in AN["shen_77K"] if "no deformation" not in c["label"] and "one sign" not in c["label"]]
+        nd = by["a + c, no deformation potential"]
+        out["ApcNoDefFracLo"] = f(min(nd["fraction_estimate"]), 2)
+        out["ApcNoDefFracHi"] = f(max(nd["fraction_estimate"]), 2)
+        out["ApcNoDefOnly"] = "%d" % (10 * round(nd["mobility_strain_only_cm2Vs"] / 10))
+        fr = [e for c in cs for e in c["fraction_estimate"]]
+        out["AniFracLo"], out["AniFracHi"] = f(min(fr), 2), f(max(fr), 2)
+        out["AniEstLo"], out["AniEstHi"] = f(min(fr) * LB, 2), f(max(fr) * LB, 2)
+        out["AniStrictHi"] = f(max(c["fraction_strict"] for c in cs) * LB, 2)
+        out["AniStrictFracHi"] = f(max(c["fraction_strict"] for c in cs), 2)
+        apc = [c for c in cs if c["kind"] == "a+c random"]
+        fa = [e for c in apc for e in c["fraction_estimate"]]
+        out["ApcFracLo"], out["ApcFracHi"] = f(min(fa), 2), f(max(fa), 2)
+        out["ApcEstLo"], out["ApcEstHi"] = f(min(fa) * LB, 2), f(max(fa) * LB, 2)
+        out["ApcStrictHi"] = f(max(c["fraction_strict"] for c in apc) * LB, 2)
+        out["ApcOnlyK"] = "%d" % round(by["a + c, c parts of random sign"]["mobility_strain_only_cm2Vs"] / 1000)
+        ed = by["a, edge (anisotropic)"]
+        out["AniEdgeEstLo"] = f(min(ed["fraction_estimate"]) * LB, 2)
+        out["AniEdgeEstHi"] = f(max(ed["fraction_estimate"]) * LB, 2)
+        out["AniEdgeFracLo"] = f(min(ed["fraction_estimate"]), 2)
+        out["AniEdgeFracHi"] = f(max(ed["fraction_estimate"]), 2)
+        out["AniEdgeOnlyK"] = "%d" % round(ed["mobility_strain_only_cm2Vs"] / 1000)
+        for key, lab in (("Split", "a + c, split 2.4 nm with stacking fault"), ("Sixty", "60 degree basal"),
+                         ("Thirty", "30 degree basal")):
+            c = by[lab]
+            out[key + "FracLo"] = f(min(c["fraction_estimate"]), 2)
+            out[key + "FracHi"] = f(max(c["fraction_estimate"]), 2)
+        mb = [x for c in cs for x in c["mobility_bare_with_reference_cm2Vs"]]
+        out["AniMuBareLo"] = "%d" % (10 * round(min(mb) / 10))
+        out["AniMuBareHi"] = "%d" % (10 * round(max(mb) / 10))
+        out["AniCoreEdge"] = f(AN["core_charge_e_per_nm"]["a_edge_anisotropic"], 2)
+        ck = AN["checks"]
+        def sci(x):
+            e = int(math.floor(math.log10(x)))
+            mnt = round(x / 10 ** e)
+            if mnt == 10:
+                mnt, e = 1, e + 1
+            return "10^{%d}" % e if mnt == 1 else r"%d\times10^{%d}" % (mnt, e)
+        out["AniCheckIso"] = sci(ck["isotropic_limit_vs_Hirth_Lothe"])
+        out["AniCheckFT"] = sci(ck["fourier_transform_vs_fft"])
+        out["AniCheckK"] = "%.0e" % max(ck["glide_plane_stress_vs_closed_form"], 1e-15)
+        out["AniCheckScrew"] = "%.0e" % ck["pure_screw_potential_relative_to_edge"]
+        out["AniCheckNearIso"] = "%.0e" % ck["near_isotropic_vs_run_line_strain"]
+        out["AniKa"] = "%d" % round(ck["energy_factor_GPa"]["b_in_plane"])
+        out["AniKc"] = "%d" % round(ck["energy_factor_GPa"]["b_along_c"])
+        att = [c for c in AN["compressed_sign_test"] if c["kind"] == "a+c random" and "attract" in c["label"]][0]["rows"]
+        rep = [c for c in AN["compressed_sign_test"] if c["kind"] == "a+c random" and "repel" in c["label"]][0]["rows"]
+        atE = [c for c in AN["compressed_sign_test"] if c["kind"] == "a" and "attract" in c["label"]][0]["rows"]
+        reE = [c for c in AN["compressed_sign_test"] if c["kind"] == "a" and "repel" in c["label"]][0]["rows"]
+        pick = lambda rows, fr_: [r for r in rows if abs(r["fraction_of_bare"] - fr_) < 1e-9][0]["mobility_lines_cm2Vs"]  # noqa: E731
+        out["CompApcNeutral"] = "%d" % (10 * round(att[0]["mobility_lines_cm2Vs"] / 10))
+        out["CompApcAttr"] = "%d" % (100 * round(pick(att, 0.24) / 100))
+        out["CompApcRep"] = "%d" % (10 * round(pick(rep, 0.32) / 10))
+        out["CompEdgeNeutral"] = "%d" % (10 * round(atE[0]["mobility_lines_cm2Vs"] / 10))
+        out["CompEdgeAttrK"] = "%d" % round(pick(atE, 0.24) / 1000)
+        out["CompEdgeAttrM"] = "%d" % math.floor(pick(atE, 0.24) / 1e6)
+        out["CompEdgeRep"] = "%d" % (10 * round(pick(reE, 0.32) / 10))
+    if os.path.exists(os.path.join(R, "line_discrete.json")):           # lines made of separate charges
+        DC = J("line_discrete.json")
+        mus = [r["mobility_random_filling_cm2Vs"] for c in DC["cases"] for r in c["rows"]
+               if 0.7 <= r["Lambda_e_per_nm"] <= 1.2]
+        out["DiscMuLoK"] = "%d" % math.floor(min(mus) / 1000)
+        out["DiscCheck"] = "%.0e" % abs(DC["check_remote_limit"])
+        if "estimate_shift_fraction_of_bare_max" in DC:
+            out["DiscShift"] = f(DC["estimate_shift_fraction_of_bare_max"], 2)
     if os.path.exists(os.path.join(R, "plan_rejection.json")):          # chance to rule out a line charge
         PR = {(r["design"], r["sigma_R"]): r for r in J("plan_rejection.json")["rows"]}
         pc = lambda d, k, sR=0.05: "%d" % round(100 * PR[(d, sR)][k]["chance"])  # noqa: E731
@@ -656,8 +727,7 @@ def tables():
     L.append(r"\begin{table*}[t]\caption{\label{tab:base}Relaxed sample ($t=100$~nm, $r=0.78$),"
              r" calibration, predicted 2DEG density for the three line charges, the measured"
              r" 2DEG density (after removing the parallel channel where $\mu_2>0$), the line charge"
-             r" that reproduces it (baseline, and range over $\phi_B=0.5$ to $2$~eV), the mobility"
-             r" bounds (Born approximation), and the relaxation of the $t=75$~nm sample that each line charge requires."
+             r" that reproduces it (baseline, and range over $\phi_B=0.5$ to $2$~eV), and the relaxation of the $t=75$~nm sample that each line charge requires."
              r" Densities in $10^{13}$~cm$^{-2}$, $\Lambda$ in e\,nm$^{-1}$, $\delta\sigma$ in $10^{12}$~cm$^{-2}$.}")
     L.append(r"\begin{ruledtabular}\begin{tabular}{lccc}")
     L.append(r" & 77 K, $\mu_2=0$ & 77 K, $\mu_2=83$ & 300 K, $\mu_2=83$ \\ \hline")
@@ -676,8 +746,6 @@ def tables():
     row("measured 2DEG", lambda b: "%.3f" % (b["samples"][-1]["n2DEG_from_data"] / 1e13))
     row(r"$\Lambda$ from density", lambda b: "%.2f" % b["Lambda_fit_e_per_nm"])
     row(r"$\Lambda$ range over $\phi_B$", lambda b: "%.2f to %.2f" % tuple(sorted(b["Lambda_fit_range_over_phi_grid"])))
-    row(r"$|\Lambda|$, strict mobility bound (Born)", lambda b: "%.2f" % b["mobility"]["Lambda_strict_upper_bound_e_per_nm"])
-    row(r"$|\Lambda|$, from mobility drop (Born)", lambda b: "%.2f to %.2f" % tuple(b["mobility"]["Lambda_estimate_range"]))
     for nm, lab in (("bulk-terminated (H, improper)", "bare ends"), ("electron counting", "electron counting"),
                     ("neutral lines", "neutral"), ("fitted line charge", r"fitted $\Lambda$")):
         row(r"$r$ needed at $t=75$~nm, " + lab,
@@ -685,14 +753,15 @@ def tables():
     L.append(r"\end{tabular}\end{ruledtabular}\end{table*}")
     # sensitivity
     L.append(r"\begin{table*}[t]\caption{\label{tab:sens}Sensitivity tests (one change at a time from the"
-             r" baseline). $\Lambda$ from the density and the strict mobility bound on $|\Lambda|$ (Born), in e\,nm$^{-1}$.}")
+             r" baseline). $\Lambda$ from the density and the strict mobility bound on $|\Lambda|$ (Born), in e\,nm$^{-1}$;"
+             r" spontaneous-polarization bowing, $\epsilon(x)$ from Eq.~(17) of Ref.~\onlinecite{Ambacher2000} and a $0.05$~nm"
+             r" grid change it by at most $0.01$.}")
     L.append(r"\begin{ruledtabular}\begin{tabular}{lcccccc}")
     L.append(r" & \multicolumn{2}{c}{77 K, $\mu_2=0$} & \multicolumn{2}{c}{77 K, $\mu_2=83$} & \multicolumn{2}{c}{300 K, $\mu_2=83$} \\")
     L.append(r"test & $\Lambda$ & bound & $\Lambda$ & bound & $\Lambda$ & bound \\ \hline")
     names = {"cbo_0.65": "band-offset fraction 0.65", "cbo_0.75": "band-offset fraction 0.75",
-             "eps_eq17": r"$\epsilon(x)$ from Eq.~(17) of Ref.~\onlinecite{Ambacher2000}",
-             "psp_bowing_0.021": "spontaneous-polarization bowing", "R_0.70": "$r=0.70$", "R_0.85": "$r=0.85$",
-             "fit_without_65nm": "calibration without $t=65$~nm", "dz_0.05": "grid 0.05~nm",
+             "R_0.70": "$r=0.70$", "R_0.85": "$r=0.85$",
+             "fit_without_65nm": "calibration without $t=65$~nm",
              "no_offset_calibration": r"no calibration ($\delta\sigma=0$)",
              "constants_Dreyer2016_HSE": r"constants of Ref.~\onlinecite{Dreyer2016}"}
     for v, lab in names.items():

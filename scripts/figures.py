@@ -175,31 +175,30 @@ def fig1():
     rows = ["Shen, from the\nelectron density", "Shen, from the\nmobility drop",
             "Shen, largest\nallowed by mobility"]
     y = [2.55, 1.3, 0.0]
-    for xv, col, lab, ls in ((f("LamBulkAlGaN"), C["bulk"], "bare end\n(H recipe)", "-"),
-                             (f("LamECRAlGaN"), C["ecr"], "electron\ncounting", "--"),
-                             (0.0, C["neutral"], "neutral\n(ZB recipe)", ":")):
+    # everything as a fraction of the bare-end charge, so that every kind of dislocation fits one axis
+    fe = f("LamECRAlGaN") / f("LamBulkAlGaN")
+    for xv, col, ls in ((1.0, C["bulk"], "-"), (fe, C["ecr"], "--"), (0.0, C["neutral"], ":")):
         ax.axvline(xv, color=col, lw=0.9, ls=ls, zorder=1)
-    ax.text(f("LamBulkAlGaN") - 0.06, 3.38, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.5,
-            ha="right", va="top")
-    ax.text(0.17, 3.38, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
+    ax.text(1.0 - 0.02, 3.38, "bare end\n(H recipe)", color=C["bulk"], fontsize=6.5, ha="right", va="top")
+    ax.text(0.065, 3.38, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
             ha="left", va="top")
-    lp, sg = abs(f("LamLP")), f("LamLPsig")
+    lp, sg = f("FracLP"), f("FracLPsig")
     ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
                 zorder=4)
-    # mobility, with each line treated exactly and with the strain field around it
-    # (scripts/run_line_strain.py): the range from the extra scattering of the relaxed sample, and the
-    # most the lines may carry, over the spread of the strain constants
-    lo, hi = f("StrEstLo"), f("StrEstHi")
+    # mobility, with each line treated exactly and with the strain field around it in hexagonal
+    # elasticity (scripts/run_line_aniso.py): the range over the kinds of dislocation and the constants,
+    # and the most the lines may carry
+    lo, hi = f("AniFracLo"), f("AniFracHi")
     ax.barh(y[1], hi - lo, left=lo, height=0.34, color=C["fit"], zorder=2)
-    ax.barh(y[2], f("StrStrictHi"), height=0.34, color=C["fit"], alpha=0.45, zorder=2)
+    ax.barh(y[2], f("AniStrictFracHi"), height=0.34, color=C["fit"], alpha=0.45, zorder=2)
     ax.set_yticks(y)
     ax.set_yticklabels(rows, fontsize=6.5)
     ax.tick_params(axis="y", length=0)
     ax.tick_params(axis="x", top=False)   # no ticks running through the labels at the top
     ax.set_ylim(-0.4, 3.45)
-    ax.set_xlim(0, 3.45)
-    ax.set_xlabel(r"charge per length of the dislocation, $|\Lambda|$ (e nm$^{-1}$)", fontsize=7)
-    ax.text(-0.62, 3.72, "(b)", transform=ax.transData, fontsize=9, fontweight="bold", va="top",
+    ax.set_xlim(0, 1.3)
+    ax.set_xlabel("dislocation charge, as a fraction of the bare-end charge", fontsize=7)
+    ax.text(-0.234, 3.72, "(b)", transform=ax.transData, fontsize=9, fontweight="bold", va="top",
             ha="left", clip_on=False)
     FS.save(fig, "fig1")
 
