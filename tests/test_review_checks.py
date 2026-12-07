@@ -242,3 +242,20 @@ def test_strain_field_of_the_lines():
     for a, r in zip(att, rep):
         if a["Lambda_abs_e_per_nm"] >= 0.6:
             assert a["mobility_lines_cm2Vs"] > 100 * r["mobility_lines_cm2Vs"]
+
+
+def test_dft_shear_piezoelectric_constant():
+    # e15 from Berry-phase DFT: the shear leaves P_y and P_z unchanged (symmetry), the two strains give
+    # opposite changes, and d15 = e15 / C44 lies within 15 percent of the measured shear coefficients
+    # (3.1 pm/V for GaN, 3.6 pm/V for AlN; Muensit et al. 1999)
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "dft_e15.json")))
+    for m, meas in (("GaN", 3.1), ("AlN", 3.6)):
+        r = d[m]
+        assert abs(r["check_dPy_deta_Cm2"]) < 0.01 and abs(r["check_dPz_deta_Cm2"]) < 0.01
+        pp, pm = r["plus"]["reduced_phases"]["1"], r["minus"]["reduced_phases"]["1"]
+        assert abs(pp + pm) < 2e-4
+        assert -0.5 < r["e15_proper_Cm2"] < -0.2
+        assert abs(r["d15_pm_per_V"] / meas - 1) < 0.15
