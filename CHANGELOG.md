@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.16.0 (2026-12)
+
+The shear piezoelectric constant from DFT. Earlier numbers do not change except the mobility
+estimate with the strain, which no longer depends on an unknown e15.
+
+- `scripts/dft_e15.py` (new, `results/dft_e15.json`, runs in `dft/runs/e15_*`): symmetric shear
+  eps_xz = +-0.005 of the relaxed wurtzite cell with the ions relaxed; Berry phases along all three
+  reciprocal directions; the proper e15 from the change of the reduced phases mapped with the unstrained
+  cell; C44 from the stress. GaN e15 = -0.31 C/m^2, C44 = 92 GPa; AlN e15 = -0.37 C/m^2, C44 = 111 GPa.
+  Checks: the phases along a2 and c do not change (symmetry), the two strains give opposite changes,
+  and d15 = e15/C44 = 3.3 pm/V (GaN) and 3.3 pm/V (AlN) against the measured 3.1 +- 0.2 and 3.6 +- 0.2
+  (Muensit, Goldys and Guy, Appl. Phys. Lett. 75, 3965 (1999)).
+- `scripts/run_line_strain.py`: e15 from DFT (baseline) or from the measured d15 times our C44,
+  instead of the bracket +-0.45 C/m^2. The mobility drop gives |Lambda| = 0.87 to 1.21 e/nm (0.33 to
+  0.46 of the bare-end charge; strict bound 1.24 to 1.63) over HSE constants, nu = 0.3, band-gap
+  deformation potentials or none; bare ends still give 770 to 790 cm^2/Vs against 1108 measured. Under
+  a compressed film neutral lines give about 2520 cm^2/Vs, bound positive charge of 0.64 e/nm or more
+  above 4e5, trapped electrons 1070. Rows marked "check" (e15 = 0 and e15 of opposite sign) are kept
+  as sensitivity tests and are not part of the quoted range.
+- `tests/test_review_checks.py`: test of the DFT shear constant; 46 tests.
+- Letter: abstract shortened to 147 words.
+
 ## 1.15.0 (2026-12)
 
 The strain field of each dislocation. Earlier numbers do not change; the mobility estimate of the

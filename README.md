@@ -55,8 +55,11 @@ charge attracts and trapped electrons repel, the mobility can tell the two apart
 Each dislocation also strains the GaN around it (`scripts/run_line_strain.py`): the
 strain shifts the conduction band and polarizes the crystal unevenly. Under a
 stretched film it attracts electrons and partly cancels the repulsion of the line
-charge, so the mobility drop gives |Lambda| = 0.72 to 1.24 e/nm, close to the
-estimate from the electron density; bare ends are still excluded. Under a
+charge, so the mobility drop gives |Lambda| = 0.87 to 1.21 e/nm, within the error
+of the estimate from the electron density; bare ends are still excluded. The shear
+piezoelectric constant e15 that this needs was computed with DFT
+(`scripts/dft_e15.py`): -0.31 C/m^2 (GaN) and -0.37 C/m^2 (AlN), whose ratio to
+the computed shear stiffness matches measured shear coefficients. Under a
 compressed film the strain repels electrons, and the size of the mobility drop
 still tells bound charge from trapped electrons.
 
@@ -131,6 +134,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_jiang.py` | The Shubnikov-de Haas series of Jiang et al. (2001), same design as Shen et al., used as a control |
 | `scripts/run_line_exact.py` | Line scattering beyond the Born approximation: each line as a barrier, exact reflection by transfer matrices, random and straight networks; the mobility that bare ends would give and the line charge the mobility allows, for the Shen and Elwaradi samples |
 | `scripts/run_line_nonlinear.py` | The exact line scattering with nonlinear (Thomas-Fermi) screening, which empties a strip around strong lines, and with the thermal spread of electron energies; lines that repel and lines that attract electrons |
+| `scripts/dft_e15.py` | Shear piezoelectric constant e15 (proper, relaxed ions) and shear stiffness C44 of GaN and AlN from Berry-phase DFT, with symmetry checks and a comparison of d15 = e15/C44 with measured values (about 1 hour on two cores) |
 | `scripts/run_line_strain.py` | The strain field of each misfit dislocation (deformation potential and piezoelectric charge, isotropic elasticity) added to its charge in the exact line scattering; checks of the strain transforms and of the piezoelectric potential; mobility limits for the Shen sample over the uncertain constants, and the compressed-film test |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
@@ -187,7 +191,8 @@ python3 scripts/run_line_network_check.py && python3 scripts/run_line_network_ch
 python3 scripts/run_line_network_check.py --mix   # about 30 minutes
 python3 scripts/run_line_exact.py   # about 10 minutes
 python3 scripts/run_line_nonlinear.py   # about 8 minutes
-python3 scripts/run_line_strain.py   # about 12 minutes
+python3 scripts/dft_e15.py   # about 1 hour (Quantum ESPRESSO)
+python3 scripts/run_line_strain.py   # about 15 minutes
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
 python3 scripts/run_shen_rsigma.py   # about 10 minutes (needs labplan)
