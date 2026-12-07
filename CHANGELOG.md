@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.17.0 (2026-12)
+
+The strain of each dislocation in hexagonal elasticity, for each kind of misfit dislocation reported in
+nitrides, and a limit on lines made of separate charges. Earlier numbers do not change; the mobility
+estimate of the line charge is now given per kind of dislocation, as a fraction of the bare-end charge.
+
+- `src/nmp/stroh.py` (new): straight dislocation of any Burgers vector in a hexagonal crystal (Stroh's
+  method), strains in real space and Fourier transformed along the interface.
+- `scripts/run_line_aniso.py` (new, `results/line_aniso.json`): measured elastic constants of GaN
+  (Polian et al. 1996); pure edge lines, a + c lines (Floro et al. 2004; the sign of the c part does not
+  matter, as the two signs give mirror-image lines), a + c lines split into halves 2.4 nm apart with a
+  stacking fault (Smalc-Koziorowska et al. 2023), 60 and 30 degree basal lines (Yang et al. 2025);
+  dielectric constants 9.5 and 10.4 as one case. A screw part does not act on the electrons (checked).
+  The Shen mobility drop gives 0.21 to 0.31 of the bare-end charge for a + c lines, 0.21 to 0.55 over
+  all kinds, strict bound at most 0.64; bare ends give 450 to 790 cm^2/Vs against 1108 measured. Without
+  any deformation potential the a + c strain alone would nearly explain the drop (0.05 to 0.06; kept as
+  a test, not in the quoted range). Compressed film with a + c lines: neutral 1390, bound charge
+  0.64 e/nm 7400, trapped 0.84 e/nm 1070 cm^2/Vs. Checks: isotropic limit 1e-5, Burgers circuit,
+  equilibrium, closed-form glide-plane stress of an orthotropic crystal to 1e-15, FFT 5e-4, potential from
+  the charge itself 3e-5, screw potential 1e-12 of the edge one.
+- `scripts/run_line_discrete.py` (new, `results/line_discrete.json`): core sites 0.32 or 0.55 nm apart
+  filled at random scatter as extra point charges (Born), limiting the mobility to at least
+  14000 cm^2/Vs near the estimated charge and lowering the estimate by at most 0.02.
+- Fig. 1(b) on an axis of the fraction of the bare-end charge, with the range over the kinds of line.
+- Supplemental tables: the Born mobility rows of the relaxed-sample table and three near-duplicate rows of
+  the sensitivity table removed (they change Lambda by at most 0.01; stated in the caption).
+- `tests/test_review_checks.py`: tests of the anisotropic field and of the new results; 48 tests.
+
 ## 1.16.0 (2026-12)
 
 The shear piezoelectric constant from DFT. Earlier numbers do not change except the mobility

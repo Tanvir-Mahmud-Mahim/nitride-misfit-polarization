@@ -9,7 +9,7 @@ A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.16.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.17.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -52,12 +52,19 @@ and the thermal spread of electron energies change these limits little
 (`scripts/run_line_nonlinear.py`). Treated exactly, a line that attracts electrons
 scatters far less than one that repels them, so in a compressed layer, where bound
 charge attracts and trapped electrons repel, the mobility can tell the two apart.
-Each dislocation also strains the GaN around it (`scripts/run_line_strain.py`): the
-strain shifts the conduction band and polarizes the crystal unevenly. Under a
-stretched film it attracts electrons and partly cancels the repulsion of the line
-charge, so the mobility drop gives |Lambda| = 0.87 to 1.21 e/nm, within the error
-of the estimate from the electron density; bare ends are still excluded. The shear
-piezoelectric constant e15 that this needs was computed with DFT
+Each dislocation also strains the GaN around it: the strain shifts the conduction
+band and polarizes the crystal unevenly. The strain is worked out for hexagonal
+GaN (Stroh's method, `src/nmp/stroh.py`, measured elastic constants) and for each
+kind of misfit dislocation reported in nitrides (`scripts/run_line_aniso.py`). In
+relaxed AlGaN/GaN the dislocations are of the a + c kind (Floro et al. 2004): their
+Burgers vector has, besides the in-plane part that relieves the misfit, a part c
+along the c axis, which adds no bare-end charge but strains the GaN strongly. For
+these lines the mobility drop gives 0.21 to 0.31 of the bare-end charge, in line
+with the estimate from the electron density; over all kinds of line (pure edge,
+split, 60 and 30 degree basal) it gives 0.21 to 0.55, and bare ends stay excluded.
+If the line charge sits on core sites filled at random, the extra scattering lowers
+the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
+piezoelectric constant e15 that the strain needs was computed with DFT
 (`scripts/dft_e15.py`): -0.31 C/m^2 (GaN) and -0.37 C/m^2 (AlN), whose ratio to
 the computed shear stiffness matches measured shear coefficients. Under a
 compressed film the strain repels electrons, and the size of the mobility drop
@@ -112,6 +119,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 |---|---|
 | `src/nmp/polarization.py` | Bound charge of coherent and relaxed interfaces; misfit-line density and charge limits |
 | `src/nmp/sp1d.py` | One-dimensional Schroedinger-Poisson solver (quantum 2DEG, classical electrons elsewhere, Fermi-level pinning) |
+| `src/nmp/stroh.py` | Strain field of a straight dislocation of any Burgers vector in a hexagonal crystal (Stroh's method), in real space and Fourier transformed along the interface |
 | `src/nmp/lines.py` | Scattering of a 2D gas by charged lines in the interface (same kernel as the PRB paper) |
 | `src/nmp/materials.py` | Material parameters, each with its published source |
 | `src/nmp/qe.py` | Small driver for Quantum ESPRESSO `pw.x` |
@@ -136,6 +144,8 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_line_nonlinear.py` | The exact line scattering with nonlinear (Thomas-Fermi) screening, which empties a strip around strong lines, and with the thermal spread of electron energies; lines that repel and lines that attract electrons |
 | `scripts/dft_e15.py` | Shear piezoelectric constant e15 (proper, relaxed ions) and shear stiffness C44 of GaN and AlN from Berry-phase DFT, with symmetry checks and a comparison of d15 = e15/C44 with measured values (about 1 hour on two cores) |
 | `scripts/run_line_strain.py` | The strain field of each misfit dislocation (deformation potential and piezoelectric charge, isotropic elasticity) added to its charge in the exact line scattering; checks of the strain transforms and of the piezoelectric potential; mobility limits for the Shen sample over the uncertain constants, and the compressed-film test |
+| `scripts/run_line_aniso.py` | The same with the strain of hexagonal GaN, for each kind of misfit dislocation (pure edge, a + c, split a + c with a stacking fault, 60 and 30 degree basal), and with a direction-dependent dielectric constant; checks against the isotropic field, the Burgers circuit, equilibrium, the closed-form stress of an orthotropic crystal and an FFT |
+| `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
 | `scripts/run_second_order_check.py` | Size of the second-order terms (exact area dilution, second-order piezoelectricity of Pal et al., Phys. Rev. B 84, 085211 (2011)) |
@@ -193,6 +203,8 @@ python3 scripts/run_line_exact.py   # about 10 minutes
 python3 scripts/run_line_nonlinear.py   # about 8 minutes
 python3 scripts/dft_e15.py   # about 1 hour (Quantum ESPRESSO)
 python3 scripts/run_line_strain.py   # about 15 minutes
+python3 scripts/run_line_aniso.py   # about 35 minutes
+python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
 python3 scripts/run_shen_rsigma.py   # about 10 minutes (needs labplan)
