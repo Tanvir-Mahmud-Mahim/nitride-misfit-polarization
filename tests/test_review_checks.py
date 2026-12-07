@@ -259,3 +259,56 @@ def test_dft_shear_piezoelectric_constant():
         assert abs(pp + pm) < 2e-4
         assert -0.5 < r["e15_proper_Cm2"] < -0.2
         assert abs(r["d15_pm_per_V"] / meas - 1) < 0.15
+
+
+def test_anisotropic_dislocation_field():
+    # Stroh's field: isotropic limit (Hirth and Lothe), Burgers circuit, glide-plane stress of an
+    # orthotropic crystal, and a screw part that leaves eps_xx, eps_zz, eps_xz untouched
+    import os
+    import sys
+    import numpy as np
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "src"))
+    from nmp import stroh
+    b, nu, mu = 0.3189e-9, 0.2, 100e9
+    lam = 2 * mu * nu / (1 - 2 * nu)
+    D = stroh.Dislocation(stroh.hex_voigt((lam + 2 * mu) * (1 + 1e-6), lam, lam, lam + 2 * mu, mu), (b, 0, 0))
+    x, z = 1.3e-9, -0.7e-9
+    r4 = (x ** 2 + z ** 2) ** 2
+    exx = -b * z * ((3 - 2 * nu) * x ** 2 + (1 - 2 * nu) * z ** 2) / (4 * np.pi * (1 - nu) * r4)
+    assert abs(D.strain(x, z)[0] / exx - 1) < 1e-4
+    V = stroh.hex_voigt(390e9, 145e9, 106e9, 398e9, 105e9)
+    th = np.linspace(0, 2 * np.pi, 4001)
+    for bv in ((b, 0, 0), (0, 0, 0.52e-9), (0, b, 0)):
+        d = stroh.Dislocation(V, bv)
+        ux, uz = d.grad_u(1e-9 * np.cos(th), 1e-9 * np.sin(th))
+        clos = np.trapezoid(ux * (-1e-9 * np.sin(th))[:, None] + uz * (1e-9 * np.cos(th))[:, None], th, axis=0)
+        assert np.allclose(np.abs(clos), np.abs(bv), atol=1e-6 * b)
+    K = stroh.edge_energy_factor_orthotropic(390e9, 106e9, 398e9, 105e9, "x")
+    s = stroh.Dislocation(V, (b, 0, 0)).stress(1.7e-9, 1e-25, V)[4]
+    assert abs(abs(s) / (K * b / (2 * np.pi * 1.7e-9)) - 1) < 1e-9
+    sc = stroh.Dislocation(V, (0, b, 0)).strain(np.array([0.8e-9]), np.array([-0.5e-9]))
+    assert max(abs(sc[0][0]), abs(sc[1][0]), abs(sc[2][0])) < 1e-12
+
+
+def test_kinds_of_dislocation_and_separate_charges():
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "line_aniso.json")))
+    c = d["checks"]
+    assert c["isotropic_limit_vs_Hirth_Lothe"] < 1e-4 and c["burgers_circuit_closure"] < 1e-9
+    assert c["glide_plane_stress_vs_closed_form"] < 1e-9 and c["fourier_transform_vs_fft"] < 2e-3
+    assert c["pure_screw_potential_relative_to_edge"] < 1e-8 and c["near_isotropic_vs_run_line_strain"] < 1e-4
+    assert c["charge_vs_integrated_by_parts_a_plus_c"] < 1e-3
+    by = {x["label"]: x for x in d["shen_77K"]}
+    # the two signs of the c part give mirror-image lines, hence the same mobility
+    r1, r2 = by["a + c, c parts of random sign"], by["a + c, c parts of one sign"]
+    assert all(abs(a["mobility_lines_cm2Vs"] / b["mobility_lines_cm2Vs"] - 1) < 1e-6 for a, b in zip(r1["rows"], r2["rows"]))
+    for x in d["shen_77K"]:
+        # bare ends stay excluded for every kind of line: below the measured 1108 cm^2/Vs
+        assert max(x["mobility_bare_with_reference_cm2Vs"]) < 1108
+        assert x["fraction_strict"] < 1
+    s = json.load(open(os.path.join(here, "..", "results", "line_discrete.json")))
+    assert abs(s["check_remote_limit"]) < 2e-3
+    assert s["estimate_shift_fraction_of_bare_max"] < 0.05
