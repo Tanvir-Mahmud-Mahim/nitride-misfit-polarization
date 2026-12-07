@@ -22,7 +22,7 @@ cp dft/snprintf_shim.c dft/e15_inputs.txt "$REL/dft/"
 cp dft/pseudo/*.UPF dft/pseudo/*.in "$REL/dft/pseudo/"
 # DFT runs: inputs, outputs and the averaged potentials; no wave functions or densities
 tar czf "$REL/dft/dft_runs.tar.gz" --exclude='*/tmp' --exclude='pot.dat' --exclude='avg.dat' \
-    --exclude='*.wfc*' --exclude='*.save' -C dft runs
+    --exclude='*.wfc*' --exclude='*.save' --exclude='*.cube' -C dft runs
 echo "release tree in $REL"
 find "$REL" -type f | wc -l
 du -sh "$REL"

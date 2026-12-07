@@ -31,7 +31,11 @@ interface. This script removes both simplifications.
    points along the line and so has no divergence. This is checked numerically below.
    The bare-end charge of a line is P . (t x b) per length (t the line direction), which counts only the
    in-plane edge part b_x; the c part of an a + c line adds no bare-end charge.
-3. The piezoelectric potential with an anisotropic dielectric constant (eps_x in the plane, eps_z along
+3. Deformation potentials of the conduction band: our DFT values (scripts/dft_defpot.py,
+   results/dft_defpot.json) are the baseline, with the ends of their range and a band-gap-corrected set
+   as cases; -8 eV for both (Jena and Mishra 2002), band-gap deformation potentials (Yan et al. 2014,
+   which contain the valence band too) and none are kept as checks, not in the quoted range.
+4. The piezoelectric potential with an anisotropic dielectric constant (eps_x in the plane, eps_z along
    c) decays as e^{-kappa |z - z'|} with kappa = |q| (eps_x / eps_z)^{1/2}:
        phi(q, z) = (1 / (2 eps_z kappa)) int dz' [-i q P_x + kappa sgn(z - z') P_z] e^{-kappa |z - z'|}.
    One case uses eps_x = 9.5 and eps_z = 10.4 (Barker and Ilegems, Phys. Rev. B 7, 743 (1973)) with the
@@ -388,31 +392,76 @@ def main():
         res["mobility_bare_with_reference_cm2Vs"] = [float(1 / (1 / mu_l[-1] + 1 / mr)) for mr in refs]
         return res
 
-    cases = [("a, edge (anisotropic)", "a", {}),
-             ("a + c, c parts of random sign", "a+c random", {}),
-             ("a + c, c parts of one sign", "a+c same", {}),
-             ("a + c, split 2.4 nm with stacking fault", "a+c split", {}),
-             ("60 degree basal", "60", {}),
-             ("30 degree basal", "30", {}),
-             ("a + c, HSE piezo constants", "a+c random", {"setname": "HSE"}),
-             ("a + c, e15 from measured d15", "a+c random", {"e15": "meas"}),
-             ("a + c, gap deformation potentials", "a+c random", {"acz": -6.07, "act": -8.88}),
-             ("a + c, no deformation potential", "a+c random", {"acz": 0.0, "act": 0.0}),
-             ("a + c, anisotropic dielectric", "a+c random", {"aniso": float(np.sqrt(9.5 / 10.4))}),
+    # conduction-band deformation potentials: our DFT values (scripts/dft_defpot.py) are the baseline;
+    # -8 eV for both (Jena and Mishra 2002, the earlier baseline), band-gap deformation potentials (Yan et
+    # al. 2014, which include the valence band) and none are kept as checks
+    DP = json.load(open(os.path.join(ROOT, "results", "dft_defpot.json")))
+    az, at = DP["a_cz"]["a_c_eV"], DP["a_ct"]["a_c_eV"]
+    azr = DP["a_cz"]["a_c_interface_shifted_eV"]
+    # band-gap correction of hybrid functionals (Yan et al. 2014: a_cz - D1 and a_ct - D2 change by
+    # -1.61 and -0.80 eV from PBE to HSE), put entirely on the conduction band
+    gcz, gct = az - 1.61, at - 0.80
+    out["deformation_potentials_eV"] = {"dft_a_cz": az, "dft_a_ct": at, "dft_a_cz_range": azr,
+                                        "gap_corrected_a_cz": gcz, "gap_corrected_a_ct": gct}
+    B = {"acz": az, "act": at}
+    cases = [("a, edge (anisotropic)", "a", dict(B)),
+             ("a + c, c parts of random sign", "a+c random", dict(B)),
+             ("a + c, c parts of one sign", "a+c same", dict(B)),
+             ("a + c, split 2.4 nm with stacking fault", "a+c split", dict(B)),
+             ("60 degree basal", "60", dict(B)),
+             ("30 degree basal", "30", dict(B)),
+             ("a + c, HSE piezo constants", "a+c random", dict(B, setname="HSE")),
+             ("a + c, e15 from measured d15", "a+c random", dict(B, e15="meas")),
+             ("a + c, a_cz at the low end", "a+c random", {"acz": max(azr), "act": at}),
+             ("a + c, a_cz at the high end", "a+c random", {"acz": min(azr), "act": at}),
+             ("a + c, gap-corrected deformation potentials", "a+c random", {"acz": gcz, "act": gct}),
+             ("a, edge, gap-corrected deformation potentials", "a", {"acz": gcz, "act": gct}),
+             ("a + c, anisotropic dielectric", "a+c random", dict(B, aniso=float(np.sqrt(9.5 / 10.4)))),
              ("a + c, C44 from our DFT", "a+c random",
-              {"Vel": stroh.hex_voigt(POLIAN[0], POLIAN[1], POLIAN[2], POLIAN[3], E15["GaN"]["C44_GPa"] * 1e9)})]
+              dict(B, Vel=stroh.hex_voigt(POLIAN[0], POLIAN[1], POLIAN[2], POLIAN[3], E15["GaN"]["C44_GPa"] * 1e9))),
+             ("check: a + c, -8 eV for both", "a+c random", {"acz": -8.0, "act": -8.0}),
+             ("check: a, edge, -8 eV for both", "a", {"acz": -8.0, "act": -8.0}),
+             ("check: a + c, band-gap deformation potentials", "a+c random", {"acz": -6.07, "act": -8.88}),
+             ("check: a + c, no deformation potential", "a+c random", {"acz": 0.0, "act": 0.0})]
+    prev = {}
+    po = os.path.join(ROOT, "results", "line_aniso.json")
+    if os.environ.get("REUSE") and os.path.exists(po):     # reuse finished cases with the same settings
+        old = json.load(open(po))
+        prev = {c["label"]: c for c in old.get("shen_77K", []) + old.get("compressed_sign_test", [])}
+        pp = os.path.join(ROOT, "results", "line_aniso_partial.json")
+        if os.path.exists(pp):                             # cases finished by an interrupted run
+            prev.update({c["label"]: c for c in json.load(open(pp)).get("shen_77K", [])})
+        # results of version 1.17.0 (baseline -8 eV) under their new names, relabelled
+        for new_l, old_l in (("check: a + c, -8 eV for both", "a + c, c parts of random sign"),
+                             ("check: a, edge, -8 eV for both", "a, edge (anisotropic)"),
+                             ("check: a + c, band-gap deformation potentials", "a + c, gap deformation potentials"),
+                             ("check: a + c, no deformation potential", "a + c, no deformation potential")):
+            if old_l in prev and new_l not in prev:
+                prev[new_l] = dict(prev[old_l], label=new_l)
+
+    def same(res, kind, kw):
+        return (res["kind"] == kind and abs(res["a_cz_eV"] - kw["acz"]) < 1e-4
+                and abs(res["a_ct_eV"] - kw["act"]) < 1e-4 and res["constants"] == kw.get("setname", "PBEsol")
+                and res["e15"] == kw.get("e15", "dft") and abs(res["eps_aniso_factor"] - kw.get("aniso", 1.0)) < 1e-6)
     out["shen_77K"] = []
     for label, kind, kw in cases:
-        res = scan(label, kind, **kw)
+        if label in prev and same(prev[label], kind, kw):
+            res = prev[label]
+        else:
+            res = scan(label, kind, **kw)
         out["shen_77K"].append(res)
         print(label, json.dumps({k: v for k, v in res.items() if k != "rows"}), flush=True)
         json.dump(LS.rounded(out), open(os.path.join(ROOT, "results", "line_aniso_partial.json"), "w"), indent=1)
     # compressed layer (GaN on AlN-like strain sign): bound charge attracts, trapped electrons repel
     out["compressed_sign_test"] = []
-    for kind in ("a", "a+c random"):
+    comp = [(kind, dict(B)) for kind in ("a", "a+c random")]
+    for kind, kw in comp:
         for sgn in (-1, +1):
-            res = scan("compressed, %s, lines %s" % (kind, "attract" if sgn < 0 else "repel"), kind, b_sign=-1,
-                       line_sign=sgn, frac_list=[0.0, 0.11, 0.24, 0.32, 0.49])
+            lab = "compressed, %s, lines %s" % (kind, "attract" if sgn < 0 else "repel")
+            if lab in prev and same(prev[lab], kind, kw):
+                res = prev[lab]
+            else:
+                res = scan(lab, kind, b_sign=-1, line_sign=sgn, frac_list=[0.0, 0.11, 0.24, 0.32, 0.49], **kw)
             out["compressed_sign_test"].append(res)
     json.dump(LS.rounded(out), open(os.path.join(ROOT, "results", "line_aniso.json"), "w"), indent=1)
 

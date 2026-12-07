@@ -323,14 +323,37 @@ def extra(out):
         out["CompAttrHundredK"] = "%d" % math.floor(r064["mobility_lines_cm2Vs"] / 1e5)
         r084 = [r for r in rep if abs(r["Lambda_abs_e_per_nm"] - 0.84) < 1e-9][0]
         out["CompRep"] = "%d" % (10 * round(r084["mobility_lines_cm2Vs"] / 10))
+    if os.path.exists(os.path.join(R, "dft_defpot.json")):              # conduction-band deformation potentials
+        DPJ = J("dft_defpot.json")
+        z = DPJ["a_cz"]
+        out["DefGapZ"] = f(z["+0.020"]["gap_change"] / 0.02, 1)          # stretched along c
+        out["DefFieldJump"] = "%.3f" % abs(z["+0.020"]["superlattice"]["field_A_eV_per_A"]
+                                           - z["+0.020"]["superlattice"]["field_B_eV_per_A"])
+        out["DefXxFit"] = "%.3f" % max(DPJ["a_ct"]["+0.020"]["superlattice"]["fit_residual_eV"])
+        sx = DPJ["a_ct"]["+0.020"]["superlattice"]
+        out["DefActAvg"] = f(abs(sx["offset_from_layer_centres_eV"] - sx["dV_strained_minus_ref_eV"]) / 0.02, 2)
     if os.path.exists(os.path.join(R, "line_aniso.json")):              # hexagonal elasticity, kinds of line
         AN = J("line_aniso.json")
         LB = AN["bare_end_e_per_nm_edge_a"]
         by = {c["label"]: c for c in AN["shen_77K"]}
-        # quoted ranges: published constants only; without any deformation potential is a separate test,
+        # quoted ranges: rows marked "check" (earlier or rough deformation potentials, or none) are tests,
         # and one sign of the c parts gives the same result as random signs (mirror-image lines)
-        cs = [c for c in AN["shen_77K"] if "no deformation" not in c["label"] and "one sign" not in c["label"]]
-        nd = by["a + c, no deformation potential"]
+        cs = [c for c in AN["shen_77K"] if not c["label"].startswith("check") and "one sign" not in c["label"]]
+        nd = by["check: a + c, no deformation potential"]
+        e8 = by["check: a + c, -8 eV for both"]
+        out["ApcEightFracLo"] = f(min(e8["fraction_estimate"]), 2)
+        out["ApcEightFracHi"] = f(max(e8["fraction_estimate"]), 2)
+        out["ApcOnlyHund"] = "%d" % (100 * round(by["a + c, c parts of random sign"]["mobility_strain_only_cm2Vs"] / 100))
+        apo = [c["mobility_strain_only_cm2Vs"] for c in cs if c["kind"] == "a+c random"]
+        out["ApcOnlyLo"] = "%d" % (100 * round(min(apo) / 100))
+        out["ApcOnlyHi"] = "%d" % (100 * round(max(apo) / 100))
+        DD = AN["deformation_potentials_eV"]
+        out["DefAcz"] = f(DD["dft_a_cz"], 1)
+        out["DefAczLo"] = f(max(DD["dft_a_cz_range"]), 1)
+        out["DefAczHi"] = f(min(DD["dft_a_cz_range"]), 1)
+        out["DefAct"] = f(DD["dft_a_ct"], 1)
+        out["DefAczGap"] = f(DD["gap_corrected_a_cz"], 1)
+        out["DefActGap"] = f(DD["gap_corrected_a_ct"], 1)
         out["ApcNoDefFracLo"] = f(min(nd["fraction_estimate"]), 2)
         out["ApcNoDefFracHi"] = f(max(nd["fraction_estimate"]), 2)
         out["ApcNoDefOnly"] = "%d" % (10 * round(nd["mobility_strain_only_cm2Vs"] / 10))
@@ -343,8 +366,8 @@ def extra(out):
         fa = [e for c in apc for e in c["fraction_estimate"]]
         out["ApcFracLo"], out["ApcFracHi"] = f(min(fa), 2), f(max(fa), 2)
         out["ApcEstLo"], out["ApcEstHi"] = f(min(fa) * LB, 2), f(max(fa) * LB, 2)
+        out["ApcStrictFracHi"] = f(max(c["fraction_strict"] for c in apc), 2)
         out["ApcStrictHi"] = f(max(c["fraction_strict"] for c in apc) * LB, 2)
-        out["ApcOnlyK"] = "%d" % round(by["a + c, c parts of random sign"]["mobility_strain_only_cm2Vs"] / 1000)
         ed = by["a, edge (anisotropic)"]
         out["AniEdgeEstLo"] = f(min(ed["fraction_estimate"]) * LB, 2)
         out["AniEdgeEstHi"] = f(max(ed["fraction_estimate"]) * LB, 2)
