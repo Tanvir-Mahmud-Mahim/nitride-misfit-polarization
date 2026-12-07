@@ -9,7 +9,7 @@ A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.18.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.19.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -59,12 +59,14 @@ kind of misfit dislocation reported in nitrides (`scripts/run_line_aniso.py`). H
 far strain moves the conduction band itself (published values are for the band
 gap) was computed with DFT (`scripts/dft_defpot.py`): -1.9 eV per unit strain
 along c (-1.0 to -2.9 eV, from where the interface of the polar superlattice is
-placed) and -4.9 eV in the plane. In relaxed AlGaN/GaN the dislocations are of
+placed) and -4.3 to -4.9 eV in the plane (layers three or two cells thick). In relaxed AlGaN/GaN the dislocations are of
 the a + c kind (Floro et al. 2004): their Burgers vector has, besides the
 in-plane part that relieves the misfit, a part c along the c axis, which adds no
 bare-end charge but strains the GaN strongly. Without any charge these lines
 would already limit the 77 K mobility of the relaxed Shen sample to about
-2900 cm^2/Vs, so their strain explains much of its drop, and their charge is at
+2900 cm^2/Vs (pure edge lines about 131000), so their strain explains much of its
+drop and the kind of dislocation, more than its charge, sets the mobility of relaxed
+layers. Their charge is at
 most 0.32 of the bare-end charge (most likely 0.04 to 0.15), consistent with the
 estimate from the electron density. Over all kinds of line (pure edge, split, 60
 and 30 degree basal) the mobility gives 0.04 to 0.50, and bare ends stay excluded.

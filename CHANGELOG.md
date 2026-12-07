@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.19.0 (2026-12)
+
+Convergence check of the in-plane deformation potential, two more mobility cases, and two cautions.
+The quoted ranges do not change.
+
+- `scripts/dft_defpot.py`: options NX and NZ for thicker layers. With layers of three cells instead of
+  two, a_ct = -4.3 eV instead of -4.9 eV (the fit residuals and the fields stay below 1 meV and 0.2 meV/A);
+  both values are now used. Each layer's averaging is also checked against the mean over its central fifth.
+- `scripts/run_line_aniso.py`: cases with a_ct from the thicker layers (a + c lines 0.09 to 0.10 of the
+  bare-end charge, strict 0.28; pure edge 0.37 to 0.38). The ranges over all cases are unchanged:
+  a + c lines 0.04 to 0.15 (at most 0.32), all kinds 0.04 to 0.50 (at most 0.57); bare ends excluded.
+- Letter and Supplemental Material: the split of a strain gradient into a band shift and a field depends
+  on a reference (Stengel, arXiv:1510.02711); a coherent interface between two strain states, as in the
+  superlattices, fixes it. Alloy atoms gathered near dislocations (Mouti et al., PRB 83, 195309 (2011))
+  would only add scattering, so the mobility bound stays a bound. With no charge, a + c lines limit the
+  mobility to about 2900 cm^2/Vs and pure edge lines to about 131000 cm^2/Vs: in relaxed layers the kind
+  of dislocation, more than its charge, sets the mobility (a testable prediction).
+- `tests/test_review_checks.py`: the deformation-potential test includes the thicker layers.
+
 ## 1.18.0 (2026-12)
 
 The deformation potentials of the GaN conduction band from DFT. Published values are for the band gap
