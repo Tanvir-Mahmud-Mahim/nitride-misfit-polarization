@@ -401,8 +401,11 @@ def main():
     # band-gap correction of hybrid functionals (Yan et al. 2014: a_cz - D1 and a_ct - D2 change by
     # -1.61 and -0.80 eV from PBE to HSE), put entirely on the conduction band
     gcz, gct = az - 1.61, at - 0.80
+    # a_ct from superlattices with layers 1.5 times thicker (3 instead of 2 cells), a convergence check
+    atk = DP["a_ct_check_n3"]["a_c_eV"] if "a_ct_check_n3" in DP else at
     out["deformation_potentials_eV"] = {"dft_a_cz": az, "dft_a_ct": at, "dft_a_cz_range": azr,
-                                        "gap_corrected_a_cz": gcz, "gap_corrected_a_ct": gct}
+                                        "gap_corrected_a_cz": gcz, "gap_corrected_a_ct": gct,
+                                        "dft_a_ct_thicker_layers": atk}
     B = {"acz": az, "act": at}
     cases = [("a, edge (anisotropic)", "a", dict(B)),
              ("a + c, c parts of random sign", "a+c random", dict(B)),
@@ -416,6 +419,8 @@ def main():
              ("a + c, a_cz at the high end", "a+c random", {"acz": min(azr), "act": at}),
              ("a + c, gap-corrected deformation potentials", "a+c random", {"acz": gcz, "act": gct}),
              ("a, edge, gap-corrected deformation potentials", "a", {"acz": gcz, "act": gct}),
+             ("a + c, a_ct from thicker layers", "a+c random", {"acz": az, "act": atk}),
+             ("a, edge, a_ct from thicker layers", "a", {"acz": az, "act": atk}),
              ("a + c, anisotropic dielectric", "a+c random", dict(B, aniso=float(np.sqrt(9.5 / 10.4)))),
              ("a + c, C44 from our DFT", "a+c random",
               dict(B, Vel=stroh.hex_voigt(POLIAN[0], POLIAN[1], POLIAN[2], POLIAN[3], E15["GaN"]["C44_GPa"] * 1e9))),

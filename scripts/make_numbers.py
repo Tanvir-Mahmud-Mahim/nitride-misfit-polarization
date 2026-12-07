@@ -331,6 +331,10 @@ def extra(out):
                                            - z["+0.020"]["superlattice"]["field_B_eV_per_A"])
         out["DefXxFit"] = "%.3f" % max(DPJ["a_ct"]["+0.020"]["superlattice"]["fit_residual_eV"])
         sx = DPJ["a_ct"]["+0.020"]["superlattice"]
+        if "a_ct_check_n3" in DPJ:
+            out["DefActCheck"] = f(DPJ["a_ct_check_n3"]["a_c_eV"], 1)
+        if "a_cz_check_n4" in DPJ:
+            out["DefAczCheck"] = f(DPJ["a_cz_check_n4"]["a_c_eV"], 1)
         out["DefActAvg"] = f(abs(sx["offset_from_layer_centres_eV"] - sx["dV_strained_minus_ref_eV"]) / 0.02, 2)
     if os.path.exists(os.path.join(R, "line_aniso.json")):              # hexagonal elasticity, kinds of line
         AN = J("line_aniso.json")

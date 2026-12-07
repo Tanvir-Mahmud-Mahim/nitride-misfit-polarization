@@ -145,7 +145,10 @@ def macro(z, v, period):
 
 
 def superlattice(base, kind, delta, a, c, bulk_strained, bulk_ref, nA, nB):
-    d = os.path.join(base, "sl_%s_%+.3f" % (kind, delta) + ("" if kind == "zz" else "_n%d" % nA))
+    if kind == "zz":
+        d = os.path.join(base, "sl_zz_%+.3f" % delta + ("" if nA == 3 else "_n%d" % nA))
+    else:
+        d = os.path.join(base, "sl_xx_%+.3f_n%d" % (delta, nA))
     if kind == "zz":
         cA, cB = c * (1 + delta), c
         L = nA * cA + nB * cB
@@ -222,8 +225,9 @@ def main():
     base = os.path.join(qe.RUNS, "defpot")
     out = {"description": __doc__.split("\n\n")[0], "delta": DELTA, "a": a, "c": c, "u": u, "settings": P}
     only = os.environ.get("ONLY")
-    nx = int(os.environ.get("NX", "2"))                     # cells per region along x (2; 3 as a check)
-    for kind, nA, nB in (("zz", 3, 3), ("xx", nx, nx)):
+    nx = int(os.environ.get("NX", "2"))                     # cells per layer along x (2; 3 as a check)
+    nz = int(os.environ.get("NZ", "3"))                     # cells per layer along c (3; 4 as a check)
+    for kind, nA, nB in (("zz", nz, nz), ("xx", nx, nx)):
         if only and kind != only:
             continue
         ref = bulk_state(base, kind, 0.0, a, c, u)
@@ -251,7 +255,10 @@ def main():
         res["a_v_mean_eV"] = (p["dE_v_mean_eV"] - m["dE_v_mean_eV"]) / span
         res["gap_deformation_eV"] = (p["gap_change"] - m["gap_change"]) / span
         res["reference_gap_eV"] = ref["gap"]
-        out["a_cz" if kind == "zz" else ("a_ct" if nx == 2 else "a_ct_check_n%d" % nx)] = res
+        if kind == "zz":
+            out["a_cz" if nz == 3 else "a_cz_check_n%d" % nz] = res
+        else:
+            out["a_ct" if nx == 2 else "a_ct_check_n%d" % nx] = res
         print(kind, json.dumps({k: v for k, v in res.items() if not k.startswith("+") and not k.startswith("-")}), flush=True)
         pth = os.path.join(qe.ROOT, "results", "dft_defpot.json")
         old = json.load(open(pth)) if os.path.exists(pth) else {}
