@@ -205,8 +205,19 @@ def main():
            "n_s_cm2": n_s / 1e4, "L_A_per_cm": L_A / 100, "mu_cm2Vs": mu, "mu_ref_cm2Vs": refs}
 
     def mats(setname, e15):
+        """e15 is one number for both layers, or (film, GaN)."""
         gs, fs = sets[setname]
-        return dict(fs, e15=e15), dict(gs, e15=e15)
+        ef, eg = (e15, e15) if np.isscalar(e15) else e15
+        return dict(fs, e15=ef), dict(gs, e15=eg)
+
+    # e15 from our own DFT (scripts/dft_e15.py), and from the measured d15 times our C44 (sign from DFT)
+    E = json.load(open(os.path.join(ROOT, "results", "dft_e15.json")))
+    eG, eA = E["GaN"]["e15_proper_Cm2"], E["AlN"]["e15_proper_Cm2"]
+    e15_dft = (0.78 * eG + 0.22 * eA, eG)
+    mG = np.sign(eG) * 3.1e-12 * E["GaN"]["C44_GPa"] * 1e9
+    mA = np.sign(eA) * 3.6e-12 * E["AlN"]["C44_GPa"] * 1e9
+    e15_meas = (0.78 * mG + 0.22 * mA, mG)
+    out["e15_used"] = {"dft_film_gan": list(e15_dft), "from_measured_d15_film_gan": list(e15_meas)}
 
     # ---- checks
     film, gan = mats("PBEsol", -0.3)
@@ -268,7 +279,7 @@ def main():
 
     def scan(label, setname, e15, nu, a_cz, a_ct, b, sign_line, thermal=True, lam_list=lams):
         film, gan = mats(setname, e15)
-        res = {"label": label, "constants": setname, "e15": e15, "nu": nu, "a_cz_eV": a_cz, "a_ct_eV": a_ct,
+        res = {"label": label, "constants": setname, "e15_film_gan": [film["e15"], gan["e15"]], "nu": nu, "a_cz_eV": a_cz, "a_ct_eV": a_ct,
                "b_sign": int(np.sign(b)), "line_sign": "repels" if sign_line > 0 else "attracts",
                "core_charge_e_per_nm": core_charge(b, nu, film, gan) / 1e9, "rows": []}
         _, p0 = external_q(qc, 0.0, b, nu, film, gan, a_cz, a_ct, eps_r, bfh)
@@ -295,13 +306,16 @@ def main():
         return res
 
     # baseline and one change at a time; stretched film (Shen), lines repel (Lambda < 0)
-    cases = [("baseline", "PBEsol", 0.0, nu0, -8.0, -8.0),
-             ("HSE piezo constants", "HSE", 0.0, nu0, -8.0, -8.0),
-             ("e15 = -0.45", "PBEsol", -0.45, nu0, -8.0, -8.0),
-             ("e15 = +0.45", "PBEsol", 0.45, nu0, -8.0, -8.0),
-             ("nu = 0.3", "PBEsol", 0.0, 0.3, -8.0, -8.0),
-             ("gap deformation potentials", "PBEsol", 0.0, nu0, -6.07, -8.88),
-             ("no deformation potential", "PBEsol", 0.0, nu0, 0.0, 0.0),
+    # baseline: e15 from DFT; one change at a time; the last three rows are sensitivity checks that are
+    # not part of the quoted range (e15 = 0 was the earlier baseline before e15 was computed)
+    cases = [("baseline", "PBEsol", e15_dft, nu0, -8.0, -8.0),
+             ("HSE piezo constants", "HSE", e15_dft, nu0, -8.0, -8.0),
+             ("e15 from measured d15", "PBEsol", e15_meas, nu0, -8.0, -8.0),
+             ("nu = 0.3", "PBEsol", e15_dft, 0.3, -8.0, -8.0),
+             ("gap deformation potentials", "PBEsol", e15_dft, nu0, -6.07, -8.88),
+             ("no deformation potential", "PBEsol", e15_dft, nu0, 0.0, 0.0),
+             ("check: e15 = 0", "PBEsol", 0.0, nu0, -8.0, -8.0),
+             ("check: e15 of opposite sign", "PBEsol", (-e15_dft[0], -e15_dft[1]), nu0, -8.0, -8.0),
              ("no strain field", "PBEsol", 0.0, nu0, 0.0, 0.0)]
     out["shen_77K"] = []
     for label, st, e15, nu, acz, act in cases:
@@ -314,7 +328,7 @@ def main():
     # sign test with the strain field: compressed layer (b < 0), bound charge attracts, trapped repels
     out["compressed_sign_test"] = []
     for sgn in (-1, +1):
-        res = scan("compressed, lines " + ("attract" if sgn < 0 else "repel"), "PBEsol", 0.0, nu0, -8.0, -8.0,
+        res = scan("compressed, lines " + ("attract" if sgn < 0 else "repel"), "PBEsol", e15_dft, nu0, -8.0, -8.0,
                    -b0, sgn, lam_list=[0.0, 0.3, 0.64, 0.84, 1.3])
         out["compressed_sign_test"].append(res)
     json.dump(rounded(out), open(os.path.join(ROOT, "results", "line_strain.json"), "w"), indent=1)

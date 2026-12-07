@@ -18,7 +18,7 @@ cp data/*.json "$REL/data/"
 for f in results/*.json; do
   case "$f" in *_partial.json) ;; *) cp "$f" "$REL/results/";; esac
 done
-cp dft/snprintf_shim.c "$REL/dft/"
+cp dft/snprintf_shim.c dft/e15_inputs.txt "$REL/dft/"
 cp dft/pseudo/*.UPF dft/pseudo/*.in "$REL/dft/pseudo/"
 # DFT runs: inputs, outputs and the averaged potentials; no wave functions or densities
 tar czf "$REL/dft/dft_runs.tar.gz" --exclude='*/tmp' --exclude='pot.dat' --exclude='avg.dat' \

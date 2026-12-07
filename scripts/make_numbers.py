@@ -287,9 +287,15 @@ def extra(out):
                                                           for r in NL["sign_test_shen_sheet"]) / 10))
         ew = [c for c in NL["elwaradi_300K"].values()]
         out["NlElwMuLinesMillion"] = "%d" % math.floor(min(c["mobility_bare_lines_only_cm2Vs"] for c in ew) / 1e6)
+    if os.path.exists(os.path.join(R, "dft_e15.json")):                 # shear piezoelectric constant
+        E15 = J("dft_e15.json")
+        for m in ("GaN", "AlN"):
+            out["EfifteenDFT" + m] = f(E15[m]["e15_proper_Cm2"], 2)
+            out["CffDFT" + m] = "%d" % round(E15[m]["C44_GPa"])
+            out["DfifteenDFT" + m] = f(E15[m]["d15_pm_per_V"], 1)
     if os.path.exists(os.path.join(R, "line_strain.json")):             # strain field of each dislocation
         ST = J("line_strain.json")
-        cs = [c for c in ST["shen_77K"] if c["label"] != "no strain field"]
+        cs = [c for c in ST["shen_77K"] if c["label"] != "no strain field" and not c["label"].startswith("check")]
         base = [c for c in ST["shen_77K"] if c["label"] == "baseline"][0]
         ests = [e for c in cs for e in c["Lambda_estimate_e_per_nm"]]
         out["StrEstLo"], out["StrEstHi"] = f(min(ests), 2), f(max(ests), 2)
