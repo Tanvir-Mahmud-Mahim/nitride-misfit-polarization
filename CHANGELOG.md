@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.28.0 (2026-12)
+
+How much the mobility argument leans on the other scattering of the relaxed sample.
+
+- Fully reflecting bare-end lines by themselves, with no other scattering at all, hold the 77 K mobility of
+  the relaxed Shen sample to 530 to 1070 cm^2/Vs over the kinds of dislocation, at or below the 1108 to
+  1226 measured. So bare ends leave almost no room for the other scattering that keeps the strained samples
+  at 2710 to 3020. That other scattering depends on the electron density and on how far the donors are:
+  strained samples of the spacer series with 10 to 30 nm spacers and 0.80 to 0.89 x 10^13 cm^-2 reach 3990
+  to 4510 (data/shen2000_fig3_digitized.json); for the relaxed sample it is not measured. The Letter and
+  Supplemental Material now say this plainly (new numbers LinesBareLo/Hi, StrainedMuLo/Hi, SpacerMuLo/Hi,
+  SpacerNLo/Hi in scripts/make_numbers.py).
+- Text: a few method details moved out of the Letter or shortened (pseudopotential library, the graphene
+  analogy of sign-dependent scattering, the PBE gap comparison) to keep 6 and 10 pages.
+
 ## 1.27.0 (2026-12)
 
 How closely cracks would have to be spaced to change the conclusion.
