@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.32.0 (2026-12)
+
+Two closing checks and clearer wording.
+
+- Temperature and polarization. The 300 K analysis assumes the polarization does not change with
+  temperature. Measured pyroelectric coefficients are a few uC/(m^2 K) (about 3 for AlN on SiC, Gavrilov et al.,
+  Tech. Phys. Lett. 44, 709 (2018)); even a 10 uC/(m^2 K) difference between AlN and GaN would change the
+  Al0.22Ga0.78N/GaN interface charge between 300 and 77 K by only 3e11 cm^-2, a twelfth of the smallest density
+  change in the Hall data (3.9e12). The extra 300 K electrons therefore need a parallel channel, as assumed.
+  New numbers PyroMax, PyroObsLo, PyroRatio in scripts/make_numbers.py; new test.
+- The undoped Hiroki barriers feel the average relaxation, so their bound on the line charge (0.16 to 0.97 of
+  the bare-end charge at the edge of the X-ray map) holds wherever the barrier relaxed. The Letter now says so.
+- Letter and Supplemental Material: several captions and sentences shortened for clarity.
+- Tests: 61.
+
 ## 1.31.0 (2026-12)
 
 Are the Hall densities true densities?
