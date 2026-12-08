@@ -1,0 +1,76 @@
+{
+ "description": "Does the Hall effect give the true electron density of the relaxed Shen sample?",
+ "T_K": 77.0,
+ "other_over_lines": 0.3756463543501233,
+ "check_isotropic": 0.9999873076559461,
+ "anisotropy": {
+  "three equal families": {
+   "with_other_scattering": 0.9973888536105856,
+   "lines_only": 0.9942967614723253
+  },
+  "three families 2:1:1": {
+   "with_other_scattering": 0.996982009298672,
+   "lines_only": 0.9928497365932257
+  },
+  "two families": {
+   "with_other_scattering": 0.9932468437190423,
+   "lines_only": 0.9785566970740844
+  },
+  "one family": {
+   "with_other_scattering": 0.9999873076553939,
+   "lines_only": 0.9999873076550669
+  }
+ },
+ "subbands": {
+  "25": {
+   "ns_1e13cm2": 1.302,
+   "E_F_above_first_eV": 0.1327974622196854,
+   "second_subband_share": 0.12898997475608828,
+   "hall_over_true_mu2_over_mu1_0.3": 0.9376262494889092,
+   "hall_over_true_mu2_over_mu1_0.5": 0.968903784686664,
+   "hall_over_true_mu2_over_mu1_1": 1.0
+  },
+  "35": {
+   "ns_1e13cm2": 1.132,
+   "E_F_above_first_eV": 0.1173719211671316,
+   "second_subband_share": 0.11667194364186154,
+   "hall_over_true_mu2_over_mu1_0.3": 0.9435023577513147,
+   "hall_over_true_mu2_over_mu1_0.5": 0.9717643703548372,
+   "hall_over_true_mu2_over_mu1_1": 1.0
+  },
+  "50": {
+   "ns_1e13cm2": 1.214,
+   "E_F_above_first_eV": 0.12486692321103368,
+   "second_subband_share": 0.12267873417477637,
+   "hall_over_true_mu2_over_mu1_0.3": 0.9406345344986604,
+   "hall_over_true_mu2_over_mu1_0.5": 0.9703662623424674,
+   "hall_over_true_mu2_over_mu1_1": 1.0
+  },
+  "65": {
+   "ns_1e13cm2": 1.059,
+   "E_F_above_first_eV": 0.11058262311979314,
+   "second_subband_share": 0.11139175011734141,
+   "hall_over_true_mu2_over_mu1_0.3": 0.9460269649625763,
+   "hall_over_true_mu2_over_mu1_0.5": 0.9729982650881926,
+   "hall_over_true_mu2_over_mu1_1": 0.9999999999999999
+  },
+  "100": {
+   "ns_1e13cm2": 0.645,
+   "E_F_above_first_eV": 0.06999457369315501,
+   "second_subband_share": 0.08296023726142618,
+   "hall_over_true_mu2_over_mu1_0.3": 0.9596777821219921,
+   "hall_over_true_mu2_over_mu1_0.5": 0.9797186305074446,
+   "hall_over_true_mu2_over_mu1_1": 0.9999999999999999
+  }
+ },
+ "thermal_factor_relaxed": 1.0039137843188077,
+ "fraction_shift_range": [
+  -0.00363381083765037,
+  0.07172514169249503
+ ],
+ "hall_factor_range": [
+  0.9932468437190423,
+  1.0039137843188077
+ ],
+ "hall_factor_min_any_arrangement": 0.9785566970740844
+}
