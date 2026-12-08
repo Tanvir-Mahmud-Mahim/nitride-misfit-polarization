@@ -78,12 +78,19 @@ to 0.28; 0.06 to 0.16 for point-like cores), consistent with the estimate from t
 electron density. Over all kinds of line (pure edge, split, 60 and 30 degree basal)
 the mobility gives 0.06 to 0.60, at most 0.69, and bare ends stay excluded for every
 kind and core.
-If the GaN under the barriers is compressed, as MOCVD GaN on sapphire often is (about
-0.6 GPa, -0.125 percent), the mismatch is smaller and the estimate rises to 0.59 +- 0.26
-of the bare-end charge (`scripts/run_gan_strain.py`); the mobility still excludes bare
-ends. X-ray maps measure the average relaxation, cracks included; if a share phi of it came from
-cracks, the charge per dislocation is larger by 1/(1 - phi) (0.40 +- 0.25 of the bare-end
-charge at phi = 0.2), and the mobility still excludes bare ends up to phi = 0.39
+The strain of the GaN under the barriers does not enter: Shen et al. define the relaxation from
+the measured lattice constants of both layers, which fixes the misfit the dislocations take up
+(`scripts/run_gan_strain.py`; version 1.24.0 had wrongly counted it from the mismatch to a compressed
+GaN). What does enter is where the barrier relaxed. The doped Shen barrier holds free electrons from
+about 10 nm above the interface, which screen everything above, so the 2DEG feels only the relaxation
+next to the interface, while X-ray maps give the average (`scripts/run_depth_profile.py`). With 0.6
+instead of 0.78 next to the interface the estimate is 0.58 +- 0.27; with full relaxation there it is
+0.13 +- 0.15. Neutral lines leave 16 percent too many electrons even then; bare ends need the barrier
+next to the interface relaxed by only 0.44, and the mobility allows them only below 0.48. An undoped
+barrier (Hiroki series) follows the average relaxation instead. Grazing-incidence X-rays on the
+relaxed Shen sample (Tan et al., J. Alloys Compd. 397, 231 (2005)) found its top more relaxed than
+the rest. If a share phi of the relaxation came from cracks, the mobility still excludes bare ends up
+to phi = 0.39
 (`scripts/run_crack_share.py`). If the line charge sits on core sites filled at random, the extra scattering
 lowers the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
 piezoelectric constant e15 that the strain needs was computed with DFT
@@ -169,7 +176,8 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/dft_defpot.py` | Absolute deformation potentials of the GaN conduction band (and valence band) from strained/unstrained superlattices and bulk cells (Van de Walle and Martin method), about 2 hours on two cores; options NX, NZ (layer thickness), KXX (k mesh), XBOTH (both signs along x) and CHEAP (30 Ry, for convergence runs) |
 | `scripts/dft_defpot_best.py` | Combines the convergence runs into the in-plane value used (both signs, layers up to four cells), with its range |
 | `scripts/run_line_aniso.py` | The same with the strain of hexagonal GaN, for each kind of misfit dislocation (pure edge, a + c, split a + c with a stacking fault, 60 and 30 degree basal), and with a direction-dependent dielectric constant; checks against the isotropic field, the Burgers circuit, equilibrium, the closed-form stress of an orthotropic crystal and an FFT |
-| `scripts/run_gan_strain.py` | Refit of the Shen densities if the GaN under the barriers is compressed (about 3 minutes per case; HSE=1 for the hybrid-functional constants) |
+| `scripts/run_gan_strain.py` | Shows that a compressed GaN under the Shen barriers leaves the estimate unchanged, given how Shen et al. define the relaxation (about 3 minutes per case) |
+| `scripts/run_depth_profile.py` | Which part of the barrier the 2DEG feels: free electrons in the doped Shen barrier screen all but the first ~10 nm; refits with the relaxation next to the interface 0.6 to 1; the relaxation bare ends and neutral lines need; with the argument `undoped`, an undoped barrier follows the average relaxation |
 | `scripts/run_crack_share.py` | What if part of the measured relaxation came from cracks: the density estimate scales as 1/(1 - phi), and the largest crack share for which the mobility still excludes bare ends |
 | `scripts/run_core_width.py` | Peierls-Nabarro estimate of how wide the dislocation cores are (basal and pyramidal glide planes of GaN) |
 | `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
@@ -245,7 +253,8 @@ python3 scripts/run_line_aniso.py   # about 90 minutes
 python3 scripts/run_core_width.py
 python3 scripts/run_crack_share.py
 python3 scripts/run_gan_strain.py   # about 12 minutes
-HSE=1 python3 scripts/run_gan_strain.py
+python3 scripts/run_depth_profile.py   # about 15 minutes
+python3 scripts/run_depth_profile.py undoped
 python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes

@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.25.0 (2026-12)
+
+A correction to 1.24.0, and which part of the barrier the electrons feel. Both follow from reading the
+full texts of Shen et al., Appl. Phys. Lett. 76, 2746 (2000), and Tan et al., J. Alloys Compd. 397,
+231 (2005), a later X-ray study of the relaxed Shen sample.
+
+- Correction. Shen et al. define the relaxation from the measured in-plane lattice constants of both
+  layers, R = (a_AlGaN - a_GaN) / (a0_AlGaN - a0_GaN). The misfit the dislocations take up,
+  a_GaN - a_AlGaN = R (a0_GaN - a0_AlGaN), and the change of barrier strain therefore do not depend on
+  a compression of the GaN underneath. Version 1.24.0 assumed R was counted from the mismatch to the
+  compressed GaN, which raised the estimate to 0.59 +- 0.26 at -0.125 percent; that does not apply.
+  `scripts/run_gan_strain.py` now refits with Shen's definition (the estimate moves by under 1e-7 for
+  -0.125 and -0.2 percent) and keeps the old assumption as one labeled case; the HSE run and
+  `results/gan_strain_hse.json` are dropped. The Letter is back to one estimate, 0.32 +- 0.20.
+- `scripts/run_depth_profile.py` (new, `results/depth_profile.json`). In the relaxed Shen sample the doped
+  barrier holds free electrons from 8 to 14 nm above the interface. They screen everything above, so
+  relaxation more than 23 nm up moves the 2DEG density 0.2 percent as much as the same change below: the
+  density measures the relaxation next to the interface, the X-ray map the average. They agree when
+  dislocations at the interface do the relaxing. Grazing-incidence X-rays (Tan et al.) found the top of
+  the barrier more relaxed than deeper layers, whose signal mixes with the GaN. Refits with the
+  relaxation next to the interface 0.6, 0.9 and 1.0 give 0.58 +- 0.27, 0.20 +- 0.17 and 0.13 +- 0.15 of
+  the bare-end charge. Neutral lines leave 0.75 x 10^13 cm^-2 even with full relaxation there (0.645
+  measured, 16 percent and twice the scatter of the strained samples); bare ends need 0.44, and the
+  mobility, with line length proportional to that relaxation, allows them only below 0.48. An undoped
+  85 nm barrier instead follows the thickness average of the relaxation (within 3 percent for profiles
+  rising from 0.1 to 0.9), so the Hiroki series is not affected.
+- Data: `data/shen2000_fig2_digitized.json` records Shen's definition of R and the 77 K density and
+  mobility that Tan et al. quote for the relaxed sample (6.5e12 cm^-2, about 1147 cm^2/Vs), within 1 and
+  4 percent of the digitized values; a test checks this.
+- Letter: one estimate again; a paragraph on where the barrier relaxed; the abstract and conclusion say
+  that bare ends fit only if the barrier relaxed far less next to the interface than on average; the
+  Hiroki paragraph notes that undoped barriers follow the average relaxation. Fig. 1(b) no longer shows
+  the compressed-GaN point. Supplemental Material: Shen's definition of R, the cross-check with Tan et
+  al., a paragraph on the GaN strain and the depth profile, limitation (vi) rewritten, Tan et al. added to
+  the table of data sets; some sentences shortened to keep 10 pages.
+- Tests: the GaN-strain test now checks the invariance; new tests for the depth profile and the Tan
+  cross-check (55 tests).
+
 ## 1.24.0 (2026-12)
 
 The strain of the GaN under the Shen barriers, a sensitivity not tested before.
