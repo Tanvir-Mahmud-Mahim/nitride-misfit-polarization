@@ -361,7 +361,19 @@ def extra(out):
         out["ApcEightFracLo"] = f(min(e8["fraction_estimate"]), 2)
         out["ApcEightFracHi"] = f(max(e8["fraction_estimate"]), 2)
         out["ApcOnlyHund"] = "%d" % (100 * round(by["a + c, c parts of random sign"]["mobility_strain_only_cm2Vs"] / 100))
-        apo = [c["mobility_strain_only_cm2Vs"] for c in cs if c["kind"] == "a+c random"]
+        apo = [c["mobility_strain_only_cm2Vs"] for c in cs if c["kind"] == "a+c random"
+               and not c.get("core_spread_nm", 0.0)]                         # point-like cores
+        out["ApcCoreThreeOnly"] = "%d" % (100 * round(by["a + c, core spread over 0.3 nm"]["mobility_strain_only_cm2Vs"] / 100))
+        out["ApcCoreOneOnlyK"] = "%d" % round(by["a + c, core spread over 1 nm"]["mobility_strain_only_cm2Vs"] / 1000)
+        out["EdgeCoreOneOnlyK"] = "%d" % (10 * round(by["a, edge, core spread over 1 nm"]["mobility_strain_only_cm2Vs"] / 10000))
+        c2 = by["check: a + c, core spread over 2 nm"]
+        out["ApcCoreTwoFracLo"] = f(min(c2["fraction_estimate"]), 2)
+        out["ApcCoreTwoFracHi"] = f(max(c2["fraction_estimate"]), 2)
+        out["ApcCoreTwoStrict"] = f(c2["fraction_strict"], 2)
+        pt = [c for c in cs if c["kind"] == "a+c random" and not c.get("core_spread_nm", 0.0)]
+        fpt = [e for c in pt for e in c["fraction_estimate"]]
+        out["ApcPointFracLo"], out["ApcPointFracHi"] = f(min(fpt), 2), f(max(fpt), 2)
+        out["ApcPointStrictHi"] = f(max(c["fraction_strict"] for c in pt), 2)
         out["ApcOnlyLo"] = "%d" % (100 * round(min(apo) / 100))
         out["ApcOnlyHi"] = "%d" % (100 * round(max(apo) / 100))
         DD = AN["deformation_potentials_eV"]
@@ -420,6 +432,12 @@ def extra(out):
         reE = [c for c in AN["compressed_sign_test"] if c["kind"] == "a" and "repel" in c["label"]][0]["rows"]
         pick = lambda rows, fr_: [r for r in rows if abs(r["fraction_of_bare"] - fr_) < 1e-9][0]["mobility_lines_cm2Vs"]  # noqa: E731
         out["CompApcNeutral"] = "%d" % (10 * round(att[0]["mobility_lines_cm2Vs"] / 10))
+        cc = {c["label"]: c["rows"] for c in AN["compressed_sign_test"]}
+        if "compressed, a+c random, lines attract, core 1 nm" in cc:
+            ac, rc = cc["compressed, a+c random, lines attract, core 1 nm"], cc["compressed, a+c random, lines repel, core 1 nm"]
+            out["CompApcCoreNeutral"] = "%d" % (10 * round(ac[0]["mobility_lines_cm2Vs"] / 10))
+            out["CompApcCoreAttr"] = "%d" % (100 * round(pick(ac, 0.24) / 100))
+            out["CompApcCoreRep"] = "%d" % (10 * round(pick(rc, 0.32) / 10))
         out["CompApcAttr"] = "%d" % (100 * round(pick(att, 0.24) / 100))
         out["CompApcRep"] = "%d" % (10 * round(pick(rep, 0.32) / 10))
         out["CompEdgeNeutral"] = "%d" % (10 * round(atE[0]["mobility_lines_cm2Vs"] / 10))

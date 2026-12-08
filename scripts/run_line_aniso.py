@@ -334,7 +334,7 @@ def main():
         return [(stroh.Dislocation(cpar, (a * np.sin(t), a * np.cos(t), 0)), 1.0, 0)], sint
 
     def scan(label, kind, setname="PBEsol", e15="dft", acz=-8.0, act=-8.0, aniso=1.0, b_sign=1,
-             line_sign=+1, frac_list=lams_f, Vel=V):
+             line_sign=+1, frac_list=lams_f, Vel=V, core=0.0):
         film, gan = mats(setname, e15)
         cf, sint = configs(kind, Vel)
         L_A = L_A0 / sint
@@ -358,11 +358,16 @@ def main():
                 d_, wgt = LS.fh_weights(bfh_use)
                 phi = -(m_d / (2 * eps_r * EPS0)) * np.trapezoid(wgt[None, :] * np.exp(-aniso * qc[:, None] * d_[None, :]), d_, axis=1) * W
                 dip = c_ * (-QE) * phi
-            parts.append((wt, ext * split + dip, Fline * split))
+            # core spread over a half-width `core` (a Peierls-Nabarro-like core: the Burgers vector and the
+            # line charge spread along x with a Lorentzian profile, which multiplies every transform by
+            # e^{-|q| core}); a check of the region within about 1 nm of the core, where linear
+            # elasticity fails
+            spread = np.exp(-qc * core)
+            parts.append((wt, (ext * split + dip) * spread, Fline * split * spread))
         res = {"label": label, "kind": kind, "constants": setname, "e15": e15, "a_cz_eV": acz, "a_ct_eV": act,
                "eps_aniso_factor": aniso, "edge_fraction_sin_t": sint, "L_A_per_cm": L_A / 100,
                "bare_end_e_per_nm": lam_bare, "b_sign": b_sign,
-               "line_sign": "repels" if line_sign > 0 else "attracts", "rows": []}
+               "line_sign": "repels" if line_sign > 0 else "attracts", "core_spread_nm": core * 1e9, "rows": []}
         for fr in frac_list:
             lam = fr * lam_bare
             rs = None
@@ -430,6 +435,14 @@ def main():
              ("a + c, anisotropic dielectric", "a+c random", dict(B, aniso=float(np.sqrt(9.5 / 10.4)))),
              ("a + c, C44 from our DFT", "a+c random",
               dict(B, Vel=stroh.hex_voigt(POLIAN[0], POLIAN[1], POLIAN[2], POLIAN[3], E15["GaN"]["C44_GPa"] * 1e9))),
+             # cores spread over 0.3 nm (compact) and 1 nm (generous); 2 nm as a check
+             ("a + c, core spread over 0.3 nm", "a+c random", dict(B, core=0.3e-9)),
+             ("a + c, core spread over 1 nm", "a+c random", dict(B, core=1e-9)),
+             ("a, edge, core spread over 0.3 nm", "a", dict(B, core=0.3e-9)),
+             ("a, edge, core spread over 1 nm", "a", dict(B, core=1e-9)),
+             ("60 degree basal, core spread over 1 nm", "60", dict(B, core=1e-9)),
+             ("30 degree basal, core spread over 1 nm", "30", dict(B, core=1e-9)),
+             ("check: a + c, core spread over 2 nm", "a+c random", dict(B, core=2e-9)),
              ("check: a + c, -8 eV for both", "a+c random", {"acz": -8.0, "act": -8.0}),
              ("check: a, edge, -8 eV for both", "a", {"acz": -8.0, "act": -8.0}),
              ("check: a + c, band-gap deformation potentials", "a+c random", {"acz": -6.07, "act": -8.88}),
@@ -443,7 +456,9 @@ def main():
         if os.path.exists(pp):                             # cases finished by an interrupted run
             prev.update({c["label"]: c for c in json.load(open(pp)).get("shen_77K", [])})
         # results of version 1.17.0 (baseline -8 eV) under their new names, relabelled
-        for new_l, old_l in (("check: a + c, -8 eV for both", "a + c, c parts of random sign"),
+        for new_l, old_l in (("a + c, core spread over 1 nm", "check: a + c, core spread over 1 nm"),
+                             ("a, edge, core spread over 1 nm", "check: a, edge, core spread over 1 nm"),
+                             ("check: a + c, -8 eV for both", "a + c, c parts of random sign"),
                              ("check: a, edge, -8 eV for both", "a, edge (anisotropic)"),
                              ("check: a + c, band-gap deformation potentials", "a + c, gap deformation potentials"),
                              ("check: a + c, no deformation potential", "a + c, no deformation potential")):
@@ -453,7 +468,8 @@ def main():
     def same(res, kind, kw):
         return (res["kind"] == kind and abs(res["a_cz_eV"] - kw["acz"]) < 1e-4
                 and abs(res["a_ct_eV"] - kw["act"]) < 1e-4 and res["constants"] == kw.get("setname", "PBEsol")
-                and res["e15"] == kw.get("e15", "dft") and abs(res["eps_aniso_factor"] - kw.get("aniso", 1.0)) < 1e-6)
+                and res["e15"] == kw.get("e15", "dft") and abs(res["eps_aniso_factor"] - kw.get("aniso", 1.0)) < 1e-6
+                and abs(res.get("core_spread_nm", 0.0) - kw.get("core", 0.0) * 1e9) < 1e-6)
     out["shen_77K"] = []
     for label, kind, kw in cases:
         if label in prev and same(prev[label], kind, kw):
@@ -465,10 +481,10 @@ def main():
         json.dump(LS.rounded(out), open(os.path.join(ROOT, "results", "line_aniso_partial.json"), "w"), indent=1)
     # compressed layer (GaN on AlN-like strain sign): bound charge attracts, trapped electrons repel
     out["compressed_sign_test"] = []
-    comp = [(kind, dict(B)) for kind in ("a", "a+c random")]
-    for kind, kw in comp:
+    comp = [(kind, dict(B), "") for kind in ("a", "a+c random")] + [("a+c random", dict(B, core=1e-9), ", core 1 nm")]
+    for kind, kw, tag in comp:
         for sgn in (-1, +1):
-            lab = "compressed, %s, lines %s" % (kind, "attract" if sgn < 0 else "repel")
+            lab = "compressed, %s, lines %s%s" % (kind, "attract" if sgn < 0 else "repel", tag)
             if lab in prev and same(prev[lab], kind, kw):
                 res = prev[lab]
             else:
