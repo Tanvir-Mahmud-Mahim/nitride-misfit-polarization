@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.22.0 (2026-12)
+
+How wide the dislocation cores are likely to be, and plainer wording.
+
+- `scripts/run_core_width.py` (new, `results/core_width.json`): Peierls-Nabarro half-widths d/2 to
+  d/(2(1 - nu)) (Hirth and Lothe, Theory of Dislocations, 1982) for the glide planes of the misfit
+  dislocations reported in nitrides, basal (0001) and pyramidal {1-101} and {11-22}, with the Voigt
+  Poisson ratio of the measured elastic constants (nu = 0.26): 0.07 to 0.17 nm. The 0.3 nm mobility case
+  therefore covers compact cores and the 1 nm case is generous; the quoted ranges are unchanged
+  (0 to 1 nm cores). Plane spacings are checked against the reciprocal lattice.
+- Letter: two colons removed from the mobility paragraphs; the core-width estimate is quoted.
+- Supplemental Material: the core-width estimate; some sentences shortened to stay within 10 pages.
+- `tests/test_review_checks.py`: test of the core-width estimate.
+
 ## 1.21.0 (2026-12)
 
 How much of the strain scattering of each dislocation comes from near its core, and the in-plane

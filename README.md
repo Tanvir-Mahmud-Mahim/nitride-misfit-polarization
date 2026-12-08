@@ -9,7 +9,7 @@ A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.21.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.22.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -69,7 +69,9 @@ would already limit the 77 K mobility of the relaxed Shen sample to about
 3100 cm^2/Vs (pure edge lines about 149000). Much of this strain scattering comes
 from within a nanometer of the line, where elasticity is only approximate: cores
 spread along the interface over 0.3 or 1 nm (a Lorentzian, as in a Peierls-Nabarro
-core) raise it to 5200 or 16000 cm^2/Vs. Either way the kind of dislocation can
+core) raise it to 5200 or 16000 cm^2/Vs; a Peierls-Nabarro estimate of the core
+half-width gives 0.07 to 0.17 nm for the basal and pyramidal glide planes
+(`scripts/run_core_width.py`), so 1 nm is generous. Either way the kind of dislocation can
 matter more for the mobility of relaxed layers than its charge. Over these cores
 the charge of a + c lines is at most 0.45 of the bare-end charge (most likely 0.06
 to 0.28; 0.06 to 0.16 for point-like cores), consistent with the estimate from the
@@ -161,6 +163,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/dft_defpot.py` | Absolute deformation potentials of the GaN conduction band (and valence band) from strained/unstrained superlattices and bulk cells (Van de Walle and Martin method), about 2 hours on two cores; options NX, NZ (layer thickness), KXX (k mesh), XBOTH (both signs along x) and CHEAP (30 Ry, for convergence runs) |
 | `scripts/dft_defpot_best.py` | Combines the convergence runs into the in-plane value used (both signs, layers up to four cells), with its range |
 | `scripts/run_line_aniso.py` | The same with the strain of hexagonal GaN, for each kind of misfit dislocation (pure edge, a + c, split a + c with a stacking fault, 60 and 30 degree basal), and with a direction-dependent dielectric constant; checks against the isotropic field, the Burgers circuit, equilibrium, the closed-form stress of an orthotropic crystal and an FFT |
+| `scripts/run_core_width.py` | Peierls-Nabarro estimate of how wide the dislocation cores are (basal and pyramidal glide planes of GaN) |
 | `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
 | `scripts/run_shen_spacer.py`, `scripts/run_shen_spacer_local.py` | The spacer series of Shen et al. (their Fig. 3), a supporting check |
@@ -231,6 +234,7 @@ CHEAP=1 ONLY=xx KXX=1,2,3 NX=4 python3 scripts/dft_defpot.py
 CHEAP=1 ONLY=xx KXX=1,2,3 NX=4 XBOTH=1 python3 scripts/dft_defpot.py
 python3 scripts/dft_defpot_best.py
 python3 scripts/run_line_aniso.py   # about 90 minutes
+python3 scripts/run_core_width.py
 python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
