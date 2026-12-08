@@ -425,6 +425,17 @@ def extra(out):
         out["SpacerNHi"] = f(max(sp["ns_77K_1e13cm2"][i] for i in idx), 2)
         th = json.load(open(os.path.join(R, "..", "data", "shen2000_fig2_digitized.json")))
         out["MuSeventyFive"] = "%d" % th["mu_77K_cm2Vs"][th["thickness_nm"].index(75)]
+        if os.path.exists(os.path.join(R, "mobility_floor.json")):          # scattering the sample cannot avoid
+            MF = J("mobility_floor.json")
+            rl = MF["samples"]["100"]
+            out["FloorMuK"] = "%d" % round(rl["floor_cm2Vs"] / 1000)
+            out["FloorBareHi"] = "%d" % (10 * round(MF["bare_lines_with_floor_cm2Vs"]["floor"][1] / 10))
+            out["CleanLo"] = "%d" % round(MF["factor_cleaner_needed"][0])
+            out["CleanHi"] = "%d" % round(MF["factor_cleaner_needed"][1])
+            out["RoughDropMax"] = f(MF["roughness_drop_factor_max"], 1)
+            bb = MF["bare_ends_best_case_cm2Vs"][1]
+            out["BareBestMu"] = "%d" % (10 * round(bb / 10))
+            out["BareBestBelow"] = "%d" % round(100 * (1 - bb / rl["mu_measured_cm2Vs"]))
         out["AniCoreEdge"] = f(AN["core_charge_e_per_nm"]["a_edge_anisotropic"], 2)
         ck = AN["checks"]
         def sci(x):
