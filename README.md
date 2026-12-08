@@ -86,8 +86,11 @@ about 10 nm above the interface, which screen everything above, so the 2DEG feel
 next to the interface, while X-ray maps give the average (`scripts/run_depth_profile.py`). With 0.6
 instead of 0.78 next to the interface the estimate is 0.58 +- 0.27; with full relaxation there it is
 0.13 +- 0.15. Neutral lines leave 16 percent too many electrons even then; bare ends need the barrier
-next to the interface relaxed by only 0.44, and the mobility allows them only below 0.48. An undoped
-barrier (Hiroki series) follows the average relaxation instead. Grazing-incidence X-rays on the
+next to the interface relaxed by only 0.44, and the mobility allows them only below 0.48. Misfit dislocations at the
+interface relax every height equally (the extra half planes they end run through the whole barrier), so
+the two agree when they do the relaxing; Si-driven bending of threading dislocations would push the other
+way, and the screening holds with donors 20 to 60 meV deep (`python3 scripts/run_depth_profile.py donors`).
+An undoped barrier (Hiroki series) follows the average relaxation instead. Grazing-incidence X-rays on the
 relaxed Shen sample (Tan et al., J. Alloys Compd. 397, 231 (2005)) found its top more relaxed than
 the rest. If a share phi of the relaxation came from cracks, the mobility still excludes bare ends up
 to phi = 0.39
@@ -255,6 +258,7 @@ python3 scripts/run_crack_share.py
 python3 scripts/run_gan_strain.py   # about 12 minutes
 python3 scripts/run_depth_profile.py   # about 15 minutes
 python3 scripts/run_depth_profile.py undoped
+python3 scripts/run_depth_profile.py donors
 python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.26.0 (2026-12)
+
+Where the Shen barrier relaxed, narrowed down.
+
+- Interface dislocations relax every height equally. The in-plane lattice spacing averaged along any line
+  parallel to the interface follows from the extra half planes that line crosses; the half planes ended
+  by misfit dislocations at the interface run through the whole barrier, so the relaxation next to the
+  interface, which the 2DEG feels, equals the X-ray average whenever they do the relaxing. A new test
+  checks this with the Volterra field of a periodic row of edge dislocations (the average in-plane strain
+  is the same at every height on each side and jumps by b/p across the row).
+- Si-driven bending of threading dislocations, reported at Si levels seven or more times those of the
+  Shen barriers (Cantu et al., J. Appl. Phys. 97, 103534 (2005); Bansal et al., Appl. Phys. Lett. 114,
+  142101 (2019)), generates tension that grows with height; in the stretched Shen barrier it would leave the
+  relaxation next to the interface at or above the average, not below. Cracks remain the way the relaxation
+  next to the interface could fall below the X-ray value.
+- `scripts/run_depth_profile.py donors` (new part 6, in `results/depth_profile.json`): with donors 20 or
+  60 meV deep, partly filled at 77 K, the barrier still screens from 5 to 8 nm above the interface, and
+  relaxation more than 23 nm up moves the 2DEG density under 1 percent as much as below.
+- Letter and Supplemental Material: the paragraph on where the barrier relaxed now gives the half-plane
+  argument, the frozen-donor check and the Si-bending literature; the limitation names the unmeasured
+  relaxation next to the interface. Some sentences shortened to keep 6 and 10 pages.
+- Tests: 57.
+
 ## 1.25.0 (2026-12)
 
 A correction to 1.24.0, and which part of the barrier the electrons feel. Both follow from reading the
