@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.24.0 (2026-12)
+
+The strain of the GaN under the Shen barriers, a sensitivity not tested before.
+
+- `scripts/run_gan_strain.py` (new, `results/gan_strain.json`, `results/gan_strain_hse.json`): GaN grown
+  on sapphire can stay slightly compressed after cooling; MOCVD GaN films on sapphire held about 0.6 GPa
+  of biaxial compression in Kisielowski et al., Phys. Rev. B 54, 17745 (1996), a strain of about
+  -0.125 percent with the measured elastic constants. A compression e_s shrinks the mismatch the barrier
+  relieves, so both the piezoelectric change of the relaxed sample and the dislocation length scale with
+  it. Refitting the Shen densities (fit B, phi_B = 0.5 eV) gives 0.32 +- 0.20 of the bare-end charge for
+  unstrained GaN, 0.52 +- 0.25 (-0.1 percent), 0.59 +- 0.26 (-0.125 percent; 0.49 +- 0.27 with the HSE
+  constants) and 0.84 +- 0.32 (-0.2 percent); bare ends then lie 3.4, 1.9, 1.6 and 0.5 standard
+  deviations away. For the mobility the compression shortens the lines by 0.19 per 0.1 percent, so the
+  mobility still excludes bare ends for compressions up to about 0.2 percent.
+- Letter: the density estimate is quoted for unstrained and compressed GaN (abstract, estimate,
+  conclusion); the fully relaxed Al0.3Ga0.7N/GaN charge with the compressed-GaN estimate is -0.1 to +0.6
+  x 10^13 cm^-2 (near zero only with the HSE constants); Fig. 1(b) shows the compressed-GaN estimate as an
+  open circle; the AlN example no longer quotes a value with the estimated charge. Some sentences and
+  captions shortened to stay within 6 pages.
+- Supplemental Material: crack share and GaN strain in one limitation; two minor references (Stengel,
+  Li et al.) removed to stay within 10 pages.
+- `tests/test_review_checks.py`: test of the GaN-strain refit.
+
 ## 1.23.0 (2026-12)
 
 What if part of the measured relaxation came from cracks?
