@@ -436,6 +436,18 @@ def extra(out):
             bb = MF["bare_ends_best_case_cm2Vs"][1]
             out["BareBestMu"] = "%d" % (10 * round(bb / 10))
             out["BareBestBelow"] = "%d" % round(100 * (1 - bb / rl["mu_measured_cm2Vs"]))
+        if os.path.exists(os.path.join(R, "hall_check.json")):              # are Hall densities true densities?
+            HC = J("hall_check.json")
+            out["HallFacLo"], out["HallFacHi"] = f(HC["hall_factor_range"][0], 3), f(
+                max(v["with_other_scattering"] for k, v in HC["anisotropy"].items() if k != "one family"), 3)
+            out["HallThermal"] = f(HC["thermal_factor_relaxed"] - 1, 3)
+            sb = HC["subbands"]
+            out["SubRel"] = "%d" % round(100 * sb["100"]["second_subband_share"])
+            st = [v["second_subband_share"] for k, v in sb.items() if float(k) <= 65]
+            out["SubStrLo"], out["SubStrHi"] = "%d" % round(100 * min(st)), "%d" % round(100 * max(st))
+            out["SubBiasMax"] = "%d" % round(100 * (1 - min(v["hall_over_true_mu2_over_mu1_0.3"] for v in sb.values())))
+            out["HallShiftLo"] = f(HC["fraction_shift_range"][0], 2)
+            out["HallShiftHi"] = f(HC["fraction_shift_range"][1], 2)
         out["AniCoreEdge"] = f(AN["core_charge_e_per_nm"]["a_edge_anisotropic"], 2)
         ck = AN["checks"]
         def sci(x):
