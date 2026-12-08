@@ -1,0 +1,44 @@
+{
+ "description": "What if the GaN under the Shen barriers was itself slightly compressed?",
+ "eps_c_relaxed_GaN": 0.0053403781769575465,
+ "cases": [
+  {
+   "Lambda_e_per_nm": -0.8448566143029012,
+   "fraction_of_bare": 0.319406638533058,
+   "sigma": 0.2012691754990019,
+   "e_s": 0.0,
+   "eps_c": 0.0053403781769575465,
+   "equivalent_crack_share": 0.0,
+   "bare_ends_sigma_away": 3.3815081707348527
+  },
+  {
+   "Lambda_e_per_nm": -1.3769885800530244,
+   "fraction_of_bare": 0.5205845420480539,
+   "sigma": 0.24794568295928293,
+   "e_s": -0.001,
+   "eps_c": 0.004335037798780625,
+   "equivalent_crack_share": 0.18825265643446842,
+   "bare_ends_sigma_away": 1.9335503334037665
+  },
+  {
+   "Lambda_e_per_nm": -1.5509599782390093,
+   "fraction_of_bare": 0.5863561991017552,
+   "sigma": 0.26320563582185347,
+   "e_s": -0.00125,
+   "eps_c": 0.0040837027042363245,
+   "equivalent_crack_share": 0.23531582054309863,
+   "bare_ends_sigma_away": 1.5715613368484747
+  },
+  {
+   "Lambda_e_per_nm": -2.230455744667218,
+   "fraction_of_bare": 0.843246486729267,
+   "sigma": 0.3228080939838005,
+   "e_s": -0.002,
+   "eps_c": 0.0033296974206035628,
+   "equivalent_crack_share": 0.37650531286896305,
+   "bare_ends_sigma_away": 0.48559350336054247
+  }
+ ],
+ "kisielowski_strain": -0.0012538197397851494,
+ "check_e0_vs_uncertainty_fit": 0.0
+}
