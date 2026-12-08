@@ -426,17 +426,52 @@ def test_crack_share_of_relaxation():
 
 
 def test_gan_template_strain():
-    # a compressed GaN under the Shen barriers shrinks the mismatch: e_s = 0 reproduces the main fit,
-    # the estimated fraction of the bare-end charge grows monotonically with the compression, and the
-    # equivalent shortening of the lines for the mobility is 1 - eps_c(e_s) / eps_c(0)
+    # Shen et al. define the relaxation from the measured lattice constants of both layers, so a
+    # compressed GaN under the barriers leaves the misfit the dislocations take up, and the estimate,
+    # unchanged; counting R from the mismatch to the compressed GaN instead would raise it
     import json
     import os
     here = os.path.dirname(os.path.abspath(__file__))
     g = json.load(open(os.path.join(here, "..", "results", "gan_strain.json")))
     assert g["check_e0_vs_uncertainty_fit"] < 1e-6
-    cs = sorted(g["cases"], key=lambda c: -c["e_s"])
-    fr = [c["fraction_of_bare"] for c in cs]
-    assert all(a < b for a, b in zip(fr, fr[1:]))
-    for c in cs:
-        assert abs(c["equivalent_crack_share"] - (1 - c["eps_c"] / g["eps_c_relaxed_GaN"])) < 1e-12
+    assert g["max_change_of_fraction_with_shen_definition"] < 1e-6
+    for c in g["cases"]:
+        if c["definition"] == "Shen definition":
+            # relaxation counted from the coherent strain: R' eps_c(e_s) = R eps_c(0)
+            assert abs(c["R_scale"] * c["eps_c"] - g["eps_c_relaxed_GaN"]) < 1e-12
+    alt = [c for c in g["cases"] if c["definition"] != "Shen definition"][0]
+    assert alt["fraction_of_bare"] > g["cases"][0]["fraction_of_bare"] + 0.1
     assert -0.0014 < g["kisielowski_strain"] < -0.0011
+
+
+def test_depth_profile():
+    # a doped barrier with free electrons screens what lies above them, so the 2DEG feels only the
+    # relaxation next to the interface; an undoped one follows the thickness average of the relaxation
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "depth_profile.json")))
+    assert d["check_vs_uncertainty_fit"] < 1e-9
+    assert all(v["free_electrons_from_nm"] < 20 for v in d["free_electrons_start"].values())
+    assert d["upper_over_lower_sensitivity"] < 0.01
+    lo, un = d["change_with_lower_relaxation_1e13"], d["change_with_uniform_relaxation_1e13"]
+    for k in lo:
+        assert abs(lo[k] - un[k]) < 0.01 * abs(un[k])
+    fr = [x["fraction_of_bare"] for x in sorted(d["fits"], key=lambda x: x["R_near_interface"])]
+    assert all(a > b for a, b in zip(fr, fr[1:]))
+    nd = d["relaxation_needed_near_interface"]
+    assert nd["neutral lines"]["R_needed"] is None and nd["neutral lines"]["n_at_R1_1e13"] > d["n_measured_1e13"]
+    assert 0.3 < nd["bare ends"]["R_needed"] < 0.78
+    assert d["undoped_85nm"]["largest_difference_over_relaxation_change"] < 0.05
+
+
+def test_tan2005_cross_check():
+    # Tan et al. (2005) quote the 77 K density and mobility of the relaxed Shen sample
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "data", "shen2000_fig2_digitized.json")))
+    i = d["thickness_nm"].index(100)
+    t = d["cross_check_tan2005"]
+    assert abs(d["ns_77K_1e13cm2"][i] / t["ns_77K_1e13cm2"] - 1) < 0.02
+    assert abs(d["mu_77K_cm2Vs"][i] / t["mu_77K_cm2Vs_about"] - 1) < 0.05
