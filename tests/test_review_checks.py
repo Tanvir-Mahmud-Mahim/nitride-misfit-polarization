@@ -402,3 +402,24 @@ def test_peierls_nabarro_core_width():
     assert 0.2 < w["poisson_ratio"] < 0.3
     assert abs(w["planes"]["basal (0001), between Ga-N double layers"]["d_nm"] - 0.5185 / 2) < 1e-9
     assert 0.05 < w["zeta_min_nm"] < w["zeta_max_nm"] < 0.3
+
+
+def test_crack_share_of_relaxation():
+    # if a share phi of the measured relaxation came from cracks: the density estimate scales as
+    # 1/(1 - phi); phi = 0 reproduces the line results; at the largest phi for which bare ends stay
+    # excluded, bare ends give just the measured mobility
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    c = json.load(open(os.path.join(here, "..", "results", "crack_share.json")))
+    d0, d2 = c["density"][0], c["density"][2]
+    assert abs(d2["fraction_of_bare"] * (1 - d2["phi"]) - d0["fraction_of_bare"]) < 1e-12
+    assert c["check_phi0"] < 1e-4
+    a = json.load(open(os.path.join(here, "..", "results", "line_aniso.json")))
+    by = {x["label"]: x for x in a["shen_77K"]}
+    row = [r for r in c["mobility"] if r["label"] == "a + c, c parts of random sign"][0]
+    mb = by["a + c, c parts of random sign"]["rows"][-1]["mobility_lines_cm2Vs"]
+    p = row["phi_max_bare_excluded"]
+    mu = max(1 / ((1 - p) / mb + 1 / mr) for mr in a["mu_ref_cm2Vs"])
+    assert abs(mu - a["mu_cm2Vs"]) < 1.0
+    assert 0.3 < c["phi_max_bare_excluded_min"] < 0.5
