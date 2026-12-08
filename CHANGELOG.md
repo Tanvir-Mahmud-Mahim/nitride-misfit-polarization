@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.21.0 (2026-12)
+
+How much of the strain scattering of each dislocation comes from near its core, and the in-plane
+deformation potential with both signs of strain in four-cell layers. Bare ends stay excluded; the
+mobility estimate of the line charge becomes broader.
+
+- `scripts/run_line_aniso.py`: option `core` spreads each dislocation along the interface over a
+  half-width zeta (a Lorentzian, as in a Peierls-Nabarro core; every Fourier component of strain and
+  line charge is multiplied by exp(-|q| zeta)). New cases with cores of 0.3 and 1 nm (a + c, pure edge;
+  60 and 30 degree basal with 1 nm), and 2 nm as a check. The strain of a + c lines without charge then
+  limits the Shen 77 K mobility to 5200 (0.3 nm) and 16000 cm^2/Vs (1 nm) instead of 3100: much of it
+  comes from within a nanometer of the line. Over cores of 0 to 1 nm the charge of a + c lines is 0.06 to
+  0.28 of the bare-end charge (at most 0.45; point-like cores 0.06 to 0.16, at most 0.32), all kinds 0.06
+  to 0.60 (at most 0.69); 2 nm cores give 0.39 to 0.41 (at most 0.59). Bare ends give 450 to 790 cm^2/Vs
+  against 1108 measured for every kind and core. The compressed-film test holds and sharpens with 1 nm
+  cores (neutral 2030, bound charge 12000, trapped electrons 1070 cm^2/Vs).
+- `scripts/dft_defpot.py` / `scripts/dft_defpot_best.py`: both signs of in-plane strain with four-cell
+  layers give a_ct = -3.6 eV, within 0.05 eV of the estimate from two-cell layers (which assumed the
+  thickness change to be odd in the strain); the range is -3.1 to -3.6 eV. All mobility cases use -3.6 eV.
+- `tests/test_review_checks.py`: the core spreading is checked against a direct Lorentzian convolution
+  of the Stroh field; strain-only mobility rises with the core width; the four-cell both-sign value is
+  checked against the two-cell estimate.
+- Letter and Supplemental Material: plainer wording of the mobility paragraphs; the core width is named
+  as what keeps the mobility estimate broad.
+
 ## 1.20.0 (2026-12)
 
 Convergence of the conduction-band deformation potentials, and the mobility results with the converged

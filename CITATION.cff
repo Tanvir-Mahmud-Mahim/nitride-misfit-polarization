@@ -8,8 +8,8 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization"
 doi: 10.5281/zenodo.24297966
-version: "1.20.0"
-date-released: "2026-12-07"
+version: "1.21.0"
+date-released: "2026-12-08"
 keywords:
   - GaN
   - AlN

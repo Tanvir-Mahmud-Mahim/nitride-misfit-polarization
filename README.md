@@ -9,7 +9,7 @@ A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.20.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.21.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -59,19 +59,23 @@ kind of misfit dislocation reported in nitrides (`scripts/run_line_aniso.py`). H
 far strain moves the conduction band itself (published values are for the band
 gap) was computed with DFT (`scripts/dft_defpot.py`): -1.9 eV per unit strain
 along c (-1.0 to -2.9 eV, from where the interface of the polar superlattice is
-placed; within 0.04 eV for layers four cells thick) and -3.7 eV in the plane (-3.2 to -4.0 eV;
-both signs of strain and layers up to four cells thick, `scripts/dft_defpot_best.py`; one sign with
-two-cell layers gave -4.9 eV). In relaxed AlGaN/GaN the dislocations are often of
+placed; within 0.04 eV for layers four cells thick) and -3.6 eV in the plane (both signs of strain,
+layers four cells thick; -3.1 eV allowing for thicker layers and denser k meshes,
+`scripts/dft_defpot_best.py`; one sign with two-cell layers gave -4.9 eV). In relaxed AlGaN/GaN the dislocations are often of
 the a + c kind (Floro et al. 2004): their Burgers vector has, besides the
 in-plane part that relieves the misfit, a part c along the c axis, which adds no
 bare-end charge but strains the GaN strongly. Without any charge these lines
 would already limit the 77 K mobility of the relaxed Shen sample to about
-3100 cm^2/Vs (pure edge lines about 149000), so their strain explains much of its
-drop and the kind of dislocation, more than its charge, sets the mobility of relaxed
-layers. Their charge is at
-most 0.32 of the bare-end charge (most likely 0.06 to 0.16), consistent with the
-estimate from the electron density. Over all kinds of line (pure edge, split, 60
-and 30 degree basal) the mobility gives 0.06 to 0.49, and bare ends stay excluded.
+3100 cm^2/Vs (pure edge lines about 149000). Much of this strain scattering comes
+from within a nanometer of the line, where elasticity is only approximate: cores
+spread along the interface over 0.3 or 1 nm (a Lorentzian, as in a Peierls-Nabarro
+core) raise it to 5200 or 16000 cm^2/Vs. Either way the kind of dislocation can
+matter more for the mobility of relaxed layers than its charge. Over these cores
+the charge of a + c lines is at most 0.45 of the bare-end charge (most likely 0.06
+to 0.28; 0.06 to 0.16 for point-like cores), consistent with the estimate from the
+electron density. Over all kinds of line (pure edge, split, 60 and 30 degree basal)
+the mobility gives 0.06 to 0.60, at most 0.69, and bare ends stay excluded for every
+kind and core.
 If the line charge sits on core sites filled at random, the extra scattering
 lowers the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
 piezoelectric constant e15 that the strain needs was computed with DFT
@@ -216,7 +220,7 @@ python3 scripts/run_line_nonlinear.py   # about 8 minutes
 python3 scripts/dft_e15.py   # about 1 hour (Quantum ESPRESSO)
 python3 scripts/run_line_strain.py   # about 15 minutes
 python3 scripts/dft_defpot.py   # about 2 hours (Quantum ESPRESSO)
-# convergence runs (about 8 hours on two cores), then the value used
+# convergence runs (about 11 hours on two cores), then the value used
 NX=3 ONLY=xx python3 scripts/dft_defpot.py   # production settings, three-cell layers
 CHEAP=1 ONLY=zz python3 scripts/dft_defpot.py
 CHEAP=1 NZ=4 ONLY=zz python3 scripts/dft_defpot.py
@@ -224,8 +228,9 @@ CHEAP=1 ONLY=xx KXX=1,2,3 python3 scripts/dft_defpot.py
 CHEAP=1 ONLY=xx KXX=2,3,4 python3 scripts/dft_defpot.py
 CHEAP=1 ONLY=xx KXX=1,2,3 XBOTH=1 python3 scripts/dft_defpot.py
 CHEAP=1 ONLY=xx KXX=1,2,3 NX=4 python3 scripts/dft_defpot.py
+CHEAP=1 ONLY=xx KXX=1,2,3 NX=4 XBOTH=1 python3 scripts/dft_defpot.py
 python3 scripts/dft_defpot_best.py
-python3 scripts/run_line_aniso.py   # about 50 minutes
+python3 scripts/run_line_aniso.py   # about 90 minutes
 python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes
 python3 scripts/run_shen_t75.py   # about 15 minutes
