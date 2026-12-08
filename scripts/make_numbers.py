@@ -336,6 +336,19 @@ def extra(out):
         if "a_cz_check_n4" in DPJ:
             out["DefAczCheck"] = f(DPJ["a_cz_check_n4"]["a_c_eV"], 1)
         out["DefActAvg"] = f(abs(sx["offset_from_layer_centres_eV"] - sx["dV_strained_minus_ref_eV"]) / 0.02, 2)
+    if os.path.exists(os.path.join(R, "dft_defpot_best.json")):         # convergence of the deformation potentials
+        BE = J("dft_defpot_best.json")
+        pa = BE["a_ct_parts"]
+        out["DefActLo"] = f(max(BE["a_ct_range"]), 1)
+        out["DefActHi"] = f(min(BE["a_ct_range"]), 1)
+        out["DefActTwo"] = f(pa["one sign, two-cell layers, production"], 1)
+        out["DefActFour"] = f(pa["one sign, four-cell layers, 30 Ry, k (1,2,3)"], 1)
+        out["DefActSecond"] = f(pa["second-order part removed by both signs"], 1)
+        out["DefActThick"] = f(pa["thickness, two to four cells"], 1)
+        out["DefActKmesh"] = f(pa["k mesh (1,2,3) to (2,3,4)"], 2)
+        out["DefActCut"] = f(abs(pa["cutoff 40 to 30 Ry, two-cell layers"]), 2)
+        ck = list(BE["a_cz_checks"].values()) + [BE["a_cz"]]
+        out["DefAczConv"] = f(max(ck) - min(ck), 2)
     if os.path.exists(os.path.join(R, "line_aniso.json")):              # hexagonal elasticity, kinds of line
         AN = J("line_aniso.json")
         LB = AN["bare_end_e_per_nm_edge_a"]

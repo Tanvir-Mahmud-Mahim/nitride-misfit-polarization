@@ -32,8 +32,8 @@ interface. This script removes both simplifications.
    The bare-end charge of a line is P . (t x b) per length (t the line direction), which counts only the
    in-plane edge part b_x; the c part of an a + c line adds no bare-end charge.
 3. Deformation potentials of the conduction band: our DFT values (scripts/dft_defpot.py,
-   results/dft_defpot.json) are the baseline, with the ends of their range and a band-gap-corrected set
-   as cases; -8 eV for both (Jena and Mishra 2002), band-gap deformation potentials (Yan et al. 2014,
+   results/dft_defpot.json; in the plane the converged estimate of scripts/dft_defpot_best.py) are the
+   baseline, with the ends of their ranges and a band-gap-corrected set as cases; -8 eV for both (Jena and Mishra 2002), band-gap deformation potentials (Yan et al. 2014,
    which contain the valence band too) and none are kept as checks, not in the quoted range.
 4. The piezoelectric potential with an anisotropic dielectric constant (eps_x in the plane, eps_z along
    c) decays as e^{-kappa |z - z'|} with kappa = |q| (eps_x / eps_z)^{1/2}:
@@ -396,16 +396,22 @@ def main():
     # -8 eV for both (Jena and Mishra 2002, the earlier baseline), band-gap deformation potentials (Yan et
     # al. 2014, which include the valence band) and none are kept as checks
     DP = json.load(open(os.path.join(ROOT, "results", "dft_defpot.json")))
-    az, at = DP["a_cz"]["a_c_eV"], DP["a_ct"]["a_c_eV"]
-    azr = DP["a_cz"]["a_c_interface_shifted_eV"]
+    az, azr = DP["a_cz"]["a_c_eV"], DP["a_cz"]["a_c_interface_shifted_eV"]
+    # in the plane: the best estimate from the convergence runs (scripts/dft_defpot_best.py; thicker
+    # layers, both signs of strain), with the ends of its range as cases
+    pb = os.path.join(ROOT, "results", "dft_defpot_best.json")
+    if os.path.exists(pb):
+        BE = json.load(open(pb))
+        at, atr = BE["a_ct"], BE["a_ct_range"]
+    else:
+        at = DP["a_ct"]["a_c_eV"]
+        atr = [at, at]
     # band-gap correction of hybrid functionals (Yan et al. 2014: a_cz - D1 and a_ct - D2 change by
     # -1.61 and -0.80 eV from PBE to HSE), put entirely on the conduction band
     gcz, gct = az - 1.61, at - 0.80
-    # a_ct from superlattices with layers 1.5 times thicker (3 instead of 2 cells), a convergence check
-    atk = DP["a_ct_check_n3"]["a_c_eV"] if "a_ct_check_n3" in DP else at
     out["deformation_potentials_eV"] = {"dft_a_cz": az, "dft_a_ct": at, "dft_a_cz_range": azr,
-                                        "gap_corrected_a_cz": gcz, "gap_corrected_a_ct": gct,
-                                        "dft_a_ct_thicker_layers": atk}
+                                        "dft_a_ct_range": atr,
+                                        "gap_corrected_a_cz": gcz, "gap_corrected_a_ct": gct}
     B = {"acz": az, "act": at}
     cases = [("a, edge (anisotropic)", "a", dict(B)),
              ("a + c, c parts of random sign", "a+c random", dict(B)),
@@ -419,8 +425,8 @@ def main():
              ("a + c, a_cz at the high end", "a+c random", {"acz": min(azr), "act": at}),
              ("a + c, gap-corrected deformation potentials", "a+c random", {"acz": gcz, "act": gct}),
              ("a, edge, gap-corrected deformation potentials", "a", {"acz": gcz, "act": gct}),
-             ("a + c, a_ct from thicker layers", "a+c random", {"acz": az, "act": atk}),
-             ("a, edge, a_ct from thicker layers", "a", {"acz": az, "act": atk}),
+             ("a + c, a_ct at the low end", "a+c random", {"acz": az, "act": max(atr)}),
+             ("a + c, a_ct at the high end", "a+c random", {"acz": az, "act": min(atr)}),
              ("a + c, anisotropic dielectric", "a+c random", dict(B, aniso=float(np.sqrt(9.5 / 10.4)))),
              ("a + c, C44 from our DFT", "a+c random",
               dict(B, Vel=stroh.hex_voigt(POLIAN[0], POLIAN[1], POLIAN[2], POLIAN[3], E15["GaN"]["C44_GPa"] * 1e9))),

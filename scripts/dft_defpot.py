@@ -23,7 +23,10 @@ bulk cells give the band edge relative to that average in each strain state. The
 Ions are relaxed at fixed cell in every bulk cell; in the superlattices each region keeps the relaxed
 positions of its bulk cell (one self-consistent run, as the cost of relaxing 24 to 48 atoms is high;
 the interface is between two strain states of the same crystal). V is the planar average of
-the electrostatic potential (pp.x, plot_num = 11), macroscopically averaged over one period of each region (the strained period in the strained one). delta = 0.02; the deformation potential is (dE_c(+delta) - dE_c(-delta)) / (2 delta).
+the electrostatic potential (pp.x, plot_num = 11), macroscopically averaged over one period of each region (the strained period in the strained one). delta = 0.02; the deformation potential is (dE_c(+delta) - dE_c(-delta)) / (2 delta)
+(along x one sign by default; XBOTH=1 adds the other). The in-plane line-up converges slowly with the
+thickness of the layers (NX) and depends on the k mesh (KXX); scripts/dft_defpot_best.py combines the
+convergence runs (CHEAP=1, results/dft_defpot_convergence.json) into the value used.
 The same is done for the top of the valence band (average of the three highest states at Gamma), which
 gives band-gap deformation potentials to compare with published DFT values for the same kind of
 functional.
@@ -47,6 +50,13 @@ from nmp import qe  # noqa: E402
 
 DELTA = 0.02
 P = {"ecutwfc": 40.0, "ecutrho": 320.0, "conv_thr": 1e-8}
+# convergence study with the thickness of the layers (CHEAP=1): lower cutoff and fewer k points,
+# checked against the production settings at the thicknesses computed with both
+CHEAP = bool(os.environ.get("CHEAP"))
+# k mesh of the in-plane superlattice, e.g. KXX=2,3,4 (convergence check; default (1, 2, 3))
+KXX = os.environ.get("KXX", "")
+if CHEAP:
+    P = {"ecutwfc": 30.0, "ecutrho": 240.0, "conv_thr": 1e-8}
 NOCC_PER_GAN = 9                     # Ga 3d10 4s2 4p1 + N 2s2 2p3 = 18 electrons = 9 bands per GaN
 RY = 13.605693122994
 PRE = "LD_PRELOAD=%s " % qe.SHIM if os.path.exists(qe.SHIM) else ""
@@ -148,7 +158,7 @@ def superlattice(base, kind, delta, a, c, bulk_strained, bulk_ref, nA, nB):
     if kind == "zz":
         d = os.path.join(base, "sl_zz_%+.3f" % delta + ("" if nA == 3 else "_n%d" % nA))
     else:
-        d = os.path.join(base, "sl_xx_%+.3f_n%d" % (delta, nA))
+        d = os.path.join(base, "sl_xx_%+.3f_n%d" % (delta, nA) + ("_k" + KXX.replace(",", "") if KXX else ""))
     if kind == "zz":
         cA, cB = c * (1 + delta), c
         L = nA * cA + nB * cB
@@ -162,7 +172,7 @@ def superlattice(base, kind, delta, a, c, bulk_strained, bulk_ref, nA, nB):
                 frac.append((s, (x, y, (z0 + z * ci) / L)))
             planes.append(z0)
             z0 += ci
-        k = (5, 5, 1)
+        k = (4, 4, 1) if CHEAP else (5, 5, 1)
         axis, per = 2, cB
     else:
         aA, aB = a * (1 + delta), a
@@ -177,7 +187,7 @@ def superlattice(base, kind, delta, a, c, bulk_strained, bulk_ref, nA, nB):
                 frac.append((s, ((x0 + x * ai) / L, y, z)))
             planes.append(x0)
             x0 += ai
-        k = (1, 2, 3)
+        k = tuple(int(v) for v in KXX.split(",")) if KXX else ((1, 1, 2) if CHEAP else (1, 2, 3))
         axis, per = 0, aB
     out = scf(d, cell, frac, k)
     V = potential_cube(d)
@@ -222,7 +232,7 @@ def superlattice(base, kind, delta, a, c, bulk_strained, bulk_ref, nA, nB):
 def main():
     bulk = json.load(open(os.path.join(qe.ROOT, "results", "dft_bulk.json")))["GaN_ecut60"]
     a, c, u = bulk["a"], bulk["c"], bulk["u"]
-    base = os.path.join(qe.RUNS, "defpot")
+    base = os.path.join(qe.RUNS, "defpot_cheap" if CHEAP else "defpot")
     out = {"description": __doc__.split("\n\n")[0], "delta": DELTA, "a": a, "c": c, "u": u, "settings": P}
     only = os.environ.get("ONLY")
     nx = int(os.environ.get("NX", "2"))                     # cells per layer along x (2; 3 as a check)
@@ -232,9 +242,10 @@ def main():
             continue
         ref = bulk_state(base, kind, 0.0, a, c, u)
         res = {}
-        # along x there is no field and the bulk terms are linear (checked along c), so one sign of
-        # strain suffices there; along c both signs cancel the second-order part of the field
-        for dl in ((+DELTA, -DELTA) if kind == "zz" else (+DELTA,)):
+        # along c both signs cancel the second-order part of the field; along x one sign is the default
+        # and XBOTH=1 adds the other sign, to measure the second-order part there too
+        xboth = bool(os.environ.get("XBOTH"))
+        for dl in ((+DELTA, -DELTA) if kind == "zz" or xboth else (+DELTA,)):
             st = bulk_state(base, kind, dl, a, c, u)
             sl = superlattice(base, kind, dl, a, c, st, ref, nA, nB)
             dEc = st["E_c_minus_V"] - ref["E_c_minus_V"] + sl["dV_strained_minus_ref_eV"]
@@ -258,9 +269,10 @@ def main():
         if kind == "zz":
             out["a_cz" if nz == 3 else "a_cz_check_n%d" % nz] = res
         else:
-            out["a_ct" if nx == 2 else "a_ct_check_n%d" % nx] = res
+            key = ("a_ct" if nx == 2 else "a_ct_check_n%d" % nx) + ("_k" + KXX.replace(",", "") if KXX else "")
+            out[key + ("_both_signs" if xboth else "")] = res
         print(kind, json.dumps({k: v for k, v in res.items() if not k.startswith("+") and not k.startswith("-")}), flush=True)
-        pth = os.path.join(qe.ROOT, "results", "dft_defpot.json")
+        pth = os.path.join(qe.ROOT, "results", "dft_defpot_convergence.json" if CHEAP else "dft_defpot.json")
         old = json.load(open(pth)) if os.path.exists(pth) else {}
         old.update(out)
         json.dump(old, open(pth, "w"), indent=1)
