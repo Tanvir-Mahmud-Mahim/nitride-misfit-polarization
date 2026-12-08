@@ -509,3 +509,17 @@ def test_depth_profile_frozen_donors():
     for v in d.values():
         assert v["neutral_donors_from_nm"] < 15
         assert v["upper_over_lower_sensitivity"] < 0.01
+
+
+def test_crack_spacing():
+    # channel-crack relief: the dilute limit 2 (1 + nu) 1.98 h / H, and closer cracks for a lower r1
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    c = json.load(open(os.path.join(here, "..", "results", "crack_spacing.json")))
+    assert c["check_isolated_limit"] < 0.01 and c["check_dilute_formula"] < 1e-6
+    cs = c["cases"]
+    assert cs["density needs for bare ends"]["spacing_one_family_um"] < cs["mobility limit for bare ends"]["spacing_one_family_um"] \
+        < cs["r1 = 0.6"]["spacing_one_family_um"]
+    for v in cs.values():
+        assert abs(v["spacing_three_families_um"] / v["spacing_one_family_um"] - 1.5) < 0.05
