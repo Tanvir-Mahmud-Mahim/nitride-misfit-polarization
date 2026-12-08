@@ -309,6 +309,11 @@ def test_kinds_of_dislocation_and_separate_charges():
         # bare ends stay excluded for every kind of line: below the measured 1108 cm^2/Vs
         assert max(x["mobility_bare_with_reference_cm2Vs"]) < 1108
         assert x["fraction_strict"] < 1
+    # wider cores scatter less (strain-only mobility rises with the core half-width), and even 2 nm
+    # cores leave bare ends excluded (checked in the loop above)
+    so = [by[k]["mobility_strain_only_cm2Vs"] for k in ("a + c, c parts of random sign", "a + c, core spread over 0.3 nm",
+                                                       "a + c, core spread over 1 nm", "check: a + c, core spread over 2 nm")]
+    assert all(x < y for x, y in zip(so, so[1:]))
     s = json.load(open(os.path.join(here, "..", "results", "line_discrete.json")))
     assert abs(s["check_remote_limit"]) < 2e-3
     assert s["estimate_shift_fraction_of_bare_max"] < 0.05
@@ -348,4 +353,38 @@ def test_conduction_band_deformation_potentials():
         assert p["thickness, three to four cells"] < p["thickness, two to four cells"] - p["thickness, three to four cells"]
         assert abs(p["k mesh (1,2,3) to (2,3,4)"]) < 0.5 * p["thickness, two to four cells"]
         assert abs(p["cutoff 40 to 30 Ry, two-cell layers"]) < 0.05
-        assert abs(hi - p["one sign, four-cell layers, 30 Ry, k (1,2,3)"]) < 1e-9
+        if "a_ct_four_cell_both_signs" in b:
+            # both signs with four-cell layers: the larger-magnitude end is that value itself, and the
+            # estimate from two-cell layers (thickness change taken as odd in the strain) agrees within 0.5 eV
+            assert abs(hi - b["a_ct"]) < 1e-9
+            assert abs(b["a_ct_estimate_from_two_cell_layers"] - b["a_ct"]) < 0.5
+        else:
+            assert abs(hi - p["one sign, four-cell layers, 30 Ry, k (1,2,3)"]) < 1e-9
+
+
+def test_core_spread_is_a_lorentzian_convolution():
+    # spreading the Burgers vector along x with a Lorentzian of half-width zeta multiplies the Fourier
+    # transform of every strain component by exp(-|q| zeta): check against a direct convolution in real
+    # space of the Stroh field of an a + c dislocation, evaluated 3 nm below the interface
+    import os
+    import sys
+    import numpy as np
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "src"))
+    from nmp import stroh
+    V = stroh.hex_voigt(390e9, 145e9, 106e9, 398e9, 105e9)
+    D = stroh.Dislocation(V, (0.3189e-9, 0.0, 0.5185e-9))
+    z, zeta = -3e-9, 1e-9
+    x = np.linspace(-400e-9, 400e-9, 2 ** 16, endpoint=False)
+    dx = x[1] - x[0]
+    exx = D.strain(x, np.full_like(x, z))[0]
+    lor = (zeta / np.pi) / (x ** 2 + zeta ** 2)
+    conv = np.real(np.fft.ifft(np.fft.fft(exx) * np.fft.fft(np.fft.ifftshift(lor)) * dx))
+    for q in (2e8, 6e8, 1.2e9):
+        ft_conv = np.sum(conv * np.exp(-1j * q * x)) * dx
+        ft_raw = np.sum(exx * np.exp(-1j * q * x)) * dx
+        ft_ana = D.strain_q(np.array([q]), np.array([z]))[0][0]
+        # the convolution multiplies the (numerical) transform by exp(-q zeta) ...
+        assert abs(ft_conv - ft_raw * np.exp(-q * zeta)) < 5e-3 * abs(ft_raw)
+        # ... and the analytic transform matches it to the accuracy of the truncated grid
+        assert abs(ft_conv - ft_ana * np.exp(-q * zeta)) < 3e-2 * abs(ft_ana)
