@@ -1,0 +1,29 @@
+{
+ "description": "How closely spaced would cracks in the relaxed Shen barrier have to be?",
+ "film_nm": 103.0,
+ "poisson_ratio": 0.25814603005718845,
+ "Z": 1.976,
+ "l_over_h": 1.98,
+ "cases": {
+  "r1 = 0.6": {
+   "r1": 0.6,
+   "crack_part_of_r": 0.18000000000000005,
+   "spacing_one_family_um": 2.8509540640081252,
+   "spacing_three_families_um": 4.276438349475591
+  },
+  "mobility limit for bare ends": {
+   "r1": 0.4752224918476605,
+   "crack_part_of_r": 0.3047775081523395,
+   "spacing_one_family_um": 1.6828834624349485,
+   "spacing_three_families_um": 2.5256209579920554
+  },
+  "density needs for bare ends": {
+   "r1": 0.43707037011086597,
+   "crack_part_of_r": 0.34292962988913406,
+   "spacing_one_family_um": 1.4944723609120247,
+   "spacing_three_families_um": 2.2445810477557986
+  }
+ },
+ "check_isolated_limit": 0.0020242914979757103,
+ "check_dilute_formula": 0.0
+}
