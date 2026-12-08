@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.29.0 (2026-12)
+
+Wording and one caution.
+
+- Fig. 3(d): the curve for the Shen charge held in the dislocation cores is labeled "Shen, bound" (was
+  "Shen, fixed"), matching the text, which speaks of bound charge and trapped electrons.
+- How finely the mobility can be read: nominally similar samples of the Shen series differ by up to about
+  10 percent at 77 K (the four strained samples span 2711 to 3019 cm^2/Vs, and the thinner 75 nm sample has
+  1016 against 1108 for the 100 nm one), so mobility differences smaller than that carry no weight. New
+  number MuSeventyFive in scripts/make_numbers.py; the Supplemental Material says this next to the
+  bare-end mobility.
+- Letter: a few sentences reworded for clarity (the strain term of the H recipe, the difference found by
+  Wang et al., the abstract's last claim).
+
 ## 1.28.0 (2026-12)
 
 How much the mobility argument leans on the other scattering of the relaxed sample.
