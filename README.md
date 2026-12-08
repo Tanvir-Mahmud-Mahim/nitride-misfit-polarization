@@ -92,8 +92,10 @@ the two agree when they do the relaxing; Si-driven bending of threading dislocat
 way, and the screening holds with donors 20 to 60 meV deep (`python3 scripts/run_depth_profile.py donors`).
 An undoped barrier (Hiroki series) follows the average relaxation instead. Grazing-incidence X-rays on the
 relaxed Shen sample (Tan et al., J. Alloys Compd. 397, 231 (2005)) found its top more relaxed than
-the rest. If a share phi of the relaxation came from cracks, the mobility still excludes bare ends up
-to phi = 0.39
+the rest. Cracks, which usually come first in tensile AlGaN on GaN, open least at the interface; to bring the
+relaxation there down to what bare ends need they would have to lie at most 1.5 to 2.2 um apart
+(`scripts/run_crack_spacing.py`), easy to see in a microscope. If a share phi of the relaxation came from
+cracks, the mobility still excludes bare ends up to phi = 0.39
 (`scripts/run_crack_share.py`). If the line charge sits on core sites filled at random, the extra scattering
 lowers the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
 piezoelectric constant e15 that the strain needs was computed with DFT
@@ -182,6 +184,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_gan_strain.py` | Shows that a compressed GaN under the Shen barriers leaves the estimate unchanged, given how Shen et al. define the relaxation (about 3 minutes per case) |
 | `scripts/run_depth_profile.py` | Which part of the barrier the 2DEG feels: free electrons in the doped Shen barrier screen all but the first ~10 nm; refits with the relaxation next to the interface 0.6 to 1; the relaxation bare ends and neutral lines need; with the argument `undoped`, an undoped barrier follows the average relaxation |
 | `scripts/run_crack_share.py` | What if part of the measured relaxation came from cracks: the density estimate scales as 1/(1 - phi), and the largest crack share for which the mobility still excludes bare ends |
+| `scripts/run_crack_spacing.py` | How closely spaced cracks would have to be to lower the relaxation next to the interface to given values (channel-crack mechanics) |
 | `scripts/run_core_width.py` | Peierls-Nabarro estimate of how wide the dislocation cores are (basal and pyramidal glide planes of GaN) |
 | `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
@@ -255,6 +258,7 @@ python3 scripts/dft_defpot_best.py
 python3 scripts/run_line_aniso.py   # about 90 minutes
 python3 scripts/run_core_width.py
 python3 scripts/run_crack_share.py
+python3 scripts/run_crack_spacing.py
 python3 scripts/run_gan_strain.py   # about 12 minutes
 python3 scripts/run_depth_profile.py   # about 15 minutes
 python3 scripts/run_depth_profile.py undoped

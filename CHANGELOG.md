@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.27.0 (2026-12)
+
+How closely cracks would have to be spaced to change the conclusion.
+
+- Tensile AlGaN on c-plane GaN usually cracks before misfit dislocations form (Hearne et al. 2000; Almeter
+  et al., J. Appl. Phys. 139, 085302 (2026)). A crack running down to the interface opens most at the top
+  and not at all at its tip, so cracks relax the barrier next to the interface, which the 2DEG feels, least.
+- `scripts/run_crack_spacing.py` (new, `results/crack_spacing.json`): with the channel-crack result for a
+  film and substrate of equal stiffness, parallel cracks a distance H apart in a film of thickness h relieve
+  2 (1 + nu) l tanh(H / 2l) / H of the mismatch, l = 1.98 h (Xia and Hutchinson, J. Mech. Phys. Solids 48,
+  1107 (2000); its isolated-crack limit agrees with Z = 1.976 of Mei, Pang and Huang, Int. J. Fract. 148,
+  331 (2008)). For the 103 nm Shen barrier, lowering the relaxation next to the interface to the 0.44 that
+  bare ends need takes cracks at most 1.5 um apart (one direction) to 2.2 um (three directions); the
+  mobility limit for bare ends (0.48) takes 1.7 to 2.5 um, and 0.6 takes 2.9 to 4.3 um. The dislocation
+  share of the relaxation lowers the stress and the openings, so these are upper limits. Cracks so close
+  would be plain in an optical or force-microscope image of the sample.
+- Letter: the paragraph on where the barrier relaxed now ends with this test; two sentences shortened
+  (the trap-repulsion value is kept in the Supplemental Material). Supplemental Material: the limitations
+  are shortened and the crack item gives the spacings.
+- Tests: 58.
+
 ## 1.26.0 (2026-12)
 
 Where the Shen barrier relaxed, narrowed down.
