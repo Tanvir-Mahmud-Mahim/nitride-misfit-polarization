@@ -523,3 +523,22 @@ def test_crack_spacing():
         < cs["r1 = 0.6"]["spacing_one_family_um"]
     for v in cs.values():
         assert abs(v["spacing_three_families_um"] / v["spacing_one_family_um"] - 1.5) < 0.05
+
+
+def test_mobility_floor():
+    # scattering the relaxed sample cannot avoid: the acoustic part agrees with the Fang-Howard
+    # formula (3 m Xi^2 kT b / (16 rho v^2 hbar^3)) within 30 percent, the floor stays far above the
+    # strained samples' measured mobility, and bare ends would need more cleaning than roughness allows
+    import numpy as np
+    c = json.load(open(os.path.join(ROOT, "results", "mobility_floor.json")))
+    assert c["check_floor_below_measured_scattering_strained"]
+    s = c["samples"]["100"]
+    hb, m, eps = 1.054571817e-34, 0.2 * 9.1093837e-31, 10.4 * 8.8541878128e-12
+    n = s["ns_1e13cm2"] * 1e17
+    b = (33 * m * QE ** 2 * n / (8 * eps * hb ** 2)) ** (1 / 3)
+    rate = 3 * m * (8.3 * QE) ** 2 * 1.380649e-23 * 77 * b / (16 * 6150 * 6560 ** 2 * hb ** 3)
+    mu_fh = QE / (m * rate) * 1e4
+    assert abs(s["mobility_by_mechanism_cm2Vs"]["acoustic, Xi = 8.3 eV"] / mu_fh - 1) < 0.3
+    assert c["factor_cleaner_needed"][0] > c["roughness_drop_factor_max"]
+    assert max(c["bare_ends_best_case_cm2Vs"]) < c["target_cm2Vs"] < s["mu_measured_cm2Vs"]
+    assert np.isclose(c["target_cm2Vs"], 0.9 * s["mu_measured_cm2Vs"])
