@@ -80,5 +80,17 @@
   },
   "Lambda_e_per_nm": -0.8464261037860277,
   "largest_difference_over_relaxation_change": 0.02921273928438071
+ },
+ "donor_depth_check": {
+  "0.02": {
+   "n2DEG_1e13": 0.6276956076334338,
+   "neutral_donors_from_nm": 7.800000000000011,
+   "upper_over_lower_sensitivity": 0.005072761775789649
+  },
+  "0.06": {
+   "n2DEG_1e13": 0.6027773887211622,
+   "neutral_donors_from_nm": 5.400000000000006,
+   "upper_over_lower_sensitivity": 0.008321588359007004
+  }
  }
 }
