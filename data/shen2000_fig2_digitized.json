@@ -13,7 +13,8 @@
    943,
    598
   ],
-  "note": "The 2DEG values were obtained with a multilayer model that removes the i-GaN layer (text)."
+  "note": "The 2DEG values were obtained with a multilayer model that removes the i-GaN layer (text).",
+  "relaxation_definition": "R = (a_AlGaN - a_GaN) / (a0_AlGaN - a0_GaN), measured in-plane lattice constants of both layers over their strain-free values (text below Fig. 4); (11-24) reflection"
  },
  "thickness_nm": [
   25,
@@ -54,5 +55,11 @@
   2711,
   1016,
   1108
- ]
+ ],
+ "cross_check_tan2005": {
+  "source": "W. S. Tan, H. L. Cai, X. S. Wu, S. S. Jiang, W. L. Zheng, Q. J. Jia, J. Alloys Compd. 397, 231 (2005), doi:10.1016/j.jallcom.2004.11.072, on the relaxed sample of Shen et al. (30 A spacer, 1000 A n-AlGaN, same growth temperatures)",
+  "ns_77K_1e13cm2": 0.65,
+  "mu_77K_cm2Vs_about": 1147,
+  "note": "Text: 'about 1147 cm2/V s and 6.5 x 10^12 cm-2 at 77 K'. Shen et al. give 1147 as the maximum, near 100 K."
+ }
 }
