@@ -423,6 +423,8 @@ def extra(out):
         out["SpacerMuHi"] = "%d" % (10 * round(max(sp["mu_77K_cm2Vs"][i] for i in idx) / 10))
         out["SpacerNLo"] = f(min(sp["ns_77K_1e13cm2"][i] for i in idx), 2)
         out["SpacerNHi"] = f(max(sp["ns_77K_1e13cm2"][i] for i in idx), 2)
+        th = json.load(open(os.path.join(R, "..", "data", "shen2000_fig2_digitized.json")))
+        out["MuSeventyFive"] = "%d" % th["mu_77K_cm2Vs"][th["thickness_nm"].index(75)]
         out["AniCoreEdge"] = f(AN["core_charge_e_per_nm"]["a_edge_anisotropic"], 2)
         ck = AN["checks"]
         def sci(x):

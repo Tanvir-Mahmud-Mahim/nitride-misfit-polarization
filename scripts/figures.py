@@ -378,7 +378,7 @@ def fig3():
     pr = load("prediction.json")["cases"]["Al0.30Ga0.70N on GaN strained to AlN"]
     rr = np.linspace(0, 0.5, 2)
     kinds = (("bare ends", C["bulk"], "bare ends"),
-             ("Shen fraction", C["fit"], "Shen, fixed"),
+             ("Shen fraction", C["fit"], "Shen, bound"),
              ("neutral", C["neutral"], "neutral"),
              ("trapped (Shen)", C["ecr"], "Shen, trapped"))
     for k, col, lab in kinds:
