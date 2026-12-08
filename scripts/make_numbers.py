@@ -472,6 +472,11 @@ def extra(out):
         for key, k in (("Six", 0.6), ("Nine", 0.9), ("One", 1.0)):
             out["DepFrac" + key], out["DepSig" + key] = f(fr[k]["fraction_of_bare"], 2), f(fr[k]["sigma"], 2)
         out["DepBareSigSix"] = f(fr[0.6]["bare_ends_sigma_away"], 1)
+        if "donor_depth_check" in DP:
+            dc = DP["donor_depth_check"].values()
+            out["DepDonLo"] = "%d" % math.floor(min(v["neutral_donors_from_nm"] for v in dc))
+            out["DepDonHi"] = "%d" % math.ceil(max(v["neutral_donors_from_nm"] for v in dc))
+            out["DepDonUpper"] = f(100 * max(v["upper_over_lower_sensitivity"] for v in dc), 1)
         if "undoped_85nm" in DP:
             out["DepUndoped"] = "%d" % math.ceil(100 * DP["undoped_85nm"]["largest_difference_over_relaxation_change"])
         if os.path.exists(os.path.join(R, "crack_share.json")):

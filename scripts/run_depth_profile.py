@@ -28,6 +28,16 @@ relaxed by R2 (extra dislocations at height h, carrying the same charge per leng
      (or 0.9) in its upper half should then hold nearly the 2DEG of one relaxed by 0.5 throughout.
      (Relaxation that falls with height would need dislocations of the opposite sign higher up and
      is not considered.)
+  6. the same screening with the donors 20 or 60 meV deep instead of fully ionized, as at 77 K some
+     electrons sit on donors (python3 run_depth_profile.py donors adds this part).
+
+Why the relaxation next to the interface equals the X-ray average when misfit dislocations at the
+interface do the relaxing: along any line parallel to the interface, the in-plane lattice spacing
+averaged over the line follows from the slip crossed between that line and the far substrate, which
+is the sum of the Burgers vectors of the dislocations below it. Above a layer of interface
+dislocations it is the same at every height, whatever the elastic constants or the free surface
+(a Burgers-circuit argument, Hirth and Lothe, Theory of Dislocations, 1982). Only defects inside the
+barrier, or cracks, can make the relaxation change with height.
 
 Outputs results/depth_profile.json.
 """
@@ -177,8 +187,38 @@ def undoped():
     json.dump(out, open(path, "w"), indent=1)
 
 
+def donors():
+    """Part 6: frozen-out donors at 77 K, donors 20 or 60 meV deep."""
+    d = M.dft()
+    gan, bar, eps_c = S.setup(T, d)
+    path = os.path.join(ROOT, "results", "depth_profile.json")
+    out = json.load(open(path))
+    U = json.load(open(os.path.join(ROOT, "results", "shen_uncertainty.json")))["phi"][str(PHI)]["fit_B"]
+    dsig = U["values"]["dsig_1e12cm2"] * 1e12 * 1e4 * QE
+    lam = U["values"]["Lambda_e_per_nm"] * QE * 1e9
+    rows = {}
+    for ed in (0.02, 0.06):
+        S.ED = ed
+        n0, st, r = ns(100, gan, bar, eps_c, 0.78, 0.78, 100, lam, dsig)
+        z = r["z"] - S.GAN_T
+        ion = np.asarray(r["Nd_ionized"], float)
+        ion = ion / 1e6 if ion.max() > 1e21 else ion            # m^-3 to cm^-3 if needed
+        m = (z > S.SPACER) & (z < S.SPACER + 100)
+        idx = np.where(ion[m] < 0.5 * S.ND)[0]
+        up = ns(100, gan, bar, eps_c, 0.78, 1.0, 20.0, lam, dsig)[0] - n0
+        lo = ns(100, gan, bar, eps_c, 0.9, 0.78, 20.0, lam, dsig)[0] - n0
+        rows[str(ed)] = {"n2DEG_1e13": n0, "neutral_donors_from_nm": float(z[m][idx[0]]) if len(idx) else None,
+                         "upper_over_lower_sensitivity": abs(up / 0.22) / abs(lo / 0.12)}
+    S.ED = None
+    out["donor_depth_check"] = rows
+    print(json.dumps(rows, indent=1))
+    json.dump(out, open(path, "w"), indent=1)
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["undoped"]:
         undoped()
+    elif sys.argv[1:] == ["donors"]:
+        donors()
     else:
         main()
