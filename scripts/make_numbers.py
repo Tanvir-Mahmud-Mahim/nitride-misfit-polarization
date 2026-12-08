@@ -194,6 +194,14 @@ def extra(out):
     r = np.array(data["ns_300K_1e13cm2"]) / np.array(data["ns_77K_1e13cm2"])
     out["RatioStrainedLo"], out["RatioStrainedHi"] = f(min(r[:4]), 2), f(max(r[:4]), 2)
     out["RatioRelaxLo"], out["RatioRelaxHi"] = f(min(r[4:]), 2), f(max(r[4:]), 2)
+    # pyroelectric bound: a generous 10 uC/(m^2 K) difference between AlN and GaN (measured coefficients are a
+    # few uC/(m^2 K), about 3 for AlN on SiC, Gavrilov et al., Tech. Phys. Lett. 44, 709 (2018)) changes the
+    # Al0.22Ga0.78N/GaN interface charge between 300 and 77 K by at most x * 10e-6 * 223 C/m^2
+    dn = np.array(data["ns_300K_1e13cm2"][:4]) - np.array(data["ns_77K_1e13cm2"][:4])
+    pyro = 0.22 * 10e-6 * (300 - 77) / 1.602176634e-19 * 1e-4            # cm^-2
+    out["PyroMax"] = f(pyro / 1e11, 0)
+    out["PyroObsLo"] = f(min(dn) * 1e13 / 1e12, 1)
+    out["PyroRatio"] = "%d" % math.floor(min(dn) * 1e13 / pyro)
     if os.path.exists(os.path.join(R, "shen_uncertainty.json")):
         U = J("shen_uncertainty.json")
         b = U["phi"]["0.5"]["fit_B"]
