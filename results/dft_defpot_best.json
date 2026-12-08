@@ -10,10 +10,12 @@
   "four-cell layers, 30 Ry": -1.908022883604843,
   "three-cell layers, 30 Ry": -1.9218312573847984
  },
- "a_ct": -3.65902812139971,
+ "a_ct_estimate_from_two_cell_layers": -3.65902812139971,
+ "a_ct_four_cell_both_signs": -3.6141562106285496,
+ "a_ct": -3.6141562106285496,
  "a_ct_range": [
-  -3.18189928746766,
-  -3.9653557764149028
+  -3.1370273766964996,
+  -3.6141562106285496
  ],
  "a_ct_parts": {
   "one sign, two-cell layers, production": -4.945544198574381,
