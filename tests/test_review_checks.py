@@ -388,3 +388,17 @@ def test_core_spread_is_a_lorentzian_convolution():
         assert abs(ft_conv - ft_raw * np.exp(-q * zeta)) < 5e-3 * abs(ft_raw)
         # ... and the analytic transform matches it to the accuracy of the truncated grid
         assert abs(ft_conv - ft_ana * np.exp(-q * zeta)) < 3e-2 * abs(ft_ana)
+
+
+def test_peierls_nabarro_core_width():
+    # Peierls-Nabarro half-widths d/2 to d/(2(1-nu)) for the basal and pyramidal glide planes of GaN:
+    # plane spacings agree with the reciprocal lattice, nu of the Voigt average lies in 0.2 to 0.3, and
+    # the widths stay below the 0.3 nm of the compact-core mobility case
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    w = json.load(open(os.path.join(here, "..", "results", "core_width.json")))
+    assert w["check_spacing_reciprocal_nm"] < 1e-9
+    assert 0.2 < w["poisson_ratio"] < 0.3
+    assert abs(w["planes"]["basal (0001), between Ga-N double layers"]["d_nm"] - 0.5185 / 2) < 1e-9
+    assert 0.05 < w["zeta_min_nm"] < w["zeta_max_nm"] < 0.3
