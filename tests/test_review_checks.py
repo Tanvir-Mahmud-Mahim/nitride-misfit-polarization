@@ -475,3 +475,37 @@ def test_tan2005_cross_check():
     t = d["cross_check_tan2005"]
     assert abs(d["ns_77K_1e13cm2"][i] / t["ns_77K_1e13cm2"] - 1) < 0.02
     assert abs(d["mu_77K_cm2Vs"][i] / t["mu_77K_cm2Vs_about"] - 1) < 0.05
+
+
+def test_interface_dislocations_relax_every_height_equally():
+    # the in-plane strain of a periodic row of edge dislocations, averaged along the row, is the same
+    # at every height on one side of the row and jumps by b / p across it (isotropic Volterra field,
+    # infinite medium): the 2DEG next to the interface and an X-ray average see the same relaxation
+    import numpy as np
+    b, p, nu = 0.32, 110.0, 0.26
+
+    def ux(x, y):
+        th = np.arctan2(y, x)
+        return b / (2 * np.pi) * (th + np.sin(2 * th) / (4 * (1 - nu)))
+
+    def mean_exx(y, n=20000):
+        k = np.arange(-n, n + 1)
+        # u_x(p/2) - u_x(-p/2), summed over the row, divided by p
+        return (ux(p / 2 - k * p, y) - ux(-p / 2 - k * p, y)).sum() / p
+
+    above = [mean_exx(y) for y in (1.0, 10.0, 50.0, 100.0)]
+    below = [mean_exx(-y) for y in (1.0, 10.0, 50.0, 100.0)]
+    assert max(above) - min(above) < 1e-3 * b / p
+    assert max(below) - min(below) < 1e-3 * b / p
+    assert abs(abs(above[0] - below[0]) - b / p) < 1e-3 * b / p
+
+
+def test_depth_profile_frozen_donors():
+    # with donors 20 or 60 meV deep, partly filled at 77 K, the barrier still screens from a few nm up
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    d = json.load(open(os.path.join(here, "..", "results", "depth_profile.json")))["donor_depth_check"]
+    for v in d.values():
+        assert v["neutral_donors_from_nm"] < 15
+        assert v["upper_over_lower_sensitivity"] < 0.01
