@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.30.0 (2026-12)
+
+The other scattering of the relaxed Shen sample, bounded from physics.
+
+- New `scripts/run_mobility_floor.py` (results in `results/mobility_floor.json`). For each Shen sample the
+  model is solved at the measured 77 K density, and the electron profile and the donors not screened by the
+  barrier's own electrons are used to compute the scattering every sample must have: acoustic phonons
+  (deformation potential 8.3 eV, piezoelectric coupling left out) and the barrier's donors limit the relaxed
+  sample to about 37000 cm^2/Vs; alloy disorder (0.5 to 1 eV) changes this little. Check: the same floor lies far
+  above the strained samples' measured 2711 to 3019, and its acoustic part agrees with the Fang-Howard
+  formula (new test).
+- For bare ends to reach 90 percent of the 1108 measured, all scattering beyond this floor would have to be 8 to
+  9 times weaker in the relaxed sample than in its strained siblings. Charged defects scatter more at lower
+  density; interface roughness weakens most, by at most 4.4 times (correlation lengths 0.5 to 5 nm, field of
+  the electrons alone, which makes the drop as large as it can be), and alloy disorder 2.4 to 3.4 times. Even if
+  all of it were roughness, bare ends would allow at most 970 cm^2/Vs, 13 percent below the value measured,
+  just beyond the spread of similar samples. The mobility argument against bare ends thus no longer rests on
+  the unmeasured background alone, though its margin stays modest.
+- Letter: the mobility paragraph states this; several sentences shortened for clarity. Supplemental
+  Material: new paragraph in Sec. S10; script and file names moved out of the text (the README lists the
+  script behind each result); a wrong figure reference in the Hiroki section corrected (Fig. 3(b), not 3(c)).
+- New numbers FloorMuK, FloorBareHi, CleanLo, CleanHi, RoughDropMax, BareBestMu, BareBestBelow.
+- Tests: 59.
+
 ## 1.29.0 (2026-12)
 
 Wording and one caution.
