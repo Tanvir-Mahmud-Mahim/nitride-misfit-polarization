@@ -331,6 +331,21 @@ def test_conduction_band_deformation_potentials():
     assert abs(d["a_cz"]["+0.020"]["gap_change"] / 0.02 + 10.3) < 1.0
     assert -4.0 < d["a_cz"]["a_c_eV"] < 0 and -7.0 < d["a_ct"]["a_c_eV"] < -3.0
     if "a_ct_check_n3" in d:
-        # layers 1.5 times thicker move a_ct by about 0.7 eV (both values are used in the mobility cases)
+        # layers 1.5 times thicker move a_ct by about 0.7 eV
         assert abs(d["a_ct_check_n3"]["a_c_eV"] - d["a_ct"]["a_c_eV"]) < 1.0
         assert -6.0 < d["a_ct_check_n3"]["a_c_eV"] < -3.0
+    pb = os.path.join(here, "..", "results", "dft_defpot_best.json")
+    if os.path.exists(pb):
+        # convergence (scripts/dft_defpot_best.py): along c, four-cell layers and coarser settings change
+        # a_cz by less than 0.1 eV; in the plane the best estimate lies inside its range, the line-up
+        # moves less from three to four cells than from two to three, the k mesh and cutoff matter less
+        # than the thickness, and the one-sign four-cell value is the larger-magnitude end of the range
+        b = json.load(open(pb))
+        assert all(abs(v - b["a_cz"]) < 0.1 for v in b["a_cz_checks"].values())
+        lo, hi = b["a_ct_range"]
+        assert hi <= b["a_ct"] <= lo < 0
+        p = b["a_ct_parts"]
+        assert p["thickness, three to four cells"] < p["thickness, two to four cells"] - p["thickness, three to four cells"]
+        assert abs(p["k mesh (1,2,3) to (2,3,4)"]) < 0.5 * p["thickness, two to four cells"]
+        assert abs(p["cutoff 40 to 30 Ry, two-cell layers"]) < 0.05
+        assert abs(hi - p["one sign, four-cell layers, 30 Ry, k (1,2,3)"]) < 1e-9
