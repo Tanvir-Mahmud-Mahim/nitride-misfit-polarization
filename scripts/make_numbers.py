@@ -411,6 +411,18 @@ def extra(out):
         mb = [x for c in cs for x in c["mobility_bare_with_reference_cm2Vs"]]
         out["AniMuBareLo"] = "%d" % (10 * round(min(mb) / 10))
         out["AniMuBareHi"] = "%d" % (10 * round(max(mb) / 10))
+        # bare ends with no other scattering at all: the lines alone (every case saturates)
+        ml = [c["rows"][-1]["mobility_lines_cm2Vs"] for c in cs]
+        out["LinesBareLo"] = "%d" % (10 * round(min(ml) / 10))
+        out["LinesBareHi"] = "%d" % (10 * round(max(ml) / 10))
+        out["StrainedMuLo"] = "%d" % (10 * round(min(AN["mu_ref_cm2Vs"]) / 10))
+        out["StrainedMuHi"] = "%d" % (10 * round(max(AN["mu_ref_cm2Vs"]) / 10))
+        sp = json.load(open(os.path.join(R, "..", "data", "shen2000_fig3_digitized.json")))
+        idx = [i for i, t in enumerate(sp["spacer_nm"]) if 10 <= t <= 30]          # strained, donors farther away
+        out["SpacerMuLo"] = "%d" % (10 * round(min(sp["mu_77K_cm2Vs"][i] for i in idx) / 10))
+        out["SpacerMuHi"] = "%d" % (10 * round(max(sp["mu_77K_cm2Vs"][i] for i in idx) / 10))
+        out["SpacerNLo"] = f(min(sp["ns_77K_1e13cm2"][i] for i in idx), 2)
+        out["SpacerNHi"] = f(max(sp["ns_77K_1e13cm2"][i] for i in idx), 2)
         out["AniCoreEdge"] = f(AN["core_charge_e_per_nm"]["a_edge_anisotropic"], 2)
         ck = AN["checks"]
         def sci(x):
