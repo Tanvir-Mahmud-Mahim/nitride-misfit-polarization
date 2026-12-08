@@ -1,0 +1,229 @@
+{
+ "description": "Scattering the relaxed Shen sample cannot avoid, and what it leaves for bare-end lines.",
+ "T_K": 77.0,
+ "Xi_eV": [
+  8.3,
+  9.1
+ ],
+ "U_alloy_eV": [
+  0.5,
+  1.0
+ ],
+ "N_GaN_background_cm3": 4.47e+16,
+ "samples": {
+  "25": {
+   "ns_1e13cm2": 1.302,
+   "mu_measured_cm2Vs": 2727,
+   "extra_sheet_Cm2": 0.002369863584786888,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 1230266.8393481195,
+    "GaN background donors": 450380.7856709251,
+    "acoustic, Xi = 8.3 eV": 37195.70958822871,
+    "acoustic, Xi = 9.1 eV": 30943.272956564146,
+    "alloy, U = 0.5 eV": 160364.80961719097,
+    "alloy, U = 1.0 eV": 40091.20240429774,
+    "roughness, L = 0.5 nm": 325.90414428943586,
+    "roughness, L = 1.0 nm": 129.1039871279679,
+    "roughness, L = 2.0 nm": 157.36039367252343,
+    "roughness, L = 3.0 nm": 371.23288026247104,
+    "roughness, L = 5.0 nm": 1188.47316306518
+   },
+   "floor_cm2Vs": 36104.14217826232,
+   "floor_with_alloy_cm2Vs": [
+    29469.459850515785,
+    18996.678598045986
+   ],
+   "floor_with_GaN_background_cm2Vs": 33424.698257581855,
+   "penetration_into_barrier": 0.1344864215598589,
+   "kF_per_nm": 0.9044726236845326
+  },
+  "35": {
+   "ns_1e13cm2": 1.132,
+   "mu_measured_cm2Vs": 2899,
+   "extra_sheet_Cm2": -0.0007675216810427247,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 1206296.6317986455,
+    "GaN background donors": 368432.17488325556,
+    "acoustic, Xi = 8.3 eV": 37727.88876307197,
+    "acoustic, Xi = 9.1 eV": 31385.995132085845,
+    "alloy, U = 0.5 eV": 199812.52196332358,
+    "alloy, U = 1.0 eV": 49953.130490830896,
+    "roughness, L = 0.5 nm": 433.4497329557118,
+    "roughness, L = 1.0 nm": 162.2253972784311,
+    "roughness, L = 2.0 nm": 168.95255140267875,
+    "roughness, L = 3.0 nm": 381.4329091745221,
+    "roughness, L = 5.0 nm": 1255.3648631576723
+   },
+   "floor_cm2Vs": 36583.704249831004,
+   "floor_with_alloy_cm2Vs": [
+    30922.161178359467,
+    21117.834477149896
+   ],
+   "floor_with_GaN_background_cm2Vs": 33279.22290578148,
+   "penetration_into_barrier": 0.11841926316675408,
+   "kF_per_nm": 0.8433602888284041
+  },
+  "50": {
+   "ns_1e13cm2": 1.214,
+   "mu_measured_cm2Vs": 3019,
+   "extra_sheet_Cm2": 0.0007114821798633831,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 1723098.884825443,
+    "GaN background donors": 407234.7866103835,
+    "acoustic, Xi = 8.3 eV": 37462.210726673125,
+    "acoustic, Xi = 9.1 eV": 31164.976415414952,
+    "alloy, U = 0.5 eV": 178469.89816361107,
+    "alloy, U = 1.0 eV": 44617.47454090277,
+    "roughness, L = 0.5 nm": 375.62614071240864,
+    "roughness, L = 1.0 nm": 144.50450727570635,
+    "roughness, L = 2.0 nm": 162.67211913736983,
+    "roughness, L = 3.0 nm": 376.50929762932634,
+    "roughness, L = 5.0 nm": 1221.6546329725763
+   },
+   "floor_cm2Vs": 36665.06870412404,
+   "floor_with_alloy_cm2Vs": [
+    30416.30643804096,
+    20126.126768883994
+   ],
+   "floor_with_GaN_background_cm2Vs": 33636.62152852028,
+   "penetration_into_barrier": 0.1264884868138007,
+   "kF_per_nm": 0.8733720262818142
+  },
+  "65": {
+   "ns_1e13cm2": 1.059,
+   "mu_measured_cm2Vs": 2711,
+   "extra_sheet_Cm2": -0.002091668573471876,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 1070703.8158009753,
+    "GaN background donors": 335254.0938528946,
+    "acoustic, Xi = 8.3 eV": 38019.39050384291,
+    "acoustic, Xi = 9.1 eV": 31628.49670099914,
+    "alloy, U = 0.5 eV": 223056.24910823713,
+    "alloy, U = 1.0 eV": 55764.06227705928,
+    "roughness, L = 0.5 nm": 497.3205405331365,
+    "roughness, L = 1.0 nm": 181.59637882095117,
+    "roughness, L = 2.0 nm": 175.93374168205216,
+    "roughness, L = 3.0 nm": 385.803993982929,
+    "roughness, L = 5.0 nm": 1287.4492093885385
+   },
+   "floor_cm2Vs": 36715.66199336894,
+   "floor_with_alloy_cm2Vs": [
+    31526.340985201703,
+    22139.063217302166
+   ],
+   "floor_with_GaN_background_cm2Vs": 33091.60435313309,
+   "penetration_into_barrier": 0.11114280360220301,
+   "kF_per_nm": 0.8157139964658682
+  },
+  "75": {
+   "ns_1e13cm2": 0.749,
+   "mu_measured_cm2Vs": 1016,
+   "extra_sheet_Cm2": -0.007710188824504432,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 496189.3672407769,
+    "GaN background donors": 208569.50109277928,
+    "acoustic, Xi = 8.3 eV": 40078.7753288642,
+    "acoustic, Xi = 9.1 eV": 33341.707914568964,
+    "alloy, U = 0.5 eV": 409318.62708440545,
+    "alloy, U = 1.0 eV": 102329.65677110136,
+    "roughness, L = 0.5 nm": 1030.5474330578681,
+    "roughness, L = 1.0 nm": 338.2724393855378,
+    "roughness, L = 2.0 nm": 233.57883525112547,
+    "roughness, L = 3.0 nm": 411.07522792819265,
+    "roughness, L = 5.0 nm": 1447.6446018675053
+   },
+   "floor_cm2Vs": 37083.430082054256,
+   "floor_with_alloy_cm2Vs": [
+    34002.84215784177,
+    27219.357650324153
+   ],
+   "floor_with_GaN_background_cm2Vs": 31485.366260573217,
+   "penetration_into_barrier": 0.0788315897258939,
+   "kF_per_nm": 0.6860106263810722
+  },
+  "100": {
+   "ns_1e13cm2": 0.645,
+   "mu_measured_cm2Vs": 1108,
+   "extra_sheet_Cm2": -0.009587023996422944,
+   "mobility_by_mechanism_cm2Vs": {
+    "remote donors": 392282.65970086725,
+    "GaN background donors": 171274.5915383929,
+    "acoustic, Xi = 8.3 eV": 41253.39974519025,
+    "acoustic, Xi = 9.1 eV": 34318.883087141134,
+    "alloy, U = 0.5 eV": 539828.9625681902,
+    "alloy, U = 1.0 eV": 134957.24064204755,
+    "roughness, L = 0.5 nm": 1421.0616988709885,
+    "roughness, L = 1.0 nm": 449.7715799785236,
+    "roughness, L = 2.0 nm": 274.1442432558035,
+    "roughness, L = 3.0 nm": 429.2205338780976,
+    "roughness, L = 5.0 nm": 1507.669369826442
+   },
+   "floor_cm2Vs": 37327.906228662556,
+   "floor_with_alloy_cm2Vs": [
+    34913.70541299789,
+    29240.31070041038
+   ],
+   "floor_with_GaN_background_cm2Vs": 30648.347746233492,
+   "penetration_into_barrier": 0.06755100196992904,
+   "kF_per_nm": 0.6366046279387886
+  }
+ },
+ "check_floor_below_measured_scattering_strained": true,
+ "bare_lines_with_floor_cm2Vs": {
+  "floor": [
+   525.7968668641971,
+   1036.8375047405018
+  ],
+  "floor + alloy (U low)": [
+   525.2852356804665,
+   1034.8498915264815
+  ],
+  "floor + alloy (U high)": [
+   523.7562989061158,
+   1028.9325133917155
+  ]
+ },
+ "bare_lines_alone_cm2Vs": [
+  533.309,
+  1066.46
+ ],
+ "target_cm2Vs": 997.2,
+ "extra_mobility_strained_cm2Vs": {
+  "25": 2949.803047675041,
+  "35": 3148.4960602197407,
+  "50": 3289.8893297505165,
+  "65": 2927.1327467814026
+ },
+ "extra_mobility_relaxed_allowed_min_cm2Vs": 26084.748939071218,
+ "factor_cleaner_needed": [
+  7.928761828912132,
+  8.911365214902984
+ ],
+ "roughness_drop_factor_by_L": {
+  "0.5": [
+   2.857436166516639,
+   4.360367070413631
+  ],
+  "1.0": [
+   2.476765136500797,
+   3.4837931034051635
+  ],
+  "2.0": [
+   1.5582243669394444,
+   1.7421425865666957
+  ],
+  "3.0": [
+   1.1125352266236253,
+   1.156202903079673
+  ],
+  "5.0": [
+   1.1710515326212325,
+   1.2685767055421144
+  ]
+ },
+ "roughness_drop_factor_max": 4.360367070413631,
+ "bare_ends_best_case_cm2Vs": [
+  507.2060662505244,
+  966.9483729731022
+ ]
+}
