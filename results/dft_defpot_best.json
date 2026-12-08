@@ -1,0 +1,31 @@
+{
+ "description": "Best estimate of the conduction-band deformation potentials from the convergence runs.",
+ "delta": 0.02,
+ "a_cz": -1.9491922784682036,
+ "a_cz_range": [
+  -0.991176446021258,
+  -2.9072081109151604
+ ],
+ "a_cz_checks": {
+  "four-cell layers, 30 Ry": -1.908022883604843,
+  "three-cell layers, 30 Ry": -1.9218312573847984
+ },
+ "a_ct": -3.65902812139971,
+ "a_ct_range": [
+  -3.18189928746766,
+  -3.9653557764149028
+ ],
+ "a_ct_parts": {
+  "one sign, two-cell layers, production": -4.945544198574381,
+  "one sign, two-cell layers, 30 Ry, k (1,2,3)": -4.925054557662101,
+  "both signs, two-cell layers, 30 Ry, k (1,2,3)": -4.618726902646908,
+  "one sign, three-cell layers, production": -4.25533295788354,
+  "one sign, four-cell layers, 30 Ry, k (1,2,3)": -3.9653557764149028,
+  "one sign, two-cell layers, 30 Ry, k (2,3,4)": -4.763176203885022,
+  "second-order part removed by both signs": 0.30632765501519277,
+  "thickness, two to four cells": 0.959698781247198,
+  "thickness, three to four cells": 0.3152504801549716,
+  "k mesh (1,2,3) to (2,3,4)": 0.1618783537770785,
+  "cutoff 40 to 30 Ry, two-cell layers": 0.020489640912280116
+ }
+}
