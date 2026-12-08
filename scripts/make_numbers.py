@@ -444,6 +444,13 @@ def extra(out):
         out["CompEdgeAttrK"] = "%d" % round(pick(atE, 0.24) / 1000)
         out["CompEdgeAttrM"] = "%d" % math.floor(pick(atE, 0.24) / 1e6)
         out["CompEdgeRep"] = "%d" % (10 * round(pick(reE, 0.32) / 10))
+    if os.path.exists(os.path.join(R, "crack_share.json")):             # part of the relaxation from cracks
+        CS = J("crack_share.json")
+        d = {round(x["phi"], 2): x for x in CS["density"]}
+        out["CrackFracTwenty"], out["CrackSigTwenty"] = f(d[0.2]["fraction_of_bare"], 2), f(d[0.2]["sigma"], 2)
+        out["CrackBareSigTwenty"] = f(d[0.2]["bare_ends_sigma_away"], 1)
+        out["CrackBareSigThirty"] = f(d[0.3]["bare_ends_sigma_away"], 1)
+        out["CrackPhiMax"] = f(CS["phi_max_bare_excluded_min"], 2)
     if os.path.exists(os.path.join(R, "core_width.json")):              # Peierls-Nabarro core widths
         CW = J("core_width.json")
         out["CoreZetaLo"], out["CoreZetaHi"] = f(CW["zeta_min_nm"], 2), f(CW["zeta_max_nm"], 2)
