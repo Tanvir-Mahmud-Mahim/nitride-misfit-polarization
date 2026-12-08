@@ -481,6 +481,14 @@ def extra(out):
             out["DepUndoped"] = "%d" % math.ceil(100 * DP["undoped_85nm"]["largest_difference_over_relaxation_change"])
         if os.path.exists(os.path.join(R, "crack_share.json")):
             out["MobBareR"] = f(DP["R_xray"] * (1 - J("crack_share.json")["phi_max_bare_excluded_min"]), 2)
+    if os.path.exists(os.path.join(R, "crack_spacing.json")):           # cracks needed to lower r1
+        CS2 = J("crack_spacing.json")["cases"]
+        b = CS2["density needs for bare ends"]
+        out["CrackSpBareLo"], out["CrackSpBareHi"] = f(b["spacing_one_family_um"], 1), f(b["spacing_three_families_um"], 1)
+        m = CS2["mobility limit for bare ends"]
+        out["CrackSpMobLo"], out["CrackSpMobHi"] = f(m["spacing_one_family_um"], 1), f(m["spacing_three_families_um"], 1)
+        s6 = CS2["r1 = 0.6"]
+        out["CrackSpSixLo"], out["CrackSpSixHi"] = f(s6["spacing_one_family_um"], 1), f(s6["spacing_three_families_um"], 1)
     if os.path.exists(os.path.join(R, "core_width.json")):              # Peierls-Nabarro core widths
         CW = J("core_width.json")
         out["CoreZetaLo"], out["CoreZetaHi"] = f(CW["zeta_min_nm"], 2), f(CW["zeta_max_nm"], 2)
