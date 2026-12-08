@@ -1,0 +1,26 @@
+{
+ "description": "How wide is the core of a misfit dislocation in GaN? A Peierls-Nabarro estimate.",
+ "voigt_bulk_GPa": 210.22222222222223,
+ "voigt_shear_GPa": 121.23333333333333,
+ "poisson_ratio": 0.25814603005718845,
+ "planes": {
+  "basal (0001), between Ga-N double layers": {
+   "d_nm": 0.25925,
+   "zeta_screw_nm": 0.129625,
+   "zeta_edge_nm": 0.17473115363929723
+  },
+  "pyramidal {1-101}": {
+   "d_nm": 0.2437540805298557,
+   "zeta_screw_nm": 0.12187704026492785,
+   "zeta_edge_nm": 0.1642871039354594
+  },
+  "pyramidal {11-22}": {
+   "d_nm": 0.1358176000892466,
+   "zeta_screw_nm": 0.0679088000446233,
+   "zeta_edge_nm": 0.09153930934663367
+  }
+ },
+ "zeta_min_nm": 0.0679088000446233,
+ "zeta_max_nm": 0.17473115363929723,
+ "check_spacing_reciprocal_nm": 5.551115123125783e-17
+}
