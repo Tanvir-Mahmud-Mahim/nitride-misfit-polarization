@@ -423,3 +423,20 @@ def test_crack_share_of_relaxation():
     mu = max(1 / ((1 - p) / mb + 1 / mr) for mr in a["mu_ref_cm2Vs"])
     assert abs(mu - a["mu_cm2Vs"]) < 1.0
     assert 0.3 < c["phi_max_bare_excluded_min"] < 0.5
+
+
+def test_gan_template_strain():
+    # a compressed GaN under the Shen barriers shrinks the mismatch: e_s = 0 reproduces the main fit,
+    # the estimated fraction of the bare-end charge grows monotonically with the compression, and the
+    # equivalent shortening of the lines for the mobility is 1 - eps_c(e_s) / eps_c(0)
+    import json
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    g = json.load(open(os.path.join(here, "..", "results", "gan_strain.json")))
+    assert g["check_e0_vs_uncertainty_fit"] < 1e-6
+    cs = sorted(g["cases"], key=lambda c: -c["e_s"])
+    fr = [c["fraction_of_bare"] for c in cs]
+    assert all(a < b for a, b in zip(fr, fr[1:]))
+    for c in cs:
+        assert abs(c["equivalent_crack_share"] - (1 - c["eps_c"] / g["eps_c_relaxed_GaN"])) < 1e-12
+    assert -0.0014 < g["kisielowski_strain"] < -0.0011
