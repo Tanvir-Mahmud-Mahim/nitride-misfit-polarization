@@ -542,3 +542,18 @@ def test_mobility_floor():
     assert c["factor_cleaner_needed"][0] > c["roughness_drop_factor_max"]
     assert max(c["bare_ends_best_case_cm2Vs"]) < c["target_cm2Vs"] < s["mu_measured_cm2Vs"]
     assert np.isclose(c["target_cm2Vs"], 0.9 * s["mu_measured_cm2Vs"])
+
+
+def test_hall_check():
+    # Hall factor of mirror-reflecting line networks: exactly 1 for isotropic scattering and one family,
+    # within 3 percent of 1 otherwise; small energy-spread correction; bounded effect on the estimate
+    c = json.load(open(os.path.join(ROOT, "results", "hall_check.json")))
+    assert abs(c["check_isotropic"] - 1) < 1e-4
+    assert abs(c["anisotropy"]["one family"]["with_other_scattering"] - 1) < 1e-4
+    for v in c["anisotropy"].values():
+        assert 0.97 < v["lines_only"] <= 1.0001 and 0.99 < v["with_other_scattering"] <= 1.0001
+    assert 1.0 < c["thermal_factor_relaxed"] < 1.01
+    for s in c["subbands"].values():
+        assert 0.05 < s["second_subband_share"] < 0.2
+        assert s["hall_over_true_mu2_over_mu1_0.3"] < s["hall_over_true_mu2_over_mu1_0.5"] <= 1.0 + 1e-12
+    assert -0.02 < c["fraction_shift_range"][0] <= c["fraction_shift_range"][1] < 0.1
