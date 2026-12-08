@@ -9,7 +9,7 @@ A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.19.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.20.0)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at
@@ -59,17 +59,19 @@ kind of misfit dislocation reported in nitrides (`scripts/run_line_aniso.py`). H
 far strain moves the conduction band itself (published values are for the band
 gap) was computed with DFT (`scripts/dft_defpot.py`): -1.9 eV per unit strain
 along c (-1.0 to -2.9 eV, from where the interface of the polar superlattice is
-placed) and -4.3 to -4.9 eV in the plane (layers three or two cells thick). In relaxed AlGaN/GaN the dislocations are of
+placed; within 0.04 eV for layers four cells thick) and -3.7 eV in the plane (-3.2 to -4.0 eV;
+both signs of strain and layers up to four cells thick, `scripts/dft_defpot_best.py`; one sign with
+two-cell layers gave -4.9 eV). In relaxed AlGaN/GaN the dislocations are often of
 the a + c kind (Floro et al. 2004): their Burgers vector has, besides the
 in-plane part that relieves the misfit, a part c along the c axis, which adds no
 bare-end charge but strains the GaN strongly. Without any charge these lines
 would already limit the 77 K mobility of the relaxed Shen sample to about
-2900 cm^2/Vs (pure edge lines about 131000), so their strain explains much of its
+3100 cm^2/Vs (pure edge lines about 149000), so their strain explains much of its
 drop and the kind of dislocation, more than its charge, sets the mobility of relaxed
 layers. Their charge is at
-most 0.32 of the bare-end charge (most likely 0.04 to 0.15), consistent with the
+most 0.32 of the bare-end charge (most likely 0.06 to 0.16), consistent with the
 estimate from the electron density. Over all kinds of line (pure edge, split, 60
-and 30 degree basal) the mobility gives 0.04 to 0.50, and bare ends stay excluded.
+and 30 degree basal) the mobility gives 0.06 to 0.49, and bare ends stay excluded.
 If the line charge sits on core sites filled at random, the extra scattering
 lowers the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
 piezoelectric constant e15 that the strain needs was computed with DFT
@@ -152,7 +154,8 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_line_nonlinear.py` | The exact line scattering with nonlinear (Thomas-Fermi) screening, which empties a strip around strong lines, and with the thermal spread of electron energies; lines that repel and lines that attract electrons |
 | `scripts/dft_e15.py` | Shear piezoelectric constant e15 (proper, relaxed ions) and shear stiffness C44 of GaN and AlN from Berry-phase DFT, with symmetry checks and a comparison of d15 = e15/C44 with measured values (about 1 hour on two cores) |
 | `scripts/run_line_strain.py` | The strain field of each misfit dislocation (deformation potential and piezoelectric charge, isotropic elasticity) added to its charge in the exact line scattering; checks of the strain transforms and of the piezoelectric potential; mobility limits for the Shen sample over the uncertain constants, and the compressed-film test |
-| `scripts/dft_defpot.py` | Absolute deformation potentials of the GaN conduction band (and valence band) from strained/unstrained superlattices and bulk cells (Van de Walle and Martin method), about 2 hours on two cores |
+| `scripts/dft_defpot.py` | Absolute deformation potentials of the GaN conduction band (and valence band) from strained/unstrained superlattices and bulk cells (Van de Walle and Martin method), about 2 hours on two cores; options NX, NZ (layer thickness), KXX (k mesh), XBOTH (both signs along x) and CHEAP (30 Ry, for convergence runs) |
+| `scripts/dft_defpot_best.py` | Combines the convergence runs into the in-plane value used (both signs, layers up to four cells), with its range |
 | `scripts/run_line_aniso.py` | The same with the strain of hexagonal GaN, for each kind of misfit dislocation (pure edge, a + c, split a + c with a stacking fault, 60 and 30 degree basal), and with a direction-dependent dielectric constant; checks against the isotropic field, the Burgers circuit, equilibrium, the closed-form stress of an orthotropic crystal and an FFT |
 | `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
@@ -213,6 +216,15 @@ python3 scripts/run_line_nonlinear.py   # about 8 minutes
 python3 scripts/dft_e15.py   # about 1 hour (Quantum ESPRESSO)
 python3 scripts/run_line_strain.py   # about 15 minutes
 python3 scripts/dft_defpot.py   # about 2 hours (Quantum ESPRESSO)
+# convergence runs (about 8 hours on two cores), then the value used
+NX=3 ONLY=xx python3 scripts/dft_defpot.py   # production settings, three-cell layers
+CHEAP=1 ONLY=zz python3 scripts/dft_defpot.py
+CHEAP=1 NZ=4 ONLY=zz python3 scripts/dft_defpot.py
+CHEAP=1 ONLY=xx KXX=1,2,3 python3 scripts/dft_defpot.py
+CHEAP=1 ONLY=xx KXX=2,3,4 python3 scripts/dft_defpot.py
+CHEAP=1 ONLY=xx KXX=1,2,3 XBOTH=1 python3 scripts/dft_defpot.py
+CHEAP=1 ONLY=xx KXX=1,2,3 NX=4 python3 scripts/dft_defpot.py
+python3 scripts/dft_defpot_best.py
 python3 scripts/run_line_aniso.py   # about 50 minutes
 python3 scripts/run_line_discrete.py
 python3 scripts/run_shen_donors.py   # about 10 minutes

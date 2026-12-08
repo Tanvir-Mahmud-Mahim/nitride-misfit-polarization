@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.20.0 (2026-12)
+
+Convergence of the conduction-band deformation potentials, and the mobility results with the converged
+in-plane value. The conclusions do not change.
+
+- `scripts/dft_defpot.py`: options KXX (k mesh of the in-plane superlattice), XBOTH (both signs of
+  in-plane strain) and CHEAP (30 Ry and coarser k meshes; runs in `dft/runs/defpot_cheap`, results in
+  `results/dft_defpot_convergence.json`). The self-consistency threshold stays 1e-8 Ry in every mode.
+- Along c: layers four cells thick and the coarser settings change a_cz by at most 0.04 eV
+  (-1.95 production, -1.92 and -1.91 at 30 Ry with three- and four-cell layers).
+- In the plane: the cutoff matters little (0.02 eV), the k mesh more ((1,1,2) is 0.8 eV off; (1,2,3)
+  to (2,3,4) moves a_ct by 0.16 eV), the second-order part of one sign of strain is 0.3 eV, and the
+  line-up still moves with the thickness of the layers (-4.9, -4.3, -4.0 eV for two, three and four
+  cells, one sign). `scripts/dft_defpot_best.py` (new, `results/dft_defpot_best.json`) combines them:
+  a_ct = -3.7 eV (-3.2 to -4.0).
+- `scripts/run_line_aniso.py`: a_ct = -3.7 eV is the baseline, with the ends of its range as cases
+  (they replace the "thicker layers" cases); the band-gap-corrected set becomes (-3.56, -4.46).
+  New values: a + c lines without charge limit the mobility to about 3100 cm^2/Vs (2500 to 4800 over
+  the cases; pure edge about 149000); a + c lines carry 0.06 to 0.16 of the bare-end charge (at most
+  0.32), all kinds 0.06 to 0.49 (at most 0.56); bare ends still give 450 to 790 cm^2/Vs against 1108
+  measured. Under a compressed film neutral a + c lines give 1120, bound charge (0.64 e/nm) 2300,
+  trapped electrons (0.84 e/nm) 1070.
+- `scripts/run_line_discrete.py` rerun: separate charges still lower the estimate by at most 0.02.
+- `tests/test_review_checks.py`: the deformation-potential test checks the convergence runs.
+
 ## 1.19.0 (2026-12)
 
 Convergence check of the in-plane deformation potential, two more mobility cases, and two cautions.
