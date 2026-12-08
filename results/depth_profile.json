@@ -1,0 +1,84 @@
+{
+ "description": "Which part of the relaxed Shen barrier do the electrons feel?",
+ "n_measured_1e13": 0.645,
+ "R_xray": 0.78,
+ "free_electrons_start": {
+  "strained, 50 nm": {
+   "n2DEG_1e13": 1.1783469700910976,
+   "free_electrons_from_nm": 4.1000000000000085
+  },
+  "relaxed, 100 nm, fitted charge": {
+   "n2DEG_1e13": 0.6450000000064292,
+   "free_electrons_from_nm": 9.600000000000009
+  },
+  "relaxed, neutral lines": {
+   "n2DEG_1e13": 0.8417742035978666,
+   "free_electrons_from_nm": 7.6000000000000085
+  },
+  "relaxed, bare ends": {
+   "n2DEG_1e13": 0.22654497165559687,
+   "free_electrons_from_nm": 13.900000000000006
+  }
+ },
+ "split_height_nm": 20.0,
+ "change_with_upper_relaxation_1e13": {
+  "0.4": 0.00014165248209974113,
+  "1.0": -0.0003496426385064533
+ },
+ "change_with_lower_relaxation_1e13": {
+  "0.6": 0.12328980057711059,
+  "0.9": -0.08232994465476906
+ },
+ "change_with_uniform_relaxation_1e13": {
+  "0.6": 0.12344010236657033,
+  "0.9": -0.08240250490720358
+ },
+ "upper_over_lower_sensitivity": 0.0023164617352505177,
+ "relaxation_needed_near_interface": {
+  "bare ends": {
+   "n_at_R1_1e13": 3.539204529445783e-08,
+   "R_needed": 0.43707037011086597
+  },
+  "neutral lines": {
+   "n_at_R1_1e13": 0.7466568082029001,
+   "R_needed": null
+  }
+ },
+ "fits": [
+  {
+   "R_near_interface": 0.6,
+   "fraction_of_bare": 0.5796510173999894,
+   "sigma": 0.26845209755930305,
+   "bare_ends_sigma_away": 1.5658249140972067
+  },
+  {
+   "R_near_interface": 0.78,
+   "fraction_of_bare": 0.319406638533058,
+   "sigma": 0.2012691754990019,
+   "bare_ends_sigma_away": 3.3815081707348527
+  },
+  {
+   "R_near_interface": 0.9,
+   "fraction_of_bare": 0.2037424396680984,
+   "sigma": 0.17276827092815591,
+   "bare_ends_sigma_away": 4.608818251489117
+  },
+  {
+   "R_near_interface": 1.0,
+   "fraction_of_bare": 0.12856072814417654,
+   "sigma": 0.15462572994255142,
+   "bare_ends_sigma_away": 5.635797303460375
+  }
+ ],
+ "check_vs_uncertainty_fit": 0.0,
+ "undoped_85nm": {
+  "n2DEG_1e13": {
+   "uniform 0.5": 1.0119247103277247,
+   "0.3 below, 0.7 above": 1.006361487165977,
+   "0.1 below, 0.9 above": 1.0008817920517623,
+   "strained": 1.3899419229027445
+  },
+  "Lambda_e_per_nm": -0.8464261037860277,
+  "largest_difference_over_relaxation_change": 0.02921273928438071
+ }
+}
