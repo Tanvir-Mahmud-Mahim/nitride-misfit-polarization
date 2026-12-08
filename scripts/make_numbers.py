@@ -444,6 +444,10 @@ def extra(out):
         out["CompEdgeAttrK"] = "%d" % round(pick(atE, 0.24) / 1000)
         out["CompEdgeAttrM"] = "%d" % math.floor(pick(atE, 0.24) / 1e6)
         out["CompEdgeRep"] = "%d" % (10 * round(pick(reE, 0.32) / 10))
+    if os.path.exists(os.path.join(R, "core_width.json")):              # Peierls-Nabarro core widths
+        CW = J("core_width.json")
+        out["CoreZetaLo"], out["CoreZetaHi"] = f(CW["zeta_min_nm"], 2), f(CW["zeta_max_nm"], 2)
+        out["CoreNu"] = f(CW["poisson_ratio"], 2)
     if os.path.exists(os.path.join(R, "line_discrete.json")):           # lines made of separate charges
         DC = J("line_discrete.json")
         mus = [r["mobility_random_filling_cm2Vs"] for c in DC["cases"] for r in c["rows"]
