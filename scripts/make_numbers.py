@@ -453,14 +453,29 @@ def extra(out):
         out["CrackPhiMax"] = f(CS["phi_max_bare_excluded_min"], 2)
     if os.path.exists(os.path.join(R, "gan_strain.json")):              # GaN under the barriers compressed
         GS = J("gan_strain.json")
-        cs = {round(c["e_s"] * 1e5): c for c in GS["cases"]}
-        for key, k in (("One", -100), ("Typ", -125), ("Two", -200)):
-            out["GanFrac" + key] = f(cs[k]["fraction_of_bare"], 2)
-            out["GanSig" + key] = f(cs[k]["sigma"], 2)
-            out["GanBare" + key] = f(cs[k]["bare_ends_sigma_away"], 1)
-        out["GanPhiTyp"] = f(cs[-125]["equivalent_crack_share"], 2)
-        out["GanPhiOne"] = f(cs[-100]["equivalent_crack_share"], 2)
         out["GanStrainTyp"] = f(-100 * GS["kisielowski_strain"], 2)
+        out["GanShenChange"] = "%.0e" % max(GS["max_change_of_fraction_with_shen_definition"], 1e-9)
+        alt = [c for c in GS["cases"] if c["definition"] != "Shen definition"][0]
+        out["GanOtherDefFrac"] = f(alt["fraction_of_bare"], 2)
+    if os.path.exists(os.path.join(R, "depth_profile.json")):           # where the 2DEG feels the relaxation
+        DP = J("depth_profile.json")
+        out["DepFree"] = "%d" % round(DP["free_electrons_start"]["relaxed, 100 nm, fitted charge"]["free_electrons_from_nm"])
+        st = [v["free_electrons_from_nm"] for k, v in DP["free_electrons_start"].items() if k.startswith("relaxed")]
+        out["DepFreeLo"], out["DepFreeHi"] = "%d" % math.floor(min(st)), "%d" % math.ceil(max(st))
+        out["DepSplit"] = "%d" % (DP["split_height_nm"] + 3)        # above the interface: 3 nm spacer + h
+        out["DepUpper"] = f(100 * DP["upper_over_lower_sensitivity"], 1)
+        nn = DP["relaxation_needed_near_interface"]["neutral lines"]["n_at_R1_1e13"]
+        out["DepNeutralFull"] = f(nn, 2)
+        out["DepNeutralExcess"] = "%d" % round(100 * (nn / DP["n_measured_1e13"] - 1))
+        out["DepBareR"] = f(DP["relaxation_needed_near_interface"]["bare ends"]["R_needed"], 2)
+        fr = {round(x["R_near_interface"], 2): x for x in DP["fits"]}
+        for key, k in (("Six", 0.6), ("Nine", 0.9), ("One", 1.0)):
+            out["DepFrac" + key], out["DepSig" + key] = f(fr[k]["fraction_of_bare"], 2), f(fr[k]["sigma"], 2)
+        out["DepBareSigSix"] = f(fr[0.6]["bare_ends_sigma_away"], 1)
+        if "undoped_85nm" in DP:
+            out["DepUndoped"] = "%d" % math.ceil(100 * DP["undoped_85nm"]["largest_difference_over_relaxation_change"])
+        if os.path.exists(os.path.join(R, "crack_share.json")):
+            out["MobBareR"] = f(DP["R_xray"] * (1 - J("crack_share.json")["phi_max_bare_excluded_min"]), 2)
     if os.path.exists(os.path.join(R, "core_width.json")):              # Peierls-Nabarro core widths
         CW = J("core_width.json")
         out["CoreZetaLo"], out["CoreZetaHi"] = f(CW["zeta_min_nm"], 2), f(CW["zeta_max_nm"], 2)
@@ -545,15 +560,6 @@ def extra(out):
         v = sorted(a3[c]["neutral"]["relaxed_cm2"] / 1e13 for c in ("PBEsol", "HSE"))
         out["AlThirtyNeutralLo"], out["AlThirtyNeutralHi"] = f(v[0], 1), f(v[1], 1)
         out["FzeroHSE"] = f(a3["HSE"]["f_zero_relaxed"], 2)
-        # fully relaxed Al0.3Ga0.7N/GaN with the larger estimate of a compressed GaN under the Shen
-        # barriers (results/gan_strain*.json): the charge is linear in the fraction f of bare ends
-        if os.path.exists(os.path.join(R, "gan_strain_hse.json")) and os.path.exists(os.path.join(R, "gan_strain.json")):
-            fp = [c for c in J("gan_strain.json")["cases"] if abs(c["e_s"] + 0.00125) < 1e-9][0]["fraction_of_bare"]
-            fh = [c for c in J("gan_strain_hse.json")["cases"] if abs(c["e_s"] + 0.00125) < 1e-9][0]["fraction_of_bare"]
-            out["GanFracTypHSE"] = f(fh, 2)
-            for cname, fr, key in (("PBEsol", fp, "AlThirtyGanPBE"), ("HSE", fh, "AlThirtyGanHSE")):
-                sn, sb = a3[cname]["neutral"]["relaxed_cm2"], a3[cname]["bare ends"]["relaxed_cm2"]
-                out[key] = "%+.1f" % ((sn + fr * (sb - sn)) / 1e13)
         out["FzeroPBE"] = f(a3["PBEsol"]["f_zero_relaxed"], 2)
         eo = P["odd_even_Al0.30"]
         v = sorted(abs(eo[c]["sum_trapped_C_m2"]) for c in ("PBEsol", "HSE"))

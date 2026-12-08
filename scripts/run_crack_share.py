@@ -16,6 +16,10 @@ results/line_aniso.json this script finds (i) the charge the measured drop then 
 largest phi for which bare ends still lower the mobility below the measured value, with the scattering
 of the strained samples added as in the Letter.
 
+If the cracks instead leave the barrier next to the interface strained, the 2DEG of the doped Shen
+barrier sees less of the relaxation too (scripts/run_depth_profile.py, fits with the relaxation next to
+the interface as a parameter). The mobility part below holds either way.
+
 Outputs results/crack_share.json.
 """
 
