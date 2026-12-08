@@ -101,7 +101,11 @@ cannot be avoided: acoustic phonons and the barrier's donors alone limit its 77 
 cm^2/Vs. For bare ends to reach 90 percent of the measured 1108, all other scattering would have to be 8 to 9
 times weaker than in the strained samples; charged defects scatter more at lower density, and interface
 roughness, which weakens most, weakens at most 4.4 times, leaving bare ends at most 970
-(`scripts/run_mobility_floor.py`). If the line charge sits on core sites filled at random, the extra scattering
+(`scripts/run_mobility_floor.py`). The Hall densities used as electron densities hold within a few percent:
+mirror-like reflection by the line networks gives a Hall factor of 0.993 to 0.997, and a second subband
+(8 to 13 percent of the electrons in the model, as Shubnikov-de Haas data on same-recipe samples suggest)
+lowers Hall densities by at most 6 percent; together they raise the estimate by at most 0.07 of the bare-end
+charge (`scripts/run_hall_check.py`). If the line charge sits on core sites filled at random, the extra scattering
 lowers the estimate by at most 0.02 (`scripts/run_line_discrete.py`). The shear
 piezoelectric constant e15 that the strain needs was computed with DFT
 (`scripts/dft_e15.py`): -0.31 C/m^2 (GaN) and -0.37 C/m^2 (AlN), whose ratio to
@@ -191,6 +195,7 @@ the line charge (`scripts/run_mondal_relaxation.py`,
 | `scripts/run_crack_share.py` | What if part of the measured relaxation came from cracks: the density estimate scales as 1/(1 - phi), and the largest crack share for which the mobility still excludes bare ends |
 | `scripts/run_crack_spacing.py` | How closely spaced cracks would have to be to lower the relaxation next to the interface to given values (channel-crack mechanics) |
 | `scripts/run_mobility_floor.py` | Scattering the relaxed Shen sample cannot avoid (acoustic phonons, barrier donors, alloy disorder) from the model's electron profile, and how much cleaner than the strained samples it would have to be for bare ends; interface roughness as the mechanism that weakens most at lower density |
+| `scripts/run_hall_check.py` | Whether Hall densities are true densities: Hall factor of mirror-reflecting misfit-line networks (Boltzmann equation in a weak magnetic field), the 77 K energy spread, and second-subband electrons from the model, and the resulting shift of the estimate |
 | `scripts/run_core_width.py` | Peierls-Nabarro estimate of how wide the dislocation cores are (basal and pyramidal glide planes of GaN) |
 | `scripts/run_line_discrete.py` | Upper limit on the extra scattering if the line charge sits on core sites filled at random, and its effect on the mobility estimate |
 | `scripts/run_line_network_check.py` | Mobility limits for a straight three-direction misfit network, and for mixed networks with part of the line length in random directions (`--mix`): exact solution of the Boltzmann equation on the Fermi circle, checked against the random-line kernel |
@@ -266,6 +271,7 @@ python3 scripts/run_core_width.py
 python3 scripts/run_crack_share.py
 python3 scripts/run_crack_spacing.py
 python3 scripts/run_mobility_floor.py   # about 1 minute
+python3 scripts/run_hall_check.py   # under a minute
 python3 scripts/run_gan_strain.py   # about 12 minutes
 python3 scripts/run_depth_profile.py   # about 15 minutes
 python3 scripts/run_depth_profile.py undoped

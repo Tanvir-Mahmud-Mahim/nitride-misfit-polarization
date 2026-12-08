@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.31.0 (2026-12)
+
+Are the Hall densities true densities?
+
+- New `scripts/run_hall_check.py` (results in `results/hall_check.json`). The density estimate takes the
+  Hall densities of Shen et al. as electron densities. Three effects could bias them, and each is now computed:
+  - Misfit lines reflect electrons like mirrors, so their scattering depends on direction. The Boltzmann
+    equation on the Fermi circle (as in `run_line_network_check.py`) with a weak magnetic field, fully
+    reflecting lines in three equal, three unequal or two families, and the strained samples' other
+    scattering gives a Hall factor of 0.993 to 0.997 (exactly 1 for one family and for isotropic scattering,
+    both checked; 0.979 to 0.994 with lines alone).
+  - The 77 K energy spread with full reflection (rate growing with speed) adds 0.004.
+  - A second subband: the model puts 8 (relaxed) to 13 percent (strained) of the electrons there, roughly as
+    the Shubnikov-de Haas data of Jiang et al. (APL 79, 374 (2001); same recipe) show (15 to 16 percent at
+    1.1 to 1.2e13 cm^-2, none resolved at 1.0e13). With a second-subband mobility 0.3 to 1 times the first
+    (their quantum mobilities differ by 0.3 to 1.1 times), Hall densities fall 0 to 6 percent below the totals.
+  - Together, with the strained samples calibrating the model, the estimate rises by 0 to 0.07 of the bare-end
+    charge, well within its error of 0.20.
+- Letter: one clause on this next to the estimate; the sentence on trapped electrons shortened.
+  Supplemental Material: new paragraph in Sec. S11; a few sentences shortened.
+- New numbers HallFacLo, HallFacHi, HallThermal, SubRel, SubStrLo, SubStrHi, SubBiasMax, HallShiftLo, HallShiftHi.
+- Tests: 60.
+
 ## 1.30.0 (2026-12)
 
 The other scattering of the relaxed Shen sample, bounded from physics.
