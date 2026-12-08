@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.23.0 (2026-12)
+
+What if part of the measured relaxation came from cracks?
+
+- `scripts/run_crack_share.py` (new, `results/crack_share.json`): stretched AlGaN on GaN can crack
+  before misfit dislocations form; the dislocations then give most of the relaxation (Hearne et al.,
+  Appl. Phys. Lett. 76, 1534 (2000)). X-ray maps measure the average relaxation, cracks included. If a
+  share phi of it came from cracks, the dislocation length is L_A (1 - phi), so the density estimate of
+  the charge per length scales as 1/(1 - phi) (0.40 +- 0.25 of the bare-end charge at phi = 0.2, bare ends
+  2.4 standard deviations away; 1.9 at phi = 0.3), and every line-scattering rate scales as (1 - phi).
+  The mobility excludes bare ends up to phi = 0.39 (0.47 and 0.70 for 60 and 30 degree basal lines);
+  beyond that the dislocations could not cause the measured drop at all.
+- Letter and Supplemental Material: the crack share named as a caveat with its size; caveats on Al
+  gathered near the lines and defects left by glide kept in the Supplemental Material; a tangential
+  reference on boron nitride removed; some sentences shortened.
+- `tests/test_review_checks.py`: test of the crack-share scaling.
+
 ## 1.22.0 (2026-12)
 
 How wide the dislocation cores are likely to be, and plainer wording.
