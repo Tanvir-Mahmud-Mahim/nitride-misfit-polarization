@@ -451,6 +451,16 @@ def extra(out):
         out["CrackBareSigTwenty"] = f(d[0.2]["bare_ends_sigma_away"], 1)
         out["CrackBareSigThirty"] = f(d[0.3]["bare_ends_sigma_away"], 1)
         out["CrackPhiMax"] = f(CS["phi_max_bare_excluded_min"], 2)
+    if os.path.exists(os.path.join(R, "gan_strain.json")):              # GaN under the barriers compressed
+        GS = J("gan_strain.json")
+        cs = {round(c["e_s"] * 1e5): c for c in GS["cases"]}
+        for key, k in (("One", -100), ("Typ", -125), ("Two", -200)):
+            out["GanFrac" + key] = f(cs[k]["fraction_of_bare"], 2)
+            out["GanSig" + key] = f(cs[k]["sigma"], 2)
+            out["GanBare" + key] = f(cs[k]["bare_ends_sigma_away"], 1)
+        out["GanPhiTyp"] = f(cs[-125]["equivalent_crack_share"], 2)
+        out["GanPhiOne"] = f(cs[-100]["equivalent_crack_share"], 2)
+        out["GanStrainTyp"] = f(-100 * GS["kisielowski_strain"], 2)
     if os.path.exists(os.path.join(R, "core_width.json")):              # Peierls-Nabarro core widths
         CW = J("core_width.json")
         out["CoreZetaLo"], out["CoreZetaHi"] = f(CW["zeta_min_nm"], 2), f(CW["zeta_max_nm"], 2)
@@ -535,6 +545,15 @@ def extra(out):
         v = sorted(a3[c]["neutral"]["relaxed_cm2"] / 1e13 for c in ("PBEsol", "HSE"))
         out["AlThirtyNeutralLo"], out["AlThirtyNeutralHi"] = f(v[0], 1), f(v[1], 1)
         out["FzeroHSE"] = f(a3["HSE"]["f_zero_relaxed"], 2)
+        # fully relaxed Al0.3Ga0.7N/GaN with the larger estimate of a compressed GaN under the Shen
+        # barriers (results/gan_strain*.json): the charge is linear in the fraction f of bare ends
+        if os.path.exists(os.path.join(R, "gan_strain_hse.json")) and os.path.exists(os.path.join(R, "gan_strain.json")):
+            fp = [c for c in J("gan_strain.json")["cases"] if abs(c["e_s"] + 0.00125) < 1e-9][0]["fraction_of_bare"]
+            fh = [c for c in J("gan_strain_hse.json")["cases"] if abs(c["e_s"] + 0.00125) < 1e-9][0]["fraction_of_bare"]
+            out["GanFracTypHSE"] = f(fh, 2)
+            for cname, fr, key in (("PBEsol", fp, "AlThirtyGanPBE"), ("HSE", fh, "AlThirtyGanHSE")):
+                sn, sb = a3[cname]["neutral"]["relaxed_cm2"], a3[cname]["bare ends"]["relaxed_cm2"]
+                out[key] = "%+.1f" % ((sn + fr * (sb - sn)) / 1e13)
         out["FzeroPBE"] = f(a3["PBEsol"]["f_zero_relaxed"], 2)
         eo = P["odd_even_Al0.30"]
         v = sorted(abs(eo[c]["sum_trapped_C_m2"]) for c in ("PBEsol", "HSE"))

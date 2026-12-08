@@ -183,8 +183,16 @@ def fig1():
     ax.text(0.065, 3.38, "neutral (ZB recipe) and\nelectron counting", color="0.2", fontsize=6.5,
             ha="left", va="top")
     lp, sg = f("FracLP"), f("FracLPsig")
-    ax.errorbar([lp], [y[0]], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
+    ax.errorbar([lp], [y[0] + 0.17], xerr=[[sg], [sg]], fmt="o", ms=3.5, color="black", capsize=2, lw=0.9,
                 zorder=4)
+    # the same estimate if the GaN under the barriers is compressed as MOCVD GaN on sapphire often is
+    # (scripts/run_gan_strain.py; Kisielowski et al. 1996)
+    if "GanFracTyp" in N:
+        gp, gs = f("GanFracTyp"), f("GanSigTyp")
+        ax.errorbar([gp], [y[0] - 0.22], xerr=[[gs], [gs]], fmt="o", ms=3.5, mfc="white", color="black",
+                    capsize=2, lw=0.9, zorder=4)
+        ax.text(gp, y[0] - 0.5, "GaN under the barrier compressed", fontsize=5.5,
+                va="center", ha="center", color="0.25")
     # mobility, with each line treated exactly and with the strain field around it in hexagonal
     # elasticity (scripts/run_line_aniso.py): the range over the kinds of dislocation and the constants,
     # and the most the lines may carry
