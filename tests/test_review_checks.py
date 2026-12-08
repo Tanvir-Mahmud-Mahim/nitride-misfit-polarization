@@ -557,3 +557,13 @@ def test_hall_check():
         assert 0.05 < s["second_subband_share"] < 0.2
         assert s["hall_over_true_mu2_over_mu1_0.3"] < s["hall_over_true_mu2_over_mu1_0.5"] <= 1.0 + 1e-12
     assert -0.02 < c["fraction_shift_range"][0] <= c["fraction_shift_range"][1] < 0.1
+
+
+def test_pyroelectric_bound():
+    # a generous 10 uC/(m^2 K) AlN-GaN difference changes the Al0.22Ga0.78N/GaN charge between 300 and 77 K
+    # by about 3e11 cm^-2, at least ten times less than the density changes the Hall data show
+    data = json.load(open(os.path.join(ROOT, "data", "shen2000_fig2_digitized.json")))
+    pyro = 0.22 * 10e-6 * 223 / QE * 1e-4
+    assert 2.5e11 < pyro < 3.5e11
+    dn = [a - b for a, b in zip(data["ns_300K_1e13cm2"][:4], data["ns_77K_1e13cm2"][:4])]
+    assert min(dn) * 1e13 > 10 * pyro
