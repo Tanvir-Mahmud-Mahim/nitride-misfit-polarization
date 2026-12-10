@@ -5,11 +5,11 @@
 This repository holds the code, the inputs and the derived data for the paper
 **"Relaxed nitride interfaces measure the charge of misfit dislocations,
 not the polarization reference"** by T. M. Mahim, R. Rahad,
-A. S. M. Mohsin, T. Hasan and M. M. Rahman. The paper itself is not in
+A. S. M. Mohsin and M. M. Rahman. The paper itself is not in
 this repository.
 
 - Repository: https://github.com/Tanvir-Mahmud-Mahim/nitride-misfit-polarization
-- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.24.0)
+- Archived on Zenodo: all versions at https://doi.org/10.5281/zenodo.24297966 (this release is version 1.32.1)
 - Companion work (the GaN/AlN hole gas): T. M. Mahim, A. S. M. Mohsin and
   M. M. Rahman, Phys. Rev. B 114, L291304 (2026),
   https://doi.org/10.1103/zn44-nmx8; code at

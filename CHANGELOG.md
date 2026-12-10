@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.32.1 (2026-12)
+
+Author list updated. The README now lists the authors of the paper as T. M. Mahim, R. Rahad,
+A. S. M. Mohsin and M. M. Rahman. No change to code, data or results.
+
 ## 1.32.0 (2026-12)
 
 Two closing checks and clearer wording.
